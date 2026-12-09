@@ -68,3 +68,44 @@ models:
           meta:
             contains_pii: true
             pii_class: direct_identifier
+  - name: stg_financial_services__risk_assess_customers
+    description: "Staging table over the `risk_assess_customers` seed: one row per customer."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does. Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier
+  - name: stg_financial_services__risk_assess_financial_institutions
+    description: "Staging table over the `risk_assess_financial_institutions` seed: one row per institution."
+    columns:
+      - name: institution_id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_financial_services__risk_assess_monthly_assessments
+    description: "Staging table over the `risk_assess_monthly_assessments` seed: one row per customer and month."
+    columns:
+      - name: assessment_id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_financial_services__risk_assess_performance_metrics
+    description: "Staging table over the `risk_assess_performance_metrics` seed: one row per customer, institution and product."
+    columns:
+      - name: performance_id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_financial_services__risk_assess_risk_profiles
+    description: "Staging table over the `risk_assess_risk_profiles` seed: one row per customer, institution and product."
+    columns:
+      - name: risk_profile_id
+        data_tests:
+          - unique
+          - not_null

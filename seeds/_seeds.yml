@@ -44,3 +44,43 @@ seeds:
         drivers_license: varchar
         dl: varchar
         _fivetran_synced: timestamp_ntz
+
+  - name: risk_assess_customers
+    description: "Synthetic customers of the risk-assessment dataset. customer_name is hashed at the source."
+    config:
+      column_types:
+        customer_id: varchar
+        customer_name: varchar
+  - name: risk_assess_financial_institutions
+    description: "Synthetic lending institutions (20)."
+    config:
+      column_types:
+        institution_id: varchar
+  - name: risk_assess_monthly_assessments
+    description: "Synthetic monthly risk assessment per customer for 2026 (12 months)."
+    config:
+      column_types:
+        assessment_id: varchar
+        customer_id: varchar
+        institution_id: varchar
+        assessment_date: date
+        assessment_month: varchar
+        anomaly_type: varchar
+        primary_explanation_factors: varchar
+        risk_change_from_previous: float
+  - name: risk_assess_performance_metrics
+    description: "Synthetic performance metrics per customer, institution and product."
+    config:
+      column_types:
+        performance_id: varchar
+        customer_id: varchar
+        institution_id: varchar
+  - name: risk_assess_risk_profiles
+    description: "Synthetic risk profile per customer, institution and product."
+    config:
+      column_types:
+        risk_profile_id: varchar
+        customer_id: varchar
+        institution_id: varchar
+        primary_risk_factors: varchar
+        risk_factor_weights: varchar

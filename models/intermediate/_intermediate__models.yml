@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_loans__normalized
+    description: >
+      One row per loan with clean types: amounts, rates and dates converted from source text.
+      Build the loan marts on this model. Contains no personal data.
+    columns:
+      - name: loan_id
+        description: "Loan identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        description: "Grade with a prefix that keeps a missing grade apart from a real one."
+        data_tests:
+          - not_null
+      - name: loan_amount
+        description: "Original loan amount at issue, in USD. Not an outstanding balance."
+      - name: issue_month
+        description: "First day of the month the loan was issued (2007 to 2011)."
+
+  - name: int_customers__latest_assessment
+    description: "One row per customer: profile plus the most recent monthly risk assessment. No customer names."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: risk_level
+        description: "Risk level from the customer's latest monthly assessment."
+
+  - name: int_risk_profiles__with_performance
+    description: "One row per risk profile (customer, institution, product) with its performance metrics and institution."
+    columns:
+      - name: risk_profile_id
+        data_tests:
+          - unique
+          - not_null
+      - name: total_exposure
+        description: "Total exposure of the profile, from the risk profile source."

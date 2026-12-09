@@ -1,0 +1,21 @@
+institution_id,institution_name,institution_type,institution_size,region,assets_under_management_billions,years_in_operation,risk_appetite,regulatory_rating,customer_base_millions,digital_maturity_score,primary_risk_model,avg_customer_lifetime_years,fraud_loss_percentage,default_rate_percentage,_fivetran_synced
+INST001,Harbor Credit Union,Credit Union,Medium,East,188.5,73,Aggressive,C,9.25,55.9,Scorecard,12.2,1.53,1.58,2026-12-01 06:00:00
+INST002,Summit Online Lender,Online Lender,Small,South,397.98,43,Moderate,A,8.84,62.0,Scorecard,6.3,1.04,3.06,2026-12-01 06:00:00
+INST003,Meridian Commercial Bank,Commercial Bank,Medium,West,121.88,64,Moderate,A,5.37,94.3,Scorecard,13.7,1.62,2.7,2026-12-01 06:00:00
+INST004,Pinecrest Building Society,Building Society,Small,North,259.99,5,Aggressive,A,7.07,46.9,Logistic Regression,9.1,0.7,6.31,2026-12-01 06:00:00
+INST005,Bluewater Retail Bank,Retail Bank,Medium,Central,176.85,36,Aggressive,A,11.16,66.3,Scorecard,11.4,0.51,1.39,2026-12-01 06:00:00
+INST006,Ironbridge Credit Union,Credit Union,Large,North,348.86,39,Moderate,C,4.21,89.6,Gradient Boosting,6.6,1.37,3.8,2026-12-01 06:00:00
+INST007,Northstar Online Lender,Online Lender,Small,East,235.89,120,Aggressive,C,3.85,38.4,Scorecard,14.1,0.26,5.63,2026-12-01 06:00:00
+INST008,Redwood Commercial Bank,Commercial Bank,Small,South,92.91,29,Conservative,B,0.87,59.2,Gradient Boosting,4.0,0.43,4.23,2026-12-01 06:00:00
+INST009,Lakeside Building Society,Building Society,Small,Central,313.76,69,Moderate,B,5.85,93.8,Gradient Boosting,3.6,1.77,6.43,2026-12-01 06:00:00
+INST010,Granite Retail Bank,Retail Bank,Large,West,53.08,88,Conservative,B,4.55,68.2,Neural Network,6.3,1.42,3.77,2026-12-01 06:00:00
+INST011,Silverline Credit Union,Credit Union,Small,North,48.67,45,Aggressive,C,3.17,45.7,Gradient Boosting,10.5,1.02,6.33,2026-12-01 06:00:00
+INST012,Oakmont Online Lender,Online Lender,Small,West,1.75,18,Conservative,A,5.88,51.2,Logistic Regression,12.6,1.21,3.63,2026-12-01 06:00:00
+INST013,Riverside Commercial Bank,Commercial Bank,Medium,North,281.05,101,Aggressive,A,2.79,93.5,Logistic Regression,12.0,1.55,0.94,2026-12-01 06:00:00
+INST014,Crestview Building Society,Building Society,Large,East,447.15,131,Aggressive,C,10.08,83.8,Neural Network,3.0,1.48,1.17,2026-12-01 06:00:00
+INST015,Beacon Retail Bank,Retail Bank,Large,Central,3.78,109,Moderate,A,4.73,72.9,Gradient Boosting,7.7,0.85,5.31,2026-12-01 06:00:00
+INST016,Highland Credit Union,Credit Union,Small,West,388.37,68,Moderate,B,7.9,90.2,Scorecard,11.3,0.34,5.0,2026-12-01 06:00:00
+INST017,Clearwater Online Lender,Online Lender,Large,East,268.67,98,Moderate,A,8.63,41.4,Gradient Boosting,7.1,1.22,4.03,2026-12-01 06:00:00
+INST018,Stonegate Commercial Bank,Commercial Bank,Medium,East,114.81,76,Aggressive,A,4.09,68.4,Logistic Regression,13.7,0.61,4.45,2026-12-01 06:00:00
+INST019,Fairview Building Society,Building Society,Large,East,101.08,51,Moderate,A,1.29,51.8,Gradient Boosting,9.1,0.16,3.75,2026-12-01 06:00:00
+INST020,Westbrook Retail Bank,Retail Bank,Medium,North,219.13,6,Moderate,A,9.81,80.9,Neural Network,7.0,0.28,5.54,2026-12-01 06:00:00

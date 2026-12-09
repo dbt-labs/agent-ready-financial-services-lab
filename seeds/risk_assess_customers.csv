@@ -1,0 +1,1001 @@
+customer_id,customer_name,segment,annual_income,income_bracket,credit_score,credit_score_range,education_level,employment_sector,years_of_credit_history,debt_to_income_ratio,num_credit_accounts,num_delinquencies_last_2_years,is_homeowner,num_recent_inquiries,has_previous_bankruptcy,_fivetran_synced
+CUST00001,4c8f382c73ce07bb,Retail,113234.13,Upper Middle,646,Fair,Vocational,Public Sector,31,0.366,18,0,True,0,False,2026-12-01 06:00:00
+CUST00002,7193f6ac565b1ba3,Small Business,46294.36,Middle,590,Fair,High School,Public Sector,13,0.316,15,1,True,8,False,2026-12-01 06:00:00
+CUST00003,bba8548eab04c425,Small Business,21106.51,Low,678,Good,High School,Finance,14,0.361,4,0,False,7,False,2026-12-01 06:00:00
+CUST00004,422409195c05a5d2,Retail,22643.3,Low,795,Very Good,Master,Hospitality,19,0.146,10,0,True,3,False,2026-12-01 06:00:00
+CUST00005,ce49f03e116bf863,Small Business,55687.31,Middle,667,Fair,High School,Finance,2,0.17,10,0,True,8,False,2026-12-01 06:00:00
+CUST00006,1fcfa4911ee72a74,Small Business,34840.63,Low,748,Very Good,Doctorate,Technology,20,0.307,9,0,True,4,False,2026-12-01 06:00:00
+CUST00007,db5ee24595aad2c4,Small Business,88048.62,Upper Middle,757,Very Good,Vocational,Hospitality,23,0.242,16,0,True,6,False,2026-12-01 06:00:00
+CUST00008,68d4c2beafd3e45b,Premium,94010.08,Upper Middle,764,Very Good,Vocational,Retail,12,0.2,4,0,True,3,False,2026-12-01 06:00:00
+CUST00009,01c84e565c1e1d8d,Retail,52555.25,Middle,660,Fair,High School,Technology,22,0.164,6,1,True,0,False,2026-12-01 06:00:00
+CUST00010,f002159e38a74539,Retail,52112.3,Middle,641,Fair,Master,Hospitality,14,0.301,7,3,True,0,False,2026-12-01 06:00:00
+CUST00011,e810128cb4b59fa3,Premium,53296.57,Middle,706,Good,Bachelor,Hospitality,22,0.148,18,2,True,6,False,2026-12-01 06:00:00
+CUST00012,6c6533565b85acef,Retail,44743.0,Middle,812,Excellent,Master,Manufacturing,1,0.251,16,0,True,9,False,2026-12-01 06:00:00
+CUST00013,31906e9da8fee941,Retail,37683.65,Middle,753,Very Good,Bachelor,Hospitality,22,0.241,15,0,True,4,False,2026-12-01 06:00:00
+CUST00014,1b4f57788a8b13e5,Retail,56806.08,Middle,674,Good,Doctorate,Technology,10,0.225,8,0,True,7,False,2026-12-01 06:00:00
+CUST00015,6e11e488bae3cf5f,Premium,61272.08,Middle,703,Good,Vocational,Public Sector,30,0.302,3,0,True,9,False,2026-12-01 06:00:00
+CUST00016,6232a5d4098c3061,Retail,25277.69,Low,607,Fair,Doctorate,Public Sector,21,0.437,13,2,False,0,False,2026-12-01 06:00:00
+CUST00017,bcb49aa7024b48fb,Retail,111877.86,Upper Middle,787,Very Good,Vocational,Public Sector,25,0.228,10,0,True,0,False,2026-12-01 06:00:00
+CUST00018,5e44f7487972be5b,Student,68917.52,Middle,599,Fair,Master,Technology,3,0.396,13,0,False,7,True,2026-12-01 06:00:00
+CUST00019,f9a794411a1a5ec5,Retail,52887.55,Middle,575,Poor,Vocational,Healthcare,13,0.185,4,0,False,7,False,2026-12-01 06:00:00
+CUST00020,65de8406f924562a,Retail,57875.78,Middle,774,Very Good,High School,Finance,23,0.02,5,1,False,6,False,2026-12-01 06:00:00
+CUST00021,5114c80e7909bda9,Small Business,71979.04,Middle,699,Good,Vocational,Retail,1,0.33,4,0,False,4,False,2026-12-01 06:00:00
+CUST00022,34fea9fc52c5d571,Premium,51088.97,Middle,713,Good,Bachelor,Manufacturing,17,0.4,9,1,False,2,False,2026-12-01 06:00:00
+CUST00023,528b08ce0cea7153,Small Business,69925.98,Middle,585,Fair,Master,Healthcare,23,0.316,13,0,True,4,False,2026-12-01 06:00:00
+CUST00024,ea4baf23548ff400,Retail,41109.79,Middle,757,Very Good,Bachelor,Retail,28,0.126,5,0,False,6,False,2026-12-01 06:00:00
+CUST00025,5d9b81543c92663b,Retail,67073.3,Middle,739,Good,Bachelor,Technology,21,0.442,13,2,False,0,False,2026-12-01 06:00:00
+CUST00026,b09be82523ab21f4,Small Business,55199.61,Middle,706,Good,Doctorate,Retail,11,0.452,10,0,True,9,False,2026-12-01 06:00:00
+CUST00027,fabed798ca5cace0,Premium,70232.14,Middle,618,Fair,Doctorate,Manufacturing,9,0.341,12,3,True,4,False,2026-12-01 06:00:00
+CUST00028,511b30d70ca23441,Retail,54209.41,Middle,724,Good,High School,Public Sector,24,0.349,17,1,True,9,False,2026-12-01 06:00:00
+CUST00029,35362286f7d52dce,Small Business,73538.0,Middle,672,Good,Bachelor,Public Sector,29,0.266,1,1,True,9,False,2026-12-01 06:00:00
+CUST00030,e76a6ff2b26b8098,Retail,87848.44,Upper Middle,693,Good,Master,Hospitality,7,0.366,9,0,True,2,False,2026-12-01 06:00:00
+CUST00031,1815ec52915f4454,Small Business,46422.95,Middle,751,Very Good,Bachelor,Public Sector,5,0.297,6,0,True,8,False,2026-12-01 06:00:00
+CUST00032,7a151a5454e86832,Small Business,112318.6,Upper Middle,656,Fair,High School,Public Sector,14,0.422,8,0,True,7,False,2026-12-01 06:00:00
+CUST00033,5615adb3c701304a,Student,22202.14,Low,762,Very Good,Doctorate,Finance,4,0.367,8,0,False,8,False,2026-12-01 06:00:00
+CUST00034,a610311ca73b39da,Premium,53868.82,Middle,672,Good,Vocational,Public Sector,8,0.21,1,0,False,0,False,2026-12-01 06:00:00
+CUST00035,7ab0455e827b90bf,Retail,44427.47,Middle,693,Good,Master,Retail,21,0.356,4,1,True,0,False,2026-12-01 06:00:00
+CUST00036,ee47d706e7571416,Retail,78145.33,Upper Middle,754,Very Good,Bachelor,Healthcare,4,0.326,9,1,False,4,False,2026-12-01 06:00:00
+CUST00037,3ac69061d58dc011,Retail,61598.21,Middle,657,Fair,Vocational,Hospitality,19,0.241,7,0,True,2,False,2026-12-01 06:00:00
+CUST00038,0d5624e2719b87c5,Retail,32914.44,Low,573,Poor,Vocational,Healthcare,7,0.26,15,0,False,9,False,2026-12-01 06:00:00
+CUST00039,c69d01bd162af835,Premium,34697.63,Low,575,Poor,Vocational,Retail,31,0.291,13,0,False,8,False,2026-12-01 06:00:00
+CUST00040,7b3a495b17ba8a5a,Retail,66356.05,Middle,624,Fair,High School,Manufacturing,4,0.223,10,3,False,2,False,2026-12-01 06:00:00
+CUST00041,ef56781e41e5e5ae,Student,70806.0,Middle,703,Good,Vocational,Hospitality,29,0.463,8,0,False,6,False,2026-12-01 06:00:00
+CUST00042,b06fa0971127a85b,Retail,40261.79,Middle,624,Fair,Master,Manufacturing,35,0.192,9,2,True,5,False,2026-12-01 06:00:00
+CUST00043,d6a95d89ef768b06,Small Business,148447.58,Upper Middle,742,Very Good,Master,Finance,35,0.238,14,0,True,4,False,2026-12-01 06:00:00
+CUST00044,b142aff4ccd87b3a,Premium,113917.2,Upper Middle,604,Fair,High School,Finance,23,0.02,17,1,True,4,False,2026-12-01 06:00:00
+CUST00045,10344d67e9440665,Retail,50566.48,Middle,644,Fair,Master,Technology,10,0.178,16,0,False,6,False,2026-12-01 06:00:00
+CUST00046,1aea62d77a5d5d7f,Retail,53136.82,Middle,642,Fair,Master,Public Sector,23,0.23,6,0,True,2,False,2026-12-01 06:00:00
+CUST00047,da050dcef5558a98,Student,75313.91,Upper Middle,638,Fair,High School,Public Sector,1,0.126,9,1,False,3,True,2026-12-01 06:00:00
+CUST00048,3e39656b5bf963b8,Retail,43397.26,Middle,632,Fair,Bachelor,Public Sector,2,0.381,6,0,True,9,False,2026-12-01 06:00:00
+CUST00049,a2cea5b757fe52ff,Premium,31157.23,Low,605,Fair,High School,Manufacturing,33,0.389,14,0,False,6,False,2026-12-01 06:00:00
+CUST00050,9b46fc8838b741b5,Retail,58392.46,Middle,607,Fair,Vocational,Manufacturing,1,0.448,17,0,False,9,False,2026-12-01 06:00:00
+CUST00051,5bd96c0ef22c1a05,Premium,41982.14,Middle,832,Excellent,Bachelor,Healthcare,2,0.415,1,0,True,4,False,2026-12-01 06:00:00
+CUST00052,7d4c677e95e97778,Retail,97868.21,Upper Middle,724,Good,Master,Public Sector,17,0.322,16,0,True,0,False,2026-12-01 06:00:00
+CUST00053,248b7c92259b6196,Premium,37481.7,Middle,699,Good,Bachelor,Technology,10,0.295,8,0,True,9,False,2026-12-01 06:00:00
+CUST00054,b7ec0bc73a9ff499,Retail,61326.97,Middle,693,Good,Doctorate,Manufacturing,26,0.267,15,4,True,7,False,2026-12-01 06:00:00
+CUST00055,37230a557143e8f2,Retail,49131.7,Middle,636,Fair,Vocational,Manufacturing,13,0.248,7,1,True,2,False,2026-12-01 06:00:00
+CUST00056,351e86c907e61227,Retail,45051.96,Middle,805,Excellent,Doctorate,Retail,7,0.225,6,3,True,1,False,2026-12-01 06:00:00
+CUST00057,9dd127d2d81996e6,Premium,61391.09,Middle,591,Fair,Master,Manufacturing,17,0.32,8,0,True,7,False,2026-12-01 06:00:00
+CUST00058,66a7e3108852ad02,Retail,46674.14,Middle,750,Very Good,Vocational,Technology,24,0.293,15,2,False,0,False,2026-12-01 06:00:00
+CUST00059,47f1d5f8f2635a17,Small Business,46659.47,Middle,813,Excellent,High School,Manufacturing,13,0.183,2,0,False,7,False,2026-12-01 06:00:00
+CUST00060,78b690d5ce3ff839,Premium,34341.5,Low,545,Poor,Master,Healthcare,10,0.358,2,0,False,6,False,2026-12-01 06:00:00
+CUST00061,0b3f106734bdb37a,Small Business,45335.57,Middle,761,Very Good,Bachelor,Hospitality,7,0.363,18,0,True,8,False,2026-12-01 06:00:00
+CUST00062,b59630482a3976bd,Student,45444.3,Middle,702,Good,Vocational,Public Sector,14,0.148,5,0,True,3,False,2026-12-01 06:00:00
+CUST00063,85c395daebebf30b,Premium,58284.67,Middle,588,Fair,Doctorate,Manufacturing,1,0.192,4,0,True,6,False,2026-12-01 06:00:00
+CUST00064,44d3a5969080e153,Retail,80077.29,Upper Middle,690,Good,Doctorate,Hospitality,17,0.231,15,0,True,9,False,2026-12-01 06:00:00
+CUST00065,3a94e97ed9721466,Retail,46439.84,Middle,661,Fair,Vocational,Technology,21,0.311,16,1,False,5,False,2026-12-01 06:00:00
+CUST00066,27e529615d8d1ae9,Retail,47459.91,Middle,703,Good,Master,Healthcare,4,0.366,18,0,True,5,False,2026-12-01 06:00:00
+CUST00067,63f9fe2d38633106,Retail,48447.1,Middle,696,Good,Vocational,Hospitality,23,0.307,11,0,True,6,False,2026-12-01 06:00:00
+CUST00068,847e96fd81beb437,Retail,58298.33,Middle,841,Excellent,Doctorate,Public Sector,22,0.46,14,0,True,0,False,2026-12-01 06:00:00
+CUST00069,39e4a4e0e82d1265,Retail,76220.91,Upper Middle,818,Excellent,Doctorate,Hospitality,12,0.328,15,0,True,4,False,2026-12-01 06:00:00
+CUST00070,08cd10e2813bd439,Student,52257.95,Middle,747,Very Good,High School,Public Sector,29,0.296,8,1,True,7,False,2026-12-01 06:00:00
+CUST00071,24efc4b3fcaab829,Retail,70662.77,Middle,745,Very Good,Doctorate,Finance,33,0.429,11,1,False,9,False,2026-12-01 06:00:00
+CUST00072,67569d49347cbb75,Retail,71845.45,Middle,741,Very Good,Vocational,Retail,12,0.213,14,0,True,3,False,2026-12-01 06:00:00
+CUST00073,84961c6e49ca384a,Retail,46688.69,Middle,758,Very Good,Bachelor,Public Sector,15,0.297,1,0,True,0,False,2026-12-01 06:00:00
+CUST00074,b9f540ea3f48a9c8,Retail,24566.96,Low,663,Fair,Bachelor,Technology,22,0.259,14,1,True,4,False,2026-12-01 06:00:00
+CUST00075,b439b2801e289dfe,Retail,66046.03,Middle,559,Poor,Vocational,Public Sector,10,0.324,1,3,False,5,True,2026-12-01 06:00:00
+CUST00076,15cfd0329b137956,Retail,37948.72,Middle,662,Fair,Bachelor,Healthcare,26,0.28,17,0,False,0,False,2026-12-01 06:00:00
+CUST00077,7c1ca8c47e27d248,Small Business,41801.52,Middle,660,Fair,Doctorate,Public Sector,20,0.249,15,0,True,0,False,2026-12-01 06:00:00
+CUST00078,f68ce97e2acc75bc,Retail,38900.96,Middle,662,Fair,Master,Finance,29,0.239,6,0,True,9,False,2026-12-01 06:00:00
+CUST00079,90583f63134e714c,Retail,101212.02,Upper Middle,637,Fair,Bachelor,Retail,10,0.359,7,0,True,5,False,2026-12-01 06:00:00
+CUST00080,c4c6554741ec712c,Retail,61223.06,Middle,749,Very Good,High School,Healthcare,2,0.318,18,0,False,3,False,2026-12-01 06:00:00
+CUST00081,db7afaddbf4630f1,Small Business,39702.39,Middle,630,Fair,Bachelor,Finance,34,0.283,9,0,False,3,False,2026-12-01 06:00:00
+CUST00082,7ddc0c7efb90884b,Retail,63516.91,Middle,732,Good,Vocational,Hospitality,4,0.234,7,0,False,1,False,2026-12-01 06:00:00
+CUST00083,0e768d9959d13b94,Retail,64115.26,Middle,557,Poor,Doctorate,Hospitality,22,0.132,14,0,True,3,False,2026-12-01 06:00:00
+CUST00084,92cea3b3b8022ce7,Retail,47021.06,Middle,803,Excellent,Vocational,Technology,13,0.291,9,0,False,8,False,2026-12-01 06:00:00
+CUST00085,42b2ab00f803a410,Student,115853.7,Upper Middle,709,Good,Doctorate,Technology,3,0.292,5,0,True,6,False,2026-12-01 06:00:00
+CUST00086,dc7974c713b27180,Retail,32263.32,Low,639,Fair,Master,Healthcare,18,0.331,3,3,False,3,False,2026-12-01 06:00:00
+CUST00087,7b6e8eddc1746820,Retail,60244.47,Middle,593,Fair,Vocational,Hospitality,11,0.092,13,4,False,8,False,2026-12-01 06:00:00
+CUST00088,cbcaf7c819699a6b,Premium,59815.82,Middle,782,Very Good,Vocational,Healthcare,19,0.412,10,1,False,0,False,2026-12-01 06:00:00
+CUST00089,50c0626c7b6d5061,Small Business,38746.45,Middle,770,Very Good,Vocational,Hospitality,7,0.229,2,0,False,8,False,2026-12-01 06:00:00
+CUST00090,f674a9272a7b01c7,Retail,64775.83,Middle,722,Good,Doctorate,Public Sector,33,0.402,4,0,True,0,False,2026-12-01 06:00:00
+CUST00091,80e1a1836e19e349,Premium,61603.79,Middle,687,Good,High School,Manufacturing,8,0.036,8,0,True,6,False,2026-12-01 06:00:00
+CUST00092,fdf8459f17eb691d,Premium,63590.88,Middle,765,Very Good,Bachelor,Retail,9,0.293,1,3,True,1,False,2026-12-01 06:00:00
+CUST00093,051e6a64a4b04f4a,Small Business,202902.08,High,686,Good,Master,Manufacturing,35,0.284,15,0,True,6,False,2026-12-01 06:00:00
+CUST00094,0b88ab28b1444d7c,Premium,37926.55,Middle,625,Fair,Master,Public Sector,21,0.418,10,0,False,5,False,2026-12-01 06:00:00
+CUST00095,2bdfc2e397d84764,Student,85698.66,Upper Middle,844,Excellent,High School,Technology,16,0.35,14,0,True,8,False,2026-12-01 06:00:00
+CUST00096,7b2c241b9810b7d0,Student,42654.35,Middle,624,Fair,Master,Manufacturing,29,0.489,17,0,False,9,False,2026-12-01 06:00:00
+CUST00097,31d19a62cc792705,Retail,82701.95,Upper Middle,760,Very Good,High School,Hospitality,28,0.536,9,0,True,8,False,2026-12-01 06:00:00
+CUST00098,61fa89b57b2a7a4d,Premium,158923.79,High,664,Fair,Master,Technology,33,0.216,18,0,False,2,False,2026-12-01 06:00:00
+CUST00099,c2ef65a47bd6b806,Small Business,55765.18,Middle,839,Excellent,Vocational,Healthcare,22,0.17,16,2,True,4,False,2026-12-01 06:00:00
+CUST00100,dc5b7ec6104a0d7c,Retail,59708.19,Middle,834,Excellent,Master,Hospitality,12,0.393,8,0,True,0,False,2026-12-01 06:00:00
+CUST00101,62e4fdaaf5c7032b,Small Business,40626.77,Middle,758,Very Good,Vocational,Hospitality,11,0.423,17,0,False,5,False,2026-12-01 06:00:00
+CUST00102,b04d07be2da5b08b,Retail,108058.39,Upper Middle,563,Poor,Master,Technology,12,0.335,12,1,False,3,False,2026-12-01 06:00:00
+CUST00103,e0dce2b43113ab06,Retail,85994.69,Upper Middle,582,Fair,Vocational,Healthcare,12,0.29,12,2,False,2,False,2026-12-01 06:00:00
+CUST00104,f5b34577e3881deb,Premium,43573.98,Middle,669,Fair,Master,Healthcare,6,0.193,8,0,False,3,False,2026-12-01 06:00:00
+CUST00105,6765ac926886949f,Retail,71320.03,Middle,680,Good,Master,Finance,27,0.107,16,0,False,2,False,2026-12-01 06:00:00
+CUST00106,79ef904079e0b5f9,Retail,92542.99,Upper Middle,695,Good,High School,Public Sector,35,0.143,7,0,True,6,False,2026-12-01 06:00:00
+CUST00107,d4589c4cc7af3a0b,Small Business,41364.08,Middle,641,Fair,Vocational,Retail,3,0.331,4,0,False,0,True,2026-12-01 06:00:00
+CUST00108,0222583342bec702,Retail,58670.14,Middle,797,Very Good,Master,Manufacturing,11,0.347,2,0,False,8,False,2026-12-01 06:00:00
+CUST00109,9177ba246d33d6df,Premium,62429.62,Middle,661,Fair,Vocational,Healthcare,13,0.258,14,1,True,8,False,2026-12-01 06:00:00
+CUST00110,2cf852efd8a2d1bc,Small Business,41355.58,Middle,756,Very Good,High School,Public Sector,23,0.269,15,0,True,2,False,2026-12-01 06:00:00
+CUST00111,1c39322f0120ce8c,Retail,53937.09,Middle,644,Fair,High School,Hospitality,8,0.326,5,2,False,9,False,2026-12-01 06:00:00
+CUST00112,8dc1ca7c61575ef6,Retail,53380.54,Middle,630,Fair,Master,Public Sector,31,0.336,1,2,False,4,False,2026-12-01 06:00:00
+CUST00113,3dc9a2f849e43c1a,Small Business,38703.92,Middle,744,Very Good,Vocational,Healthcare,17,0.22,16,0,True,1,False,2026-12-01 06:00:00
+CUST00114,b5dbb74d25c0846c,Premium,64367.85,Middle,706,Good,High School,Hospitality,19,0.126,14,4,False,6,False,2026-12-01 06:00:00
+CUST00115,e03eb0fd7e1cc9b3,Small Business,64285.58,Middle,615,Fair,Master,Public Sector,2,0.377,6,0,True,2,False,2026-12-01 06:00:00
+CUST00116,faba8dcdb9b67efd,Retail,50345.88,Middle,757,Very Good,Vocational,Public Sector,24,0.103,12,0,True,4,False,2026-12-01 06:00:00
+CUST00117,adce0a5ef5c80bc9,Retail,33795.7,Low,732,Good,Master,Manufacturing,28,0.249,1,0,False,7,False,2026-12-01 06:00:00
+CUST00118,f4d2c0c3c12912f7,Retail,54678.32,Middle,741,Very Good,Vocational,Healthcare,28,0.29,12,0,True,4,False,2026-12-01 06:00:00
+CUST00119,e20f4bb3f1e21edb,Small Business,51590.96,Middle,635,Fair,Bachelor,Retail,1,0.122,12,0,True,7,False,2026-12-01 06:00:00
+CUST00120,fcc3acf9d633c264,Retail,55326.6,Middle,850,Excellent,High School,Hospitality,9,0.233,8,0,True,6,False,2026-12-01 06:00:00
+CUST00121,5805d312396055b6,Retail,18694.82,Low,658,Fair,Vocational,Technology,29,0.099,16,0,False,6,False,2026-12-01 06:00:00
+CUST00122,258608f476fd0cc3,Retail,42840.12,Middle,533,Poor,Master,Hospitality,12,0.399,16,1,False,7,False,2026-12-01 06:00:00
+CUST00123,185c32c87fafdd35,Retail,28425.03,Low,683,Good,High School,Healthcare,4,0.215,17,0,False,7,False,2026-12-01 06:00:00
+CUST00124,ad821ea73c9bf380,Premium,30151.45,Low,720,Good,Bachelor,Public Sector,19,0.245,18,0,False,4,False,2026-12-01 06:00:00
+CUST00125,b526c5a081984160,Retail,44004.43,Middle,751,Very Good,Master,Public Sector,2,0.248,18,0,False,2,False,2026-12-01 06:00:00
+CUST00126,f708300a0a9dd893,Small Business,34457.04,Low,850,Excellent,Master,Finance,3,0.401,4,0,False,3,False,2026-12-01 06:00:00
+CUST00127,6e6aff595df5f8ca,Small Business,39752.67,Middle,597,Fair,Doctorate,Retail,35,0.063,4,0,False,3,False,2026-12-01 06:00:00
+CUST00128,ed55a15eff30f865,Retail,89703.66,Upper Middle,683,Good,Vocational,Finance,7,0.277,11,0,True,6,True,2026-12-01 06:00:00
+CUST00129,b3805189b55dbd87,Small Business,62779.68,Middle,676,Good,Master,Hospitality,6,0.437,9,0,True,8,False,2026-12-01 06:00:00
+CUST00130,3fe152dfa3ac050e,Small Business,36545.34,Middle,632,Fair,Vocational,Technology,1,0.189,14,2,False,2,False,2026-12-01 06:00:00
+CUST00131,6465658c13dadffc,Small Business,140789.16,Upper Middle,691,Good,Vocational,Manufacturing,26,0.1,5,0,True,6,False,2026-12-01 06:00:00
+CUST00132,cf209f3a5f936cf5,Retail,63242.66,Middle,730,Good,Doctorate,Public Sector,9,0.35,15,0,True,1,False,2026-12-01 06:00:00
+CUST00133,e092b448c7713785,Small Business,58531.68,Middle,689,Good,Doctorate,Retail,20,0.158,4,3,False,9,False,2026-12-01 06:00:00
+CUST00134,71d9bd30458c2689,Student,38166.24,Middle,756,Very Good,Doctorate,Retail,10,0.148,8,0,False,1,False,2026-12-01 06:00:00
+CUST00135,a901f2771752f0a9,Premium,40742.83,Middle,695,Good,High School,Retail,5,0.361,4,0,True,3,False,2026-12-01 06:00:00
+CUST00136,d48509f1add57de2,Retail,79461.17,Upper Middle,715,Good,High School,Finance,35,0.321,13,0,True,1,False,2026-12-01 06:00:00
+CUST00137,2fa39e4d45823bc2,Retail,85879.52,Upper Middle,767,Very Good,Master,Finance,2,0.159,18,0,True,3,False,2026-12-01 06:00:00
+CUST00138,72f94b9b6845739d,Premium,67068.27,Middle,603,Fair,Doctorate,Retail,3,0.08,18,0,False,2,False,2026-12-01 06:00:00
+CUST00139,3ea706021aecda9f,Premium,77933.37,Upper Middle,622,Fair,Vocational,Public Sector,31,0.355,9,0,False,2,False,2026-12-01 06:00:00
+CUST00140,608ebd4fbb28d462,Small Business,30669.23,Low,652,Fair,Bachelor,Public Sector,29,0.342,11,0,True,5,False,2026-12-01 06:00:00
+CUST00141,31201bc6adbadf27,Premium,41911.98,Middle,661,Fair,Vocational,Manufacturing,8,0.32,8,0,True,0,False,2026-12-01 06:00:00
+CUST00142,2122fda0798dea1f,Retail,46227.9,Middle,730,Good,Vocational,Hospitality,28,0.308,7,0,True,1,False,2026-12-01 06:00:00
+CUST00143,8377ffb0b07e92f3,Premium,87272.71,Upper Middle,614,Fair,Bachelor,Hospitality,5,0.133,6,1,True,1,False,2026-12-01 06:00:00
+CUST00144,c2dc653eb5e8b795,Student,66787.03,Middle,686,Good,High School,Public Sector,26,0.244,11,2,True,5,False,2026-12-01 06:00:00
+CUST00145,0c11d19ad6d856eb,Premium,39461.52,Middle,537,Poor,Master,Retail,13,0.177,11,0,False,5,False,2026-12-01 06:00:00
+CUST00146,3515d60475f45183,Retail,55182.39,Middle,744,Very Good,High School,Hospitality,32,0.254,16,0,True,9,False,2026-12-01 06:00:00
+CUST00147,e2c7fd9d8f2b969c,Retail,34050.38,Low,628,Fair,Vocational,Technology,11,0.384,12,0,False,1,False,2026-12-01 06:00:00
+CUST00148,2aa672cf5fa7580b,Student,35319.87,Middle,703,Good,Bachelor,Public Sector,7,0.156,13,0,True,2,True,2026-12-01 06:00:00
+CUST00149,710b2d6a7710fb4d,Premium,111722.27,Upper Middle,730,Good,High School,Healthcare,25,0.273,15,0,True,5,False,2026-12-01 06:00:00
+CUST00150,264825a973a89a6d,Retail,45122.24,Middle,695,Good,Doctorate,Retail,33,0.223,1,0,True,1,False,2026-12-01 06:00:00
+CUST00151,487f9dc9532de1b2,Student,33723.64,Low,677,Good,Vocational,Healthcare,6,0.366,14,0,True,1,False,2026-12-01 06:00:00
+CUST00152,c113f6b9bed4e6db,Premium,37771.62,Middle,533,Poor,Master,Manufacturing,12,0.322,7,0,False,0,False,2026-12-01 06:00:00
+CUST00153,c5699cced89f0975,Small Business,55650.18,Middle,715,Good,Master,Hospitality,5,0.327,15,0,False,9,False,2026-12-01 06:00:00
+CUST00154,4f09a2fdb839c86f,Retail,24883.46,Low,703,Good,Master,Healthcare,24,0.306,5,0,True,9,False,2026-12-01 06:00:00
+CUST00155,67b4c79e6a5a138c,Retail,39827.91,Middle,670,Good,Vocational,Retail,26,0.315,13,2,False,1,False,2026-12-01 06:00:00
+CUST00156,a03bddbcbf1290c8,Retail,50577.48,Middle,644,Fair,High School,Finance,10,0.098,2,0,True,0,False,2026-12-01 06:00:00
+CUST00157,8a87b8e5adbff878,Small Business,38208.25,Middle,676,Good,Bachelor,Public Sector,9,0.333,1,3,False,4,False,2026-12-01 06:00:00
+CUST00158,fa7b006094fd4016,Retail,68467.56,Middle,644,Fair,High School,Technology,23,0.32,13,0,True,9,False,2026-12-01 06:00:00
+CUST00159,b0835785cf8d91a9,Student,64331.89,Middle,684,Good,Doctorate,Hospitality,28,0.073,11,0,True,6,False,2026-12-01 06:00:00
+CUST00160,e43bd22b368baf3f,Retail,40507.5,Middle,790,Very Good,Master,Healthcare,17,0.485,8,0,True,8,False,2026-12-01 06:00:00
+CUST00161,602ead8490e30f21,Retail,41626.9,Middle,689,Good,Master,Retail,23,0.262,6,0,False,9,False,2026-12-01 06:00:00
+CUST00162,a6ef1792e732eec5,Student,102164.37,Upper Middle,677,Good,Master,Healthcare,4,0.207,12,0,False,4,False,2026-12-01 06:00:00
+CUST00163,0594e270f1ca7d24,Retail,52407.12,Middle,772,Very Good,Bachelor,Healthcare,1,0.218,16,0,True,3,False,2026-12-01 06:00:00
+CUST00164,c7811cb3d1d5d24f,Premium,24781.48,Low,617,Fair,High School,Technology,9,0.291,9,0,False,6,True,2026-12-01 06:00:00
+CUST00165,a02e7e0d3277432b,Premium,95377.59,Upper Middle,806,Excellent,Doctorate,Public Sector,8,0.416,7,1,True,0,False,2026-12-01 06:00:00
+CUST00166,7761bb00bac2d416,Retail,85230.27,Upper Middle,601,Fair,High School,Hospitality,16,0.294,9,2,True,5,False,2026-12-01 06:00:00
+CUST00167,54249dde12cea457,Small Business,30136.74,Low,708,Good,High School,Manufacturing,5,0.283,17,0,True,7,False,2026-12-01 06:00:00
+CUST00168,c08c79d84d681726,Premium,75696.16,Upper Middle,652,Fair,Vocational,Technology,12,0.44,6,2,True,3,False,2026-12-01 06:00:00
+CUST00169,cbc4376a322f6ef9,Premium,68656.07,Middle,703,Good,High School,Manufacturing,34,0.364,5,0,False,5,False,2026-12-01 06:00:00
+CUST00170,64613f3284cb7c66,Small Business,119587.29,Upper Middle,713,Good,Master,Retail,32,0.217,4,0,False,4,True,2026-12-01 06:00:00
+CUST00171,e2deff5cc352186b,Retail,73024.24,Middle,692,Good,Vocational,Public Sector,35,0.051,15,0,True,4,False,2026-12-01 06:00:00
+CUST00172,b21024253db97983,Student,181551.19,High,737,Good,Vocational,Public Sector,29,0.391,1,1,True,3,False,2026-12-01 06:00:00
+CUST00173,aca58620780c8d31,Small Business,40578.95,Middle,618,Fair,Master,Public Sector,21,0.213,3,1,True,5,False,2026-12-01 06:00:00
+CUST00174,91c26e063775d7e2,Retail,39025.67,Middle,829,Excellent,High School,Hospitality,2,0.233,17,0,False,8,False,2026-12-01 06:00:00
+CUST00175,c3a67b3814349d50,Small Business,72301.93,Middle,657,Fair,High School,Retail,25,0.389,2,1,True,8,False,2026-12-01 06:00:00
+CUST00176,cf4f5c73de1f2e25,Retail,36929.84,Middle,668,Fair,Master,Manufacturing,21,0.295,17,1,False,7,False,2026-12-01 06:00:00
+CUST00177,5a593b662388a8de,Premium,184218.31,High,635,Fair,High School,Hospitality,14,0.172,6,0,True,5,False,2026-12-01 06:00:00
+CUST00178,0ce58edc375b33da,Premium,34540.76,Low,682,Good,High School,Public Sector,13,0.149,13,1,True,0,False,2026-12-01 06:00:00
+CUST00179,0c50dffc007007e0,Student,47398.68,Middle,609,Fair,Vocational,Technology,26,0.108,8,0,True,4,False,2026-12-01 06:00:00
+CUST00180,c821a10eb679ed67,Retail,14101.81,Low,756,Very Good,Vocational,Hospitality,33,0.071,6,0,False,6,False,2026-12-01 06:00:00
+CUST00181,122528bfb139897b,Retail,69050.7,Middle,610,Fair,Bachelor,Technology,11,0.348,12,3,True,2,False,2026-12-01 06:00:00
+CUST00182,c74a002976b65186,Premium,37675.22,Middle,707,Good,Master,Hospitality,18,0.321,1,1,True,7,False,2026-12-01 06:00:00
+CUST00183,5e7f3af76cb60206,Student,25508.14,Low,724,Good,Doctorate,Hospitality,6,0.459,15,0,False,3,False,2026-12-01 06:00:00
+CUST00184,c145c2da0aefbfdf,Premium,35117.71,Middle,734,Good,High School,Hospitality,33,0.241,8,0,False,6,False,2026-12-01 06:00:00
+CUST00185,63778f1beffc2cf9,Retail,58909.8,Middle,845,Excellent,Master,Retail,1,0.271,14,2,True,1,False,2026-12-01 06:00:00
+CUST00186,9fe047230e356b0c,Premium,105793.22,Upper Middle,705,Good,Bachelor,Retail,3,0.172,2,0,False,1,False,2026-12-01 06:00:00
+CUST00187,22fba247d2cf2811,Retail,28948.19,Low,664,Fair,Bachelor,Public Sector,30,0.4,7,1,True,3,False,2026-12-01 06:00:00
+CUST00188,31b55d9ae6a8c0b2,Retail,53290.55,Middle,664,Fair,Bachelor,Retail,8,0.217,10,0,False,3,False,2026-12-01 06:00:00
+CUST00189,8ed63ada211e7f6d,Premium,151174.75,High,722,Good,Vocational,Technology,22,0.158,12,0,False,0,False,2026-12-01 06:00:00
+CUST00190,f16822cd4cd024b1,Retail,97270.33,Upper Middle,850,Excellent,Doctorate,Hospitality,17,0.148,1,0,True,4,False,2026-12-01 06:00:00
+CUST00191,484b23a9b2393a19,Premium,41965.78,Middle,631,Fair,Master,Finance,11,0.348,13,1,False,6,False,2026-12-01 06:00:00
+CUST00192,8a40143a34766000,Retail,74933.65,Middle,796,Very Good,Vocational,Retail,13,0.177,18,1,True,2,False,2026-12-01 06:00:00
+CUST00193,de6450e6fa499126,Student,42227.74,Middle,757,Very Good,Vocational,Technology,30,0.393,2,0,True,4,False,2026-12-01 06:00:00
+CUST00194,0ed8e8851ef8ddb7,Retail,169798.59,High,703,Good,High School,Manufacturing,6,0.184,10,0,True,9,False,2026-12-01 06:00:00
+CUST00195,437869783eb04eb1,Retail,46156.37,Middle,649,Fair,Doctorate,Technology,22,0.162,14,1,True,2,False,2026-12-01 06:00:00
+CUST00196,db1ed56583afa416,Retail,106700.56,Upper Middle,629,Fair,Master,Healthcare,3,0.252,8,0,True,8,False,2026-12-01 06:00:00
+CUST00197,e22d671b8b7994c0,Retail,55794.61,Middle,678,Good,Bachelor,Healthcare,6,0.497,11,0,True,1,False,2026-12-01 06:00:00
+CUST00198,40bc03f549b13b68,Small Business,47745.52,Middle,610,Fair,Vocational,Retail,7,0.325,14,0,False,6,False,2026-12-01 06:00:00
+CUST00199,a5cbcc27e9914933,Retail,90308.63,Upper Middle,677,Good,Vocational,Public Sector,3,0.21,14,0,True,2,False,2026-12-01 06:00:00
+CUST00200,b8fc889b964697cf,Small Business,25837.65,Low,671,Good,Vocational,Healthcare,14,0.288,13,0,False,3,False,2026-12-01 06:00:00
+CUST00201,5d695e3225dd9252,Retail,105115.06,Upper Middle,701,Good,High School,Retail,35,0.294,7,0,True,4,False,2026-12-01 06:00:00
+CUST00202,a169948356b31f68,Retail,52239.64,Middle,759,Very Good,Master,Manufacturing,33,0.28,13,0,True,7,False,2026-12-01 06:00:00
+CUST00203,03deba9dd0002b55,Small Business,114210.36,Upper Middle,777,Very Good,High School,Finance,11,0.335,11,0,False,8,False,2026-12-01 06:00:00
+CUST00204,7ef3daa66fe10c36,Premium,66337.16,Middle,569,Poor,High School,Manufacturing,27,0.136,6,0,False,9,True,2026-12-01 06:00:00
+CUST00205,de9ddaff0c55f5f1,Small Business,27855.5,Low,531,Poor,Doctorate,Retail,20,0.388,17,0,False,9,False,2026-12-01 06:00:00
+CUST00206,c69aa5effadf89f6,Retail,89151.34,Upper Middle,607,Fair,Bachelor,Public Sector,3,0.382,16,0,False,2,False,2026-12-01 06:00:00
+CUST00207,d5357f995c3ad77b,Retail,24488.49,Low,749,Very Good,Vocational,Healthcare,26,0.201,17,2,True,2,False,2026-12-01 06:00:00
+CUST00208,95adf673600f98b2,Small Business,55779.83,Middle,666,Fair,Bachelor,Manufacturing,21,0.086,16,0,False,7,False,2026-12-01 06:00:00
+CUST00209,60a0633ee91b13c5,Student,35389.24,Middle,652,Fair,Bachelor,Public Sector,31,0.23,12,0,False,7,False,2026-12-01 06:00:00
+CUST00210,89d0fc03278624ab,Retail,84242.1,Upper Middle,668,Fair,High School,Technology,15,0.322,18,0,False,7,False,2026-12-01 06:00:00
+CUST00211,749efb54d805dc69,Retail,53589.0,Middle,659,Fair,Vocational,Manufacturing,30,0.19,6,0,True,1,False,2026-12-01 06:00:00
+CUST00212,7aabb4d22b30319d,Student,20268.9,Low,616,Fair,Master,Retail,26,0.425,8,0,True,7,False,2026-12-01 06:00:00
+CUST00213,8d02abe2aee205a8,Retail,25181.73,Low,654,Fair,Bachelor,Public Sector,23,0.424,10,0,True,9,False,2026-12-01 06:00:00
+CUST00214,9b33196b2ef4bef2,Premium,72555.61,Middle,723,Good,Master,Finance,27,0.284,18,0,False,6,False,2026-12-01 06:00:00
+CUST00215,f09e727d63606ab7,Retail,96229.3,Upper Middle,746,Very Good,Master,Healthcare,12,0.196,9,0,True,0,True,2026-12-01 06:00:00
+CUST00216,9928bf63f683ca14,Retail,52284.46,Middle,668,Fair,Bachelor,Manufacturing,18,0.397,13,0,False,5,False,2026-12-01 06:00:00
+CUST00217,b33384f9c4e739e6,Retail,21763.54,Low,510,Poor,Vocational,Healthcare,33,0.377,1,0,True,9,False,2026-12-01 06:00:00
+CUST00218,2fee19ed9bf7deeb,Retail,42044.03,Middle,687,Good,Bachelor,Technology,30,0.362,9,0,True,7,False,2026-12-01 06:00:00
+CUST00219,c3fc89a38eac7848,Student,69313.85,Middle,688,Good,Vocational,Technology,3,0.284,4,0,False,3,False,2026-12-01 06:00:00
+CUST00220,c9cb146f2070495f,Premium,33791.81,Low,696,Good,Doctorate,Public Sector,27,0.307,7,0,True,2,False,2026-12-01 06:00:00
+CUST00221,d74719829f7f634b,Small Business,21956.83,Low,703,Good,Doctorate,Public Sector,7,0.257,8,0,False,4,False,2026-12-01 06:00:00
+CUST00222,116bb5e53549c57f,Retail,62636.73,Middle,686,Good,Bachelor,Technology,34,0.163,17,0,False,1,False,2026-12-01 06:00:00
+CUST00223,b4dee7fdd7acdcb1,Retail,28387.6,Low,639,Fair,High School,Manufacturing,9,0.196,11,0,True,7,False,2026-12-01 06:00:00
+CUST00224,6b3373cc617d86a4,Retail,67365.04,Middle,745,Very Good,Master,Healthcare,15,0.2,11,1,True,7,False,2026-12-01 06:00:00
+CUST00225,7c2fe19085bdedc0,Retail,132834.91,Upper Middle,747,Very Good,Master,Technology,31,0.097,17,0,True,3,False,2026-12-01 06:00:00
+CUST00226,96b05256eba37837,Small Business,39718.31,Middle,634,Fair,Vocational,Hospitality,27,0.359,5,0,True,7,False,2026-12-01 06:00:00
+CUST00227,5eb94daf43653d78,Retail,75048.9,Upper Middle,674,Good,Vocational,Healthcare,1,0.357,6,0,True,7,False,2026-12-01 06:00:00
+CUST00228,91ba746586acd199,Small Business,37798.54,Middle,621,Fair,Bachelor,Finance,26,0.226,8,0,True,1,False,2026-12-01 06:00:00
+CUST00229,1f0719f4966c3a35,Retail,53238.52,Middle,670,Good,Bachelor,Healthcare,19,0.475,3,1,True,5,False,2026-12-01 06:00:00
+CUST00230,afafdbbf24b4182d,Small Business,63094.65,Middle,667,Fair,Doctorate,Technology,29,0.347,5,0,False,0,False,2026-12-01 06:00:00
+CUST00231,013d3f46de1a0339,Retail,37202.76,Middle,677,Good,Bachelor,Hospitality,3,0.29,7,0,False,3,False,2026-12-01 06:00:00
+CUST00232,a40fcb20e5c2bd9d,Small Business,28238.51,Low,767,Very Good,Vocational,Hospitality,12,0.139,14,0,False,3,False,2026-12-01 06:00:00
+CUST00233,e6b1720ffc47cd1c,Student,31134.89,Low,647,Fair,Vocational,Finance,32,0.275,16,0,True,8,False,2026-12-01 06:00:00
+CUST00234,452cd5324714c01c,Retail,56532.56,Middle,734,Good,Master,Hospitality,12,0.221,7,0,True,1,False,2026-12-01 06:00:00
+CUST00235,571d1cd87134e9cd,Retail,34766.06,Low,726,Good,Bachelor,Healthcare,22,0.377,16,0,False,1,False,2026-12-01 06:00:00
+CUST00236,3a2deeb1a5c1bf36,Student,85846.45,Upper Middle,816,Excellent,Master,Public Sector,14,0.297,6,2,False,5,False,2026-12-01 06:00:00
+CUST00237,27944ceb00c7d177,Student,26719.79,Low,691,Good,Doctorate,Healthcare,13,0.179,15,0,False,4,False,2026-12-01 06:00:00
+CUST00238,1adc899469591877,Small Business,76238.45,Upper Middle,623,Fair,Bachelor,Manufacturing,17,0.27,4,0,True,1,False,2026-12-01 06:00:00
+CUST00239,01607e43e4c87133,Small Business,39356.88,Middle,570,Poor,Vocational,Public Sector,18,0.369,5,0,False,6,True,2026-12-01 06:00:00
+CUST00240,1ce71db9a92b254f,Retail,31920.94,Low,682,Good,Doctorate,Retail,9,0.379,16,0,True,8,False,2026-12-01 06:00:00
+CUST00241,57a2c8df1d71bca4,Student,94976.43,Upper Middle,653,Fair,High School,Manufacturing,12,0.312,2,0,True,3,False,2026-12-01 06:00:00
+CUST00242,9163fdf3a5d21601,Retail,37503.61,Middle,742,Very Good,Doctorate,Public Sector,16,0.124,3,0,True,8,False,2026-12-01 06:00:00
+CUST00243,e03fcb5cc8ff67d5,Retail,82350.8,Upper Middle,632,Fair,Vocational,Healthcare,34,0.228,2,0,False,9,False,2026-12-01 06:00:00
+CUST00244,981573605797a47d,Small Business,38389.97,Middle,694,Good,Doctorate,Manufacturing,6,0.411,17,0,True,7,False,2026-12-01 06:00:00
+CUST00245,7731feca5e332025,Retail,39190.48,Middle,606,Fair,Doctorate,Retail,28,0.204,18,0,False,0,False,2026-12-01 06:00:00
+CUST00246,167519982eb9ecdd,Retail,67316.19,Middle,850,Excellent,Bachelor,Retail,23,0.298,11,0,True,4,False,2026-12-01 06:00:00
+CUST00247,6cd61c4a504b74f7,Retail,47508.68,Middle,734,Good,Doctorate,Retail,13,0.386,15,0,True,4,False,2026-12-01 06:00:00
+CUST00248,83549fc71544b2a0,Retail,33806.31,Low,714,Good,Bachelor,Finance,16,0.267,14,2,True,6,False,2026-12-01 06:00:00
+CUST00249,e5971f8b77afbbcc,Premium,86155.73,Upper Middle,654,Fair,High School,Retail,26,0.269,14,0,True,2,False,2026-12-01 06:00:00
+CUST00250,2b1078fe4f9ff66f,Retail,19600.89,Low,679,Good,Vocational,Finance,30,0.234,5,1,True,7,False,2026-12-01 06:00:00
+CUST00251,9b5272a69c78b2d3,Retail,31628.43,Low,731,Good,Bachelor,Retail,31,0.341,15,1,True,4,False,2026-12-01 06:00:00
+CUST00252,6a03a02e9d32180c,Student,61825.25,Middle,670,Good,Bachelor,Finance,13,0.289,9,0,False,2,False,2026-12-01 06:00:00
+CUST00253,f5eea5a9ba5ca969,Premium,81964.95,Upper Middle,666,Fair,Master,Retail,31,0.321,1,0,False,7,False,2026-12-01 06:00:00
+CUST00254,58b004da1a675829,Small Business,30768.72,Low,767,Very Good,Doctorate,Healthcare,33,0.168,17,2,True,3,False,2026-12-01 06:00:00
+CUST00255,8c1761375694f74f,Student,63424.91,Middle,649,Fair,Doctorate,Healthcare,13,0.255,10,1,True,9,False,2026-12-01 06:00:00
+CUST00256,a8568aa304706efb,Small Business,38518.61,Middle,589,Fair,Doctorate,Finance,20,0.391,9,3,False,8,False,2026-12-01 06:00:00
+CUST00257,cec8f3a34329290a,Retail,84301.11,Upper Middle,572,Poor,Master,Hospitality,30,0.108,15,0,True,1,False,2026-12-01 06:00:00
+CUST00258,b81236dcaacbc54a,Retail,47994.13,Middle,733,Good,High School,Hospitality,7,0.27,4,0,True,4,False,2026-12-01 06:00:00
+CUST00259,41162f04386c5146,Retail,36813.45,Middle,780,Very Good,Vocational,Manufacturing,25,0.384,5,1,True,8,False,2026-12-01 06:00:00
+CUST00260,4c413cc5da998dc4,Retail,72852.39,Middle,644,Fair,High School,Hospitality,8,0.26,9,0,False,3,False,2026-12-01 06:00:00
+CUST00261,704cde8fb146788f,Retail,67511.71,Middle,691,Good,High School,Retail,9,0.403,16,2,True,9,False,2026-12-01 06:00:00
+CUST00262,8f7dd0c8f50a359a,Student,50861.0,Middle,614,Fair,Doctorate,Technology,9,0.153,7,0,True,5,False,2026-12-01 06:00:00
+CUST00263,432ba3566733514b,Retail,45237.58,Middle,693,Good,Vocational,Manufacturing,20,0.326,16,0,False,3,False,2026-12-01 06:00:00
+CUST00264,5f42d29a717994f8,Retail,55476.59,Middle,721,Good,Vocational,Hospitality,22,0.242,17,3,True,7,False,2026-12-01 06:00:00
+CUST00265,9ae3dfb60640b127,Retail,59083.84,Middle,638,Fair,Doctorate,Finance,12,0.256,5,1,True,5,False,2026-12-01 06:00:00
+CUST00266,9ac6d7fad0d7dcd7,Small Business,56793.91,Middle,663,Fair,Doctorate,Hospitality,8,0.337,16,0,True,8,False,2026-12-01 06:00:00
+CUST00267,66e96f8371cc58a0,Small Business,100027.87,Upper Middle,695,Good,Bachelor,Public Sector,4,0.262,4,0,False,4,False,2026-12-01 06:00:00
+CUST00268,bad1e5b14331f054,Student,32225.22,Low,701,Good,High School,Technology,7,0.303,4,0,True,1,False,2026-12-01 06:00:00
+CUST00269,5fa1df1992e84001,Retail,28074.3,Low,603,Fair,Master,Healthcare,23,0.182,15,3,False,1,False,2026-12-01 06:00:00
+CUST00270,1c259893bf1da977,Retail,21994.93,Low,691,Good,Doctorate,Retail,19,0.361,17,0,False,9,False,2026-12-01 06:00:00
+CUST00271,6c9e5ea6cd2d60d7,Small Business,138946.95,Upper Middle,619,Fair,Bachelor,Retail,13,0.3,16,1,True,4,False,2026-12-01 06:00:00
+CUST00272,143879486e73e107,Small Business,64957.1,Middle,774,Very Good,Doctorate,Technology,17,0.271,11,0,True,1,False,2026-12-01 06:00:00
+CUST00273,b05809d8275d5042,Small Business,28511.86,Low,658,Fair,Doctorate,Retail,3,0.407,6,3,False,3,False,2026-12-01 06:00:00
+CUST00274,4171454d9da4cb12,Retail,58880.74,Middle,806,Excellent,Bachelor,Public Sector,21,0.452,18,4,False,4,False,2026-12-01 06:00:00
+CUST00275,651a34c230a4d24c,Small Business,69154.8,Middle,714,Good,Vocational,Hospitality,6,0.142,2,0,False,6,False,2026-12-01 06:00:00
+CUST00276,ff93fa7f25d066de,Premium,46693.11,Middle,620,Fair,Doctorate,Retail,19,0.325,8,0,True,3,False,2026-12-01 06:00:00
+CUST00277,49aa7734ac142e2d,Retail,61156.53,Middle,775,Very Good,Master,Finance,10,0.229,4,0,True,8,False,2026-12-01 06:00:00
+CUST00278,c5d65b6d37a19fe1,Small Business,66931.57,Middle,713,Good,Doctorate,Healthcare,27,0.187,7,0,True,4,False,2026-12-01 06:00:00
+CUST00279,6a48bd368fa45d51,Retail,31520.3,Low,759,Very Good,Doctorate,Finance,33,0.371,3,0,False,4,False,2026-12-01 06:00:00
+CUST00280,438e3936960f8ecb,Student,45797.06,Middle,651,Fair,Master,Technology,26,0.267,6,0,True,7,False,2026-12-01 06:00:00
+CUST00281,7e8b506c17e5e335,Retail,93414.23,Upper Middle,644,Fair,Doctorate,Hospitality,19,0.332,12,0,True,5,False,2026-12-01 06:00:00
+CUST00282,5072767ad3f94490,Small Business,65430.63,Middle,713,Good,Bachelor,Public Sector,18,0.325,2,0,True,1,False,2026-12-01 06:00:00
+CUST00283,88468e5e4756450e,Retail,59759.39,Middle,755,Very Good,Master,Manufacturing,6,0.163,17,0,True,0,False,2026-12-01 06:00:00
+CUST00284,435d309966c39f63,Student,33000.54,Low,683,Good,Doctorate,Manufacturing,19,0.193,18,0,False,0,False,2026-12-01 06:00:00
+CUST00285,c147ff132d858154,Retail,70311.88,Middle,650,Fair,Doctorate,Retail,32,0.359,5,1,True,5,False,2026-12-01 06:00:00
+CUST00286,a25ed697091f2e19,Small Business,43250.73,Middle,665,Fair,Doctorate,Hospitality,3,0.34,13,2,True,1,False,2026-12-01 06:00:00
+CUST00287,eeec19989df67570,Retail,66753.73,Middle,679,Good,Vocational,Finance,5,0.143,8,0,True,4,False,2026-12-01 06:00:00
+CUST00288,c5a627bd4180ff21,Student,34683.21,Low,582,Fair,Bachelor,Manufacturing,29,0.329,1,4,False,6,False,2026-12-01 06:00:00
+CUST00289,8c78a240f980d834,Small Business,64627.34,Middle,688,Good,Bachelor,Hospitality,9,0.321,8,0,False,5,False,2026-12-01 06:00:00
+CUST00290,78e459098e6b71c7,Retail,47227.35,Middle,469,Poor,Doctorate,Public Sector,2,0.18,1,3,False,4,False,2026-12-01 06:00:00
+CUST00291,68060208894377f3,Small Business,55706.28,Middle,620,Fair,Vocational,Healthcare,7,0.216,7,0,True,8,False,2026-12-01 06:00:00
+CUST00292,bcc2ac706d233c88,Small Business,29650.45,Low,652,Fair,Bachelor,Finance,2,0.341,8,2,False,5,False,2026-12-01 06:00:00
+CUST00293,6dcc95b78e530b54,Retail,87719.89,Upper Middle,731,Good,Vocational,Healthcare,9,0.337,15,3,False,4,False,2026-12-01 06:00:00
+CUST00294,307abdfc1aa1deb0,Student,130164.04,Upper Middle,810,Excellent,Master,Manufacturing,29,0.209,5,0,True,1,False,2026-12-01 06:00:00
+CUST00295,dcc7115dae5beeab,Premium,91759.7,Upper Middle,712,Good,High School,Technology,11,0.228,2,0,True,2,False,2026-12-01 06:00:00
+CUST00296,4e48dd73601ee279,Premium,51842.51,Middle,763,Very Good,Vocational,Public Sector,16,0.255,9,3,True,5,False,2026-12-01 06:00:00
+CUST00297,9dcf0e72dc9b8182,Retail,65778.84,Middle,575,Poor,Vocational,Technology,18,0.355,10,2,True,1,False,2026-12-01 06:00:00
+CUST00298,faadaf433f49ca9b,Retail,125356.19,Upper Middle,795,Very Good,Doctorate,Finance,15,0.483,10,0,True,6,True,2026-12-01 06:00:00
+CUST00299,ccea7b7661e38a80,Retail,42526.63,Middle,668,Fair,High School,Public Sector,6,0.202,4,0,True,2,False,2026-12-01 06:00:00
+CUST00300,1436b9e128972ae6,Retail,70152.9,Middle,803,Excellent,High School,Healthcare,9,0.165,12,0,False,6,False,2026-12-01 06:00:00
+CUST00301,e43baaa02d4f01be,Premium,22623.23,Low,750,Very Good,Bachelor,Public Sector,26,0.146,14,1,True,3,False,2026-12-01 06:00:00
+CUST00302,19e959fb3e16d473,Retail,57570.95,Middle,771,Very Good,High School,Retail,17,0.184,16,0,False,5,False,2026-12-01 06:00:00
+CUST00303,396b5f8839cdb48d,Student,25006.68,Low,619,Fair,Bachelor,Public Sector,10,0.138,9,0,True,5,False,2026-12-01 06:00:00
+CUST00304,0bd20a99c4d1000e,Retail,73705.06,Middle,590,Fair,Doctorate,Technology,7,0.456,8,0,False,6,False,2026-12-01 06:00:00
+CUST00305,2f1c0b2d716d854d,Retail,127306.76,Upper Middle,761,Very Good,High School,Retail,10,0.03,11,2,False,5,False,2026-12-01 06:00:00
+CUST00306,cf4020604a20c898,Retail,73444.83,Middle,648,Fair,Bachelor,Hospitality,21,0.237,7,0,True,1,False,2026-12-01 06:00:00
+CUST00307,8ee0356db6491267,Student,40017.7,Middle,805,Excellent,Vocational,Retail,7,0.293,9,0,False,9,False,2026-12-01 06:00:00
+CUST00308,14aea5db6ae9c235,Premium,27328.69,Low,618,Fair,Bachelor,Technology,5,0.088,1,0,True,8,False,2026-12-01 06:00:00
+CUST00309,ef81077b0ea81c7a,Retail,51580.85,Middle,775,Very Good,Bachelor,Retail,9,0.247,7,0,True,8,False,2026-12-01 06:00:00
+CUST00310,8bbb88b47fd591b9,Retail,45001.41,Middle,667,Fair,High School,Finance,26,0.361,8,0,False,2,False,2026-12-01 06:00:00
+CUST00311,33255de1f562ca0c,Premium,121778.45,Upper Middle,695,Good,Master,Hospitality,12,0.198,5,0,True,0,False,2026-12-01 06:00:00
+CUST00312,3d8c34f4878d9f8d,Retail,54382.8,Middle,782,Very Good,Doctorate,Healthcare,32,0.236,6,0,False,2,False,2026-12-01 06:00:00
+CUST00313,26145f7f1af75e17,Premium,66941.65,Middle,646,Fair,Doctorate,Technology,26,0.229,4,0,True,0,False,2026-12-01 06:00:00
+CUST00314,ce6289e3b19a8f7b,Retail,44274.66,Middle,794,Very Good,Bachelor,Manufacturing,20,0.262,1,2,True,0,False,2026-12-01 06:00:00
+CUST00315,14c83b2d666b487f,Student,69268.69,Middle,538,Poor,Vocational,Finance,33,0.02,7,0,True,1,False,2026-12-01 06:00:00
+CUST00316,a48c48258f58c02f,Small Business,33161.54,Low,628,Fair,Vocational,Technology,24,0.396,13,0,True,8,False,2026-12-01 06:00:00
+CUST00317,284f5566b03c3f2e,Premium,103952.49,Upper Middle,649,Fair,High School,Public Sector,22,0.327,1,3,True,7,False,2026-12-01 06:00:00
+CUST00318,83170f90c1cca151,Small Business,29480.96,Low,700,Good,Vocational,Finance,11,0.322,10,0,False,5,False,2026-12-01 06:00:00
+CUST00319,e2a0d1fc385685de,Premium,46575.68,Middle,761,Very Good,High School,Hospitality,7,0.225,13,0,True,9,False,2026-12-01 06:00:00
+CUST00320,4ba6e051ed318cee,Small Business,37117.17,Middle,640,Fair,Master,Manufacturing,20,0.255,8,1,False,1,False,2026-12-01 06:00:00
+CUST00321,b8e2dc1f3f9d8b92,Small Business,84021.22,Upper Middle,660,Fair,Vocational,Technology,14,0.161,18,0,False,3,False,2026-12-01 06:00:00
+CUST00322,03ea82a82368af75,Small Business,22970.53,Low,704,Good,High School,Technology,7,0.548,10,0,True,7,False,2026-12-01 06:00:00
+CUST00323,9b68c79386548495,Student,26881.68,Low,723,Good,Doctorate,Public Sector,3,0.307,16,0,False,3,False,2026-12-01 06:00:00
+CUST00324,7b464580e039972d,Retail,74712.55,Middle,529,Poor,Doctorate,Manufacturing,6,0.212,17,2,False,1,False,2026-12-01 06:00:00
+CUST00325,fcb3d0267b8a38a5,Retail,52957.13,Middle,672,Good,Vocational,Healthcare,23,0.157,10,1,False,9,False,2026-12-01 06:00:00
+CUST00326,6f2ee70e6d549b83,Retail,58824.67,Middle,647,Fair,Doctorate,Technology,9,0.295,5,0,True,9,False,2026-12-01 06:00:00
+CUST00327,edd92cfc1e02ad73,Retail,70586.22,Middle,614,Fair,Doctorate,Retail,31,0.341,14,1,False,9,False,2026-12-01 06:00:00
+CUST00328,5be4018a5b860f59,Retail,89183.69,Upper Middle,548,Poor,Master,Manufacturing,3,0.219,2,0,False,1,False,2026-12-01 06:00:00
+CUST00329,c310ea05f995254a,Student,85674.41,Upper Middle,671,Good,High School,Hospitality,23,0.392,4,0,True,9,False,2026-12-01 06:00:00
+CUST00330,c6e678abed5291c1,Student,35221.68,Middle,748,Very Good,High School,Hospitality,34,0.366,5,0,False,2,False,2026-12-01 06:00:00
+CUST00331,75e3d4032b59775a,Retail,67631.98,Middle,644,Fair,Vocational,Retail,18,0.209,15,0,True,2,False,2026-12-01 06:00:00
+CUST00332,2d70d3766dbbaa1c,Retail,42987.58,Middle,591,Fair,Bachelor,Finance,9,0.133,6,0,True,6,False,2026-12-01 06:00:00
+CUST00333,21f62ac498fd34b0,Premium,49845.46,Middle,823,Excellent,High School,Manufacturing,33,0.259,16,0,True,8,False,2026-12-01 06:00:00
+CUST00334,cff3c297c4055a1f,Retail,75344.75,Upper Middle,731,Good,Doctorate,Healthcare,12,0.227,18,0,True,8,False,2026-12-01 06:00:00
+CUST00335,38cb7f36431ba802,Small Business,39488.13,Middle,733,Good,High School,Manufacturing,8,0.409,11,0,True,2,False,2026-12-01 06:00:00
+CUST00336,99398ec008fc0cdf,Retail,50799.03,Middle,640,Fair,Doctorate,Public Sector,7,0.215,18,0,True,1,False,2026-12-01 06:00:00
+CUST00337,49755fe9fbe4ca03,Small Business,57607.95,Middle,617,Fair,High School,Finance,26,0.02,12,0,True,1,False,2026-12-01 06:00:00
+CUST00338,56c7cf25551bd674,Small Business,92259.23,Upper Middle,697,Good,High School,Manufacturing,14,0.319,8,0,False,4,False,2026-12-01 06:00:00
+CUST00339,dda4e6e6dd28dd1f,Retail,83579.58,Upper Middle,782,Very Good,High School,Technology,10,0.2,3,0,False,4,False,2026-12-01 06:00:00
+CUST00340,5b49b1810db03a93,Retail,72805.64,Middle,563,Poor,High School,Healthcare,3,0.256,5,0,True,5,False,2026-12-01 06:00:00
+CUST00341,b9a9d216bf89da4e,Retail,68459.95,Middle,742,Very Good,Bachelor,Hospitality,23,0.341,13,3,True,4,False,2026-12-01 06:00:00
+CUST00342,1ff3cc65c732df7c,Student,41684.5,Middle,704,Good,High School,Hospitality,16,0.225,10,0,False,4,False,2026-12-01 06:00:00
+CUST00343,d068decf5f40cdc8,Student,122128.04,Upper Middle,633,Fair,Master,Hospitality,34,0.346,11,3,False,5,False,2026-12-01 06:00:00
+CUST00344,bbf548f18d700af5,Retail,28249.56,Low,703,Good,Doctorate,Public Sector,10,0.349,5,0,True,0,True,2026-12-01 06:00:00
+CUST00345,39ecc241e27da472,Small Business,33214.58,Low,774,Very Good,High School,Public Sector,10,0.468,7,4,True,6,False,2026-12-01 06:00:00
+CUST00346,5473f1721b72633e,Retail,60425.6,Middle,657,Fair,Master,Manufacturing,11,0.389,16,4,True,6,False,2026-12-01 06:00:00
+CUST00347,02e28f4d70c09cb7,Retail,57916.56,Middle,667,Fair,Doctorate,Finance,21,0.093,14,0,True,5,False,2026-12-01 06:00:00
+CUST00348,dcd7333f2b27a926,Small Business,71545.9,Middle,634,Fair,Vocational,Technology,32,0.194,18,0,False,1,False,2026-12-01 06:00:00
+CUST00349,62815a87ffdc79ea,Student,57294.66,Middle,708,Good,Vocational,Finance,27,0.295,16,0,False,9,False,2026-12-01 06:00:00
+CUST00350,6a0e12fc5f7018c9,Student,77336.17,Upper Middle,791,Very Good,Doctorate,Finance,30,0.103,4,2,True,9,False,2026-12-01 06:00:00
+CUST00351,8bd2c863173746ac,Retail,46171.28,Middle,633,Fair,Vocational,Hospitality,2,0.296,1,2,True,8,False,2026-12-01 06:00:00
+CUST00352,5fa5d8ef8d9d1eac,Retail,25699.03,Low,742,Very Good,Doctorate,Healthcare,12,0.321,13,0,True,8,False,2026-12-01 06:00:00
+CUST00353,ac445842f5079842,Retail,114636.52,Upper Middle,674,Good,Bachelor,Healthcare,7,0.371,14,0,True,6,False,2026-12-01 06:00:00
+CUST00354,82eb4820a681c33c,Retail,29701.67,Low,689,Good,Vocational,Retail,27,0.189,3,0,True,3,False,2026-12-01 06:00:00
+CUST00355,87c197d2bf452e4f,Small Business,112973.26,Upper Middle,637,Fair,Vocational,Technology,18,0.183,1,0,True,8,False,2026-12-01 06:00:00
+CUST00356,8bf05dcea56b9dad,Student,72866.24,Middle,735,Good,Bachelor,Manufacturing,34,0.201,6,3,False,3,False,2026-12-01 06:00:00
+CUST00357,33f4a7a0eedb9105,Premium,67585.88,Middle,726,Good,Doctorate,Public Sector,33,0.263,9,0,False,7,False,2026-12-01 06:00:00
+CUST00358,436472f91154b4e8,Small Business,37528.53,Middle,638,Fair,Doctorate,Public Sector,19,0.172,14,2,False,7,False,2026-12-01 06:00:00
+CUST00359,4c4ec7f6aa69da22,Student,54569.96,Middle,707,Good,Master,Healthcare,28,0.134,13,1,True,8,False,2026-12-01 06:00:00
+CUST00360,35112d398a82e49d,Small Business,74550.59,Middle,714,Good,Doctorate,Healthcare,25,0.355,5,0,False,6,False,2026-12-01 06:00:00
+CUST00361,d9fa55e2397947aa,Retail,37399.53,Middle,645,Fair,Master,Finance,16,0.255,11,0,True,7,False,2026-12-01 06:00:00
+CUST00362,a907f70664d77c37,Retail,31992.13,Low,664,Fair,Doctorate,Hospitality,7,0.317,6,1,False,3,True,2026-12-01 06:00:00
+CUST00363,88e05a53f6839cbe,Retail,72933.65,Middle,701,Good,Master,Public Sector,6,0.353,1,0,False,5,False,2026-12-01 06:00:00
+CUST00364,66bc788cb051670e,Retail,48636.4,Middle,660,Fair,Vocational,Technology,26,0.169,12,1,True,1,False,2026-12-01 06:00:00
+CUST00365,110d91a68cea1fe3,Retail,79338.75,Upper Middle,710,Good,Vocational,Technology,9,0.078,1,0,True,6,False,2026-12-01 06:00:00
+CUST00366,5f5289b3f3595446,Retail,134802.42,Upper Middle,649,Fair,Bachelor,Finance,33,0.599,9,2,True,0,False,2026-12-01 06:00:00
+CUST00367,f2fecdd0f3dc7c09,Retail,49638.89,Middle,675,Good,Master,Public Sector,18,0.314,7,0,True,9,False,2026-12-01 06:00:00
+CUST00368,724c8428f6241f53,Retail,91779.83,Upper Middle,550,Poor,Vocational,Manufacturing,23,0.347,14,0,True,2,False,2026-12-01 06:00:00
+CUST00369,7061a2fff94c79d2,Retail,41371.04,Middle,604,Fair,Bachelor,Hospitality,1,0.278,16,1,True,4,False,2026-12-01 06:00:00
+CUST00370,bd0d89474a4acdd1,Small Business,53860.32,Middle,645,Fair,Vocational,Hospitality,6,0.02,17,1,True,3,False,2026-12-01 06:00:00
+CUST00371,3606f490af707ed9,Premium,71816.91,Middle,693,Good,Master,Public Sector,6,0.353,11,0,False,0,False,2026-12-01 06:00:00
+CUST00372,22d448b8fae034dd,Retail,86562.11,Upper Middle,749,Very Good,High School,Public Sector,13,0.359,16,2,True,0,False,2026-12-01 06:00:00
+CUST00373,b5338988653c9c46,Student,33003.82,Low,641,Fair,Bachelor,Healthcare,16,0.241,17,1,False,2,False,2026-12-01 06:00:00
+CUST00374,0af40ef33daade98,Premium,42318.8,Middle,741,Very Good,Vocational,Healthcare,27,0.247,8,0,False,6,False,2026-12-01 06:00:00
+CUST00375,a4cb3256e1e89400,Retail,41353.88,Middle,710,Good,Master,Retail,2,0.36,18,0,False,0,False,2026-12-01 06:00:00
+CUST00376,ebbeacb0499d5a3c,Retail,31299.82,Low,627,Fair,Master,Finance,7,0.256,14,0,False,3,False,2026-12-01 06:00:00
+CUST00377,77bcd57d017fa2cc,Retail,46374.5,Middle,766,Very Good,Vocational,Finance,26,0.225,18,0,False,1,False,2026-12-01 06:00:00
+CUST00378,16ffc89a3fa4d35e,Premium,44956.7,Middle,746,Very Good,Doctorate,Retail,35,0.246,15,0,False,9,False,2026-12-01 06:00:00
+CUST00379,df25f77cb0d8acb6,Retail,46159.91,Middle,678,Good,High School,Hospitality,30,0.146,18,0,True,0,False,2026-12-01 06:00:00
+CUST00380,9f9336ee7fe03037,Small Business,105097.27,Upper Middle,747,Very Good,Doctorate,Healthcare,3,0.12,1,3,False,5,False,2026-12-01 06:00:00
+CUST00381,6b9dcab4991573cc,Small Business,80999.19,Upper Middle,740,Very Good,High School,Manufacturing,1,0.389,6,0,True,5,False,2026-12-01 06:00:00
+CUST00382,9b7748845225d768,Retail,34886.89,Low,701,Good,Bachelor,Finance,27,0.342,7,0,True,2,False,2026-12-01 06:00:00
+CUST00383,e6da0e396ff69c17,Retail,38258.98,Middle,736,Good,Master,Finance,7,0.263,5,0,False,0,False,2026-12-01 06:00:00
+CUST00384,ab3e0c6fe007ae8d,Retail,84960.52,Upper Middle,744,Very Good,Vocational,Manufacturing,26,0.194,12,1,True,7,False,2026-12-01 06:00:00
+CUST00385,b03f6030663b8e6d,Retail,97876.89,Upper Middle,612,Fair,Doctorate,Technology,26,0.372,15,0,True,3,False,2026-12-01 06:00:00
+CUST00386,80c3a4b2dc4bc98c,Retail,64249.04,Middle,671,Good,Doctorate,Technology,5,0.312,12,0,False,1,False,2026-12-01 06:00:00
+CUST00387,6165fdb402a17ab9,Retail,50520.13,Middle,619,Fair,Bachelor,Finance,13,0.29,1,0,False,7,False,2026-12-01 06:00:00
+CUST00388,182653487622ed39,Small Business,72220.65,Middle,678,Good,Master,Retail,33,0.366,16,0,True,7,False,2026-12-01 06:00:00
+CUST00389,7f985573f52be5f7,Retail,106629.28,Upper Middle,610,Fair,Bachelor,Technology,25,0.219,8,0,True,8,False,2026-12-01 06:00:00
+CUST00390,1f8905c8655e989d,Retail,23886.89,Low,698,Good,Vocational,Technology,19,0.224,10,0,True,0,False,2026-12-01 06:00:00
+CUST00391,1dc0976c8379e498,Premium,86268.25,Upper Middle,671,Good,Bachelor,Public Sector,29,0.326,2,2,True,8,False,2026-12-01 06:00:00
+CUST00392,254f9e9336f6e96f,Small Business,81776.42,Upper Middle,695,Good,Vocational,Hospitality,17,0.419,5,0,True,2,False,2026-12-01 06:00:00
+CUST00393,fa67aa96c6da774a,Retail,113974.69,Upper Middle,576,Poor,High School,Manufacturing,11,0.353,10,0,True,4,False,2026-12-01 06:00:00
+CUST00394,9c787fc97a5d2e89,Small Business,77455.56,Upper Middle,790,Very Good,High School,Retail,9,0.176,12,1,True,8,True,2026-12-01 06:00:00
+CUST00395,00d4ddcda5ce280d,Retail,49982.18,Middle,654,Fair,Bachelor,Hospitality,14,0.233,9,0,False,4,False,2026-12-01 06:00:00
+CUST00396,8f0218c79118c712,Premium,55834.07,Middle,772,Very Good,Doctorate,Hospitality,24,0.254,8,2,True,0,False,2026-12-01 06:00:00
+CUST00397,34b63c49dbdaa0ab,Retail,47923.99,Middle,712,Good,Master,Finance,28,0.278,11,1,True,2,False,2026-12-01 06:00:00
+CUST00398,a3db00615af572b1,Student,114114.48,Upper Middle,641,Fair,Vocational,Hospitality,25,0.04,8,0,True,0,False,2026-12-01 06:00:00
+CUST00399,81b28ff881b8bbe3,Premium,38661.32,Middle,656,Fair,Bachelor,Public Sector,22,0.256,5,3,True,7,False,2026-12-01 06:00:00
+CUST00400,a4fecede298cd9bd,Retail,97587.06,Upper Middle,681,Good,Bachelor,Hospitality,35,0.292,6,0,True,6,False,2026-12-01 06:00:00
+CUST00401,11d2eced10983ead,Student,48868.97,Middle,679,Good,Doctorate,Manufacturing,15,0.263,12,0,True,3,False,2026-12-01 06:00:00
+CUST00402,90f599910d81a06f,Student,66471.3,Middle,581,Fair,Bachelor,Public Sector,8,0.256,3,0,True,5,False,2026-12-01 06:00:00
+CUST00403,77ea18ac00955c3e,Retail,36627.36,Middle,681,Good,Bachelor,Healthcare,13,0.369,4,0,False,8,False,2026-12-01 06:00:00
+CUST00404,91158140b8abb2e5,Retail,55950.13,Middle,698,Good,Master,Technology,13,0.166,13,2,True,0,False,2026-12-01 06:00:00
+CUST00405,292154fd7a6e8a29,Student,38073.03,Middle,639,Fair,Bachelor,Retail,17,0.227,7,0,False,9,False,2026-12-01 06:00:00
+CUST00406,a7ee043d5959c8f2,Student,49262.83,Middle,793,Very Good,High School,Public Sector,3,0.15,13,3,True,3,False,2026-12-01 06:00:00
+CUST00407,da3bb05f2fbc1bb8,Retail,31387.81,Low,640,Fair,Vocational,Hospitality,18,0.351,3,0,True,7,False,2026-12-01 06:00:00
+CUST00408,cc2211f7c649e246,Retail,57407.98,Middle,736,Good,Bachelor,Finance,19,0.354,12,0,False,7,False,2026-12-01 06:00:00
+CUST00409,fc40472b00344a4d,Retail,34526.17,Low,670,Good,Doctorate,Finance,2,0.424,18,0,False,4,False,2026-12-01 06:00:00
+CUST00410,1552378d63a9876b,Retail,57841.38,Middle,704,Good,Bachelor,Manufacturing,11,0.179,10,0,False,7,False,2026-12-01 06:00:00
+CUST00411,591e9b4aee84ccc3,Premium,45109.95,Middle,804,Excellent,High School,Healthcare,31,0.302,17,0,True,6,False,2026-12-01 06:00:00
+CUST00412,64d86debcee3bd41,Small Business,56186.92,Middle,690,Good,Doctorate,Manufacturing,26,0.31,14,0,False,0,False,2026-12-01 06:00:00
+CUST00413,49eb76dcc888d4b3,Retail,103230.51,Upper Middle,702,Good,Vocational,Finance,11,0.45,6,0,False,2,False,2026-12-01 06:00:00
+CUST00414,0a99f0c8467adb46,Small Business,102017.33,Upper Middle,642,Fair,Doctorate,Healthcare,8,0.265,11,0,True,9,False,2026-12-01 06:00:00
+CUST00415,65aed955eaaaee8c,Retail,51059.39,Middle,653,Fair,High School,Healthcare,15,0.276,3,0,False,6,False,2026-12-01 06:00:00
+CUST00416,2f01c7fe486df047,Retail,49678.29,Middle,672,Good,Vocational,Technology,27,0.205,8,0,False,4,False,2026-12-01 06:00:00
+CUST00417,3520ca1017aea3fa,Retail,55167.42,Middle,800,Excellent,High School,Retail,1,0.187,7,3,True,1,False,2026-12-01 06:00:00
+CUST00418,6bf7096b657ad989,Premium,149510.65,Upper Middle,734,Good,Master,Healthcare,31,0.346,2,0,True,3,False,2026-12-01 06:00:00
+CUST00419,60dbd0602a79c96f,Premium,39765.02,Middle,546,Poor,Master,Retail,1,0.181,6,0,False,8,False,2026-12-01 06:00:00
+CUST00420,d0cb9629cc3b12d2,Small Business,41518.44,Middle,703,Good,Master,Technology,7,0.126,12,0,False,7,False,2026-12-01 06:00:00
+CUST00421,793529cd053456fe,Premium,86571.02,Upper Middle,846,Excellent,Bachelor,Technology,16,0.113,3,0,True,2,False,2026-12-01 06:00:00
+CUST00422,af3e7b5e63ec75f7,Retail,39698.86,Middle,653,Fair,Master,Retail,20,0.314,2,0,True,7,False,2026-12-01 06:00:00
+CUST00423,c32fadf4582ce398,Student,15763.74,Low,747,Very Good,High School,Healthcare,17,0.342,9,0,True,7,False,2026-12-01 06:00:00
+CUST00424,a373bb94cf2ff18c,Retail,35718.85,Middle,669,Fair,Doctorate,Public Sector,23,0.286,13,0,False,0,False,2026-12-01 06:00:00
+CUST00425,6187423de524fa7d,Premium,105480.16,Upper Middle,663,Fair,Bachelor,Finance,26,0.369,4,0,True,7,False,2026-12-01 06:00:00
+CUST00426,6f2043dc408b94c4,Retail,30903.28,Low,599,Fair,Vocational,Technology,18,0.341,9,0,True,4,False,2026-12-01 06:00:00
+CUST00427,77b99a6d87b24c04,Student,53576.38,Middle,763,Very Good,Master,Retail,16,0.231,17,0,True,2,False,2026-12-01 06:00:00
+CUST00428,cbf995a5bbe06700,Small Business,78514.25,Upper Middle,705,Good,Bachelor,Public Sector,25,0.282,8,0,False,0,False,2026-12-01 06:00:00
+CUST00429,5822a6ee20627da0,Retail,32188.0,Low,631,Fair,Vocational,Hospitality,20,0.18,5,1,True,7,False,2026-12-01 06:00:00
+CUST00430,d461f6b836d8cf98,Retail,56501.73,Middle,707,Good,Vocational,Finance,16,0.466,11,0,True,9,False,2026-12-01 06:00:00
+CUST00431,41ae0df237167af8,Premium,26493.39,Low,676,Good,Vocational,Healthcare,27,0.346,12,0,False,6,False,2026-12-01 06:00:00
+CUST00432,f9406e4347736256,Premium,63732.02,Middle,775,Very Good,High School,Manufacturing,19,0.291,3,0,True,5,False,2026-12-01 06:00:00
+CUST00433,3489232d29b0bb3d,Retail,32440.18,Low,850,Excellent,High School,Retail,26,0.196,13,0,True,3,False,2026-12-01 06:00:00
+CUST00434,107d89f8c60369c3,Retail,41970.44,Middle,687,Good,Bachelor,Hospitality,21,0.39,1,0,False,2,False,2026-12-01 06:00:00
+CUST00435,87139a4d1078cd46,Retail,58326.52,Middle,643,Fair,Master,Technology,26,0.192,4,0,True,4,False,2026-12-01 06:00:00
+CUST00436,6ef398786831bc11,Retail,75915.35,Upper Middle,739,Good,Vocational,Finance,31,0.181,8,2,True,6,False,2026-12-01 06:00:00
+CUST00437,9764aeabfe8e8991,Premium,53910.22,Middle,799,Very Good,Doctorate,Retail,9,0.303,8,0,True,0,False,2026-12-01 06:00:00
+CUST00438,0c4a54b2183f2a4d,Small Business,38817.46,Middle,665,Fair,Bachelor,Technology,31,0.079,1,0,False,1,False,2026-12-01 06:00:00
+CUST00439,3be8ac50a2e52632,Retail,25497.14,Low,670,Good,Vocational,Technology,15,0.399,7,2,True,5,False,2026-12-01 06:00:00
+CUST00440,e117632d9560ff66,Retail,93513.78,Upper Middle,651,Fair,High School,Healthcare,30,0.333,14,2,False,4,False,2026-12-01 06:00:00
+CUST00441,692e0a793298a992,Retail,62719.55,Middle,751,Very Good,Doctorate,Technology,3,0.245,16,0,False,4,False,2026-12-01 06:00:00
+CUST00442,8acf96d17ce91a8a,Small Business,60010.97,Middle,761,Very Good,Master,Finance,3,0.121,13,0,False,7,False,2026-12-01 06:00:00
+CUST00443,9f335403bb16180e,Small Business,26332.51,Low,810,Excellent,Master,Manufacturing,4,0.219,4,1,True,7,False,2026-12-01 06:00:00
+CUST00444,7d378eb237a27ad1,Premium,36694.19,Middle,781,Very Good,Doctorate,Healthcare,23,0.372,13,0,True,0,False,2026-12-01 06:00:00
+CUST00445,819a44cdcad45297,Premium,90404.86,Upper Middle,707,Good,Master,Hospitality,15,0.264,9,1,False,1,False,2026-12-01 06:00:00
+CUST00446,2c5c20b46e53cbd2,Student,45532.66,Middle,673,Good,Vocational,Healthcare,25,0.131,9,0,False,9,False,2026-12-01 06:00:00
+CUST00447,6e9ea109f8de431e,Retail,80439.63,Upper Middle,815,Excellent,High School,Finance,7,0.477,16,0,True,0,False,2026-12-01 06:00:00
+CUST00448,e41a1244523f3a79,Retail,51388.66,Middle,701,Good,Vocational,Retail,19,0.505,17,1,False,4,False,2026-12-01 06:00:00
+CUST00449,188cbd29b3e43bcf,Premium,34768.86,Low,675,Good,Doctorate,Finance,30,0.222,15,0,False,7,False,2026-12-01 06:00:00
+CUST00450,ace00b2b55047b49,Retail,47527.37,Middle,772,Very Good,Bachelor,Retail,5,0.243,18,0,True,6,False,2026-12-01 06:00:00
+CUST00451,d6b82b762078b405,Retail,99179.23,Upper Middle,797,Very Good,High School,Manufacturing,31,0.405,17,0,True,3,False,2026-12-01 06:00:00
+CUST00452,c4b737eba1a45357,Student,40037.78,Middle,677,Good,Bachelor,Manufacturing,28,0.14,3,0,False,6,False,2026-12-01 06:00:00
+CUST00453,d16be26e025fd7ee,Premium,81924.72,Upper Middle,607,Fair,High School,Finance,9,0.349,16,0,False,7,False,2026-12-01 06:00:00
+CUST00454,4b271e09b7028add,Retail,27783.56,Low,679,Good,Vocational,Hospitality,10,0.278,1,0,True,2,False,2026-12-01 06:00:00
+CUST00455,2a2843b8b3cf64a6,Retail,36390.77,Middle,762,Very Good,High School,Hospitality,24,0.303,16,0,False,0,False,2026-12-01 06:00:00
+CUST00456,7dc01aaaa2e712ff,Premium,71579.59,Middle,770,Very Good,Vocational,Technology,5,0.269,13,0,True,0,False,2026-12-01 06:00:00
+CUST00457,593d63d0b306d5bc,Retail,87131.5,Upper Middle,673,Good,Bachelor,Healthcare,5,0.197,1,0,True,6,False,2026-12-01 06:00:00
+CUST00458,2e84575547f88cb6,Small Business,46679.14,Middle,577,Poor,Master,Manufacturing,14,0.275,7,0,True,4,False,2026-12-01 06:00:00
+CUST00459,7848ac001cfa5c3d,Retail,39039.44,Middle,590,Fair,Master,Hospitality,9,0.287,5,0,True,9,False,2026-12-01 06:00:00
+CUST00460,205752da96dd4350,Small Business,96329.29,Upper Middle,635,Fair,Doctorate,Manufacturing,31,0.31,1,1,True,9,False,2026-12-01 06:00:00
+CUST00461,f70345bbb22e35d9,Retail,71939.86,Middle,667,Fair,High School,Healthcare,11,0.222,2,0,False,4,False,2026-12-01 06:00:00
+CUST00462,289ff703c4faae74,Retail,58564.69,Middle,838,Excellent,Bachelor,Healthcare,4,0.439,9,0,True,6,False,2026-12-01 06:00:00
+CUST00463,a059118266520e82,Premium,37119.22,Middle,758,Very Good,Doctorate,Manufacturing,20,0.346,12,4,False,0,False,2026-12-01 06:00:00
+CUST00464,4366a0a71e775aed,Retail,58826.9,Middle,766,Very Good,Doctorate,Technology,18,0.243,13,0,False,6,False,2026-12-01 06:00:00
+CUST00465,0f606f54628aac34,Small Business,83005.75,Upper Middle,708,Good,Bachelor,Retail,9,0.155,14,3,False,5,False,2026-12-01 06:00:00
+CUST00466,a18b3b2d047ae806,Premium,83136.28,Upper Middle,792,Very Good,High School,Retail,1,0.177,6,1,False,6,False,2026-12-01 06:00:00
+CUST00467,c53ca814ea645a9d,Retail,73642.2,Middle,752,Very Good,Bachelor,Retail,33,0.313,6,1,False,6,False,2026-12-01 06:00:00
+CUST00468,b9d3a7bd1c9bb128,Retail,134905.31,Upper Middle,681,Good,Master,Hospitality,22,0.453,15,0,True,3,False,2026-12-01 06:00:00
+CUST00469,a6fdd3b6c17c4aaf,Retail,35330.97,Middle,715,Good,Vocational,Healthcare,3,0.268,6,0,True,7,False,2026-12-01 06:00:00
+CUST00470,31208e3fe27a165c,Retail,63585.44,Middle,718,Good,High School,Retail,4,0.281,12,0,False,7,False,2026-12-01 06:00:00
+CUST00471,877e9e769f3a5a92,Retail,107797.7,Upper Middle,769,Very Good,Vocational,Retail,15,0.325,18,0,False,7,False,2026-12-01 06:00:00
+CUST00472,396b40dd88b6b61f,Student,155339.27,High,692,Good,Master,Healthcare,20,0.236,9,0,True,7,False,2026-12-01 06:00:00
+CUST00473,24fd05a5f425dcbb,Retail,52410.41,Middle,726,Good,High School,Hospitality,17,0.325,1,2,True,5,False,2026-12-01 06:00:00
+CUST00474,a3d277da19735326,Retail,35622.28,Middle,705,Good,High School,Healthcare,14,0.379,10,1,True,5,False,2026-12-01 06:00:00
+CUST00475,78064e2c08ed3c3a,Retail,124100.8,Upper Middle,647,Fair,Bachelor,Healthcare,23,0.451,1,0,True,4,False,2026-12-01 06:00:00
+CUST00476,7949ddec4e898522,Small Business,34260.68,Low,753,Very Good,High School,Finance,17,0.24,11,0,True,4,False,2026-12-01 06:00:00
+CUST00477,f3c18fd88f1e9165,Student,62401.88,Middle,719,Good,High School,Manufacturing,32,0.284,2,1,False,4,False,2026-12-01 06:00:00
+CUST00478,ea513c0d0a86521a,Student,55333.41,Middle,651,Fair,Doctorate,Finance,1,0.188,12,0,False,9,False,2026-12-01 06:00:00
+CUST00479,a0f33e978ee1b6ba,Small Business,51630.72,Middle,742,Very Good,Master,Manufacturing,26,0.258,12,0,False,2,False,2026-12-01 06:00:00
+CUST00480,b847c6b6004989cc,Retail,27299.36,Low,618,Fair,Doctorate,Retail,24,0.144,2,0,False,6,False,2026-12-01 06:00:00
+CUST00481,9de04406518acb45,Retail,59484.57,Middle,672,Good,Bachelor,Manufacturing,33,0.253,8,0,False,9,False,2026-12-01 06:00:00
+CUST00482,2fd425c18d6d6707,Premium,62215.24,Middle,594,Fair,Bachelor,Healthcare,11,0.202,11,0,False,6,False,2026-12-01 06:00:00
+CUST00483,45e719f98727806e,Retail,55757.25,Middle,771,Very Good,Vocational,Public Sector,5,0.152,14,0,True,6,False,2026-12-01 06:00:00
+CUST00484,9b4384d23110ec95,Retail,73051.62,Middle,726,Good,Vocational,Hospitality,35,0.123,2,1,False,6,False,2026-12-01 06:00:00
+CUST00485,ba12eaa869af6940,Small Business,96363.97,Upper Middle,793,Very Good,Master,Technology,14,0.304,9,1,True,8,False,2026-12-01 06:00:00
+CUST00486,b45a8e12039fb2bf,Retail,82961.57,Upper Middle,716,Good,Vocational,Public Sector,32,0.02,16,0,False,9,False,2026-12-01 06:00:00
+CUST00487,32b4ef9097025726,Retail,80590.68,Upper Middle,783,Very Good,High School,Finance,24,0.179,18,0,False,4,False,2026-12-01 06:00:00
+CUST00488,b93144ca7140f27d,Small Business,35714.88,Middle,696,Good,Bachelor,Technology,6,0.269,14,0,True,4,False,2026-12-01 06:00:00
+CUST00489,75c5965c33b28141,Student,50292.84,Middle,627,Fair,Bachelor,Healthcare,7,0.207,15,0,True,0,False,2026-12-01 06:00:00
+CUST00490,1b8a53a7f2116727,Retail,60516.13,Middle,733,Good,Bachelor,Finance,13,0.38,5,3,False,0,False,2026-12-01 06:00:00
+CUST00491,48370e9e7bdb2fe7,Retail,61332.56,Middle,683,Good,Doctorate,Public Sector,8,0.255,13,0,True,8,False,2026-12-01 06:00:00
+CUST00492,77e78355dd44f4e2,Retail,73644.14,Middle,628,Fair,Vocational,Retail,26,0.258,15,0,True,9,False,2026-12-01 06:00:00
+CUST00493,4b4f311415c461d4,Premium,30957.18,Low,698,Good,Master,Hospitality,31,0.22,8,1,True,3,False,2026-12-01 06:00:00
+CUST00494,47de4b2d92f8ca2a,Retail,85073.25,Upper Middle,772,Very Good,High School,Public Sector,1,0.235,2,0,False,3,False,2026-12-01 06:00:00
+CUST00495,65ecbb11cf6d1922,Small Business,75456.53,Upper Middle,630,Fair,Bachelor,Manufacturing,34,0.119,6,0,False,1,False,2026-12-01 06:00:00
+CUST00496,4bc169632d6cb600,Small Business,97411.44,Upper Middle,604,Fair,Doctorate,Manufacturing,26,0.243,10,0,True,1,False,2026-12-01 06:00:00
+CUST00497,97021af811dfe40a,Premium,157777.49,High,655,Fair,Master,Hospitality,34,0.213,8,0,True,6,False,2026-12-01 06:00:00
+CUST00498,40adaf4c0ff7f33f,Retail,49380.08,Middle,727,Good,Master,Healthcare,19,0.434,9,0,True,8,False,2026-12-01 06:00:00
+CUST00499,51df4fca4abb2801,Retail,42689.54,Middle,735,Good,Vocational,Public Sector,25,0.133,18,1,True,3,False,2026-12-01 06:00:00
+CUST00500,8df6e80b2158e5ff,Premium,56428.86,Middle,578,Poor,Bachelor,Hospitality,28,0.261,13,2,False,2,False,2026-12-01 06:00:00
+CUST00501,c534269e63b511db,Retail,89645.09,Upper Middle,616,Fair,Master,Hospitality,35,0.405,9,2,False,8,False,2026-12-01 06:00:00
+CUST00502,53f4c484f93c59e8,Retail,55571.92,Middle,642,Fair,Doctorate,Hospitality,10,0.143,16,1,True,0,False,2026-12-01 06:00:00
+CUST00503,8f5e2e6d5d5c83a1,Small Business,85844.29,Upper Middle,670,Good,High School,Finance,14,0.02,14,1,False,0,False,2026-12-01 06:00:00
+CUST00504,15220c5d2464c2f0,Retail,71351.0,Middle,693,Good,Doctorate,Retail,25,0.207,17,0,False,4,False,2026-12-01 06:00:00
+CUST00505,b48474e6fa807e2e,Retail,64590.27,Middle,731,Good,High School,Manufacturing,2,0.373,2,0,False,3,False,2026-12-01 06:00:00
+CUST00506,6f5c0a65e664bb0e,Retail,79277.35,Upper Middle,693,Good,Doctorate,Finance,18,0.555,2,4,False,6,False,2026-12-01 06:00:00
+CUST00507,e8f59393ad7d1a83,Retail,47831.3,Middle,678,Good,Bachelor,Retail,5,0.339,6,2,True,9,False,2026-12-01 06:00:00
+CUST00508,b371d4b33e4b745a,Retail,165003.79,High,700,Good,Vocational,Retail,8,0.368,5,3,True,1,False,2026-12-01 06:00:00
+CUST00509,2581ed9ccc4e10ed,Retail,46011.86,Middle,656,Fair,High School,Healthcare,34,0.389,4,0,True,3,False,2026-12-01 06:00:00
+CUST00510,bd37b81774cfb00b,Premium,48256.03,Middle,823,Excellent,Master,Manufacturing,16,0.286,6,0,True,0,False,2026-12-01 06:00:00
+CUST00511,cdfc136d3e0d90f8,Retail,18559.54,Low,705,Good,Bachelor,Retail,14,0.324,7,0,True,5,False,2026-12-01 06:00:00
+CUST00512,d1233914c80ef617,Retail,61124.51,Middle,712,Good,Master,Technology,34,0.258,9,1,True,6,False,2026-12-01 06:00:00
+CUST00513,8c0537c20b01c9bc,Premium,59621.65,Middle,621,Fair,Master,Hospitality,16,0.177,9,0,True,7,False,2026-12-01 06:00:00
+CUST00514,30e276e0565cda7a,Retail,57881.2,Middle,790,Very Good,Vocational,Manufacturing,6,0.175,11,0,True,1,False,2026-12-01 06:00:00
+CUST00515,c3ed85c5d6cd25ca,Retail,86415.82,Upper Middle,700,Good,Vocational,Healthcare,22,0.226,2,0,False,4,False,2026-12-01 06:00:00
+CUST00516,a0fc6c93452fa859,Small Business,91623.8,Upper Middle,716,Good,Vocational,Manufacturing,18,0.188,9,0,True,2,False,2026-12-01 06:00:00
+CUST00517,cc194828d8bfa211,Retail,72321.27,Middle,673,Good,Bachelor,Manufacturing,22,0.242,12,1,True,4,False,2026-12-01 06:00:00
+CUST00518,d41f01e614b08121,Premium,58947.81,Middle,741,Very Good,Bachelor,Healthcare,13,0.21,11,2,True,5,False,2026-12-01 06:00:00
+CUST00519,4376c58d3f7b4a91,Retail,40095.66,Middle,717,Good,High School,Finance,18,0.287,2,0,True,2,False,2026-12-01 06:00:00
+CUST00520,174d5745339ae594,Premium,48351.36,Middle,700,Good,Vocational,Retail,9,0.302,8,0,False,3,False,2026-12-01 06:00:00
+CUST00521,f797d7bed089a1cf,Small Business,44107.92,Middle,823,Excellent,Bachelor,Finance,29,0.136,9,0,True,1,False,2026-12-01 06:00:00
+CUST00522,55db18467956ba35,Premium,46440.43,Middle,764,Very Good,Master,Technology,26,0.337,12,1,True,5,False,2026-12-01 06:00:00
+CUST00523,b1d0e298747150b3,Retail,36186.92,Middle,663,Fair,Bachelor,Hospitality,30,0.392,11,0,True,2,False,2026-12-01 06:00:00
+CUST00524,842b1caf24226c7f,Retail,73763.11,Middle,718,Good,High School,Finance,24,0.425,16,1,False,6,False,2026-12-01 06:00:00
+CUST00525,9c20dea866a30fce,Student,112127.41,Upper Middle,663,Fair,High School,Technology,15,0.38,14,3,True,7,False,2026-12-01 06:00:00
+CUST00526,1b3674d7d2776964,Retail,22534.12,Low,577,Poor,Doctorate,Finance,25,0.458,13,0,True,6,False,2026-12-01 06:00:00
+CUST00527,1ae2d0321c803f6a,Small Business,52426.76,Middle,652,Fair,High School,Retail,4,0.307,14,2,False,4,False,2026-12-01 06:00:00
+CUST00528,509ae18688338377,Small Business,44869.71,Middle,693,Good,Bachelor,Hospitality,19,0.344,8,0,False,1,False,2026-12-01 06:00:00
+CUST00529,0f03d462c6e348a0,Retail,53486.5,Middle,510,Poor,Master,Technology,27,0.25,11,0,False,9,False,2026-12-01 06:00:00
+CUST00530,ee2effd8e5326ae1,Retail,55070.67,Middle,655,Fair,Vocational,Retail,22,0.131,9,0,False,5,False,2026-12-01 06:00:00
+CUST00531,becfca968196da0e,Retail,53830.14,Middle,631,Fair,High School,Hospitality,34,0.356,17,0,False,8,False,2026-12-01 06:00:00
+CUST00532,8e70125a9d6b0d42,Retail,35136.72,Middle,574,Poor,Doctorate,Hospitality,32,0.434,13,0,True,3,True,2026-12-01 06:00:00
+CUST00533,1e1c08734110bdbd,Retail,69475.96,Middle,662,Fair,High School,Public Sector,17,0.253,5,0,False,9,False,2026-12-01 06:00:00
+CUST00534,096accd04b62a797,Retail,69261.45,Middle,659,Fair,Master,Manufacturing,29,0.387,3,0,False,1,False,2026-12-01 06:00:00
+CUST00535,7967430b1cabbd9e,Retail,49092.34,Middle,727,Good,Bachelor,Hospitality,29,0.255,4,1,True,7,False,2026-12-01 06:00:00
+CUST00536,f669c31f70be538e,Student,60150.25,Middle,688,Good,Doctorate,Technology,30,0.405,7,0,True,2,False,2026-12-01 06:00:00
+CUST00537,6812c99404644ae3,Retail,27621.22,Low,580,Fair,Bachelor,Healthcare,19,0.276,9,0,True,9,True,2026-12-01 06:00:00
+CUST00538,76701a90a65b86b0,Retail,74511.01,Middle,695,Good,Bachelor,Finance,4,0.448,3,0,True,5,False,2026-12-01 06:00:00
+CUST00539,b4a1626b65d41371,Student,69420.78,Middle,670,Good,Vocational,Public Sector,30,0.157,6,0,True,4,False,2026-12-01 06:00:00
+CUST00540,54ac8f20d140792f,Retail,46453.28,Middle,725,Good,Doctorate,Public Sector,27,0.241,3,0,True,5,False,2026-12-01 06:00:00
+CUST00541,29b6dc76e004483f,Retail,41533.4,Middle,700,Good,High School,Public Sector,24,0.167,12,0,False,3,False,2026-12-01 06:00:00
+CUST00542,6ee1574ec5ecb64f,Retail,62518.34,Middle,665,Fair,Bachelor,Healthcare,28,0.421,10,0,False,5,False,2026-12-01 06:00:00
+CUST00543,a75f52610373f2d8,Retail,37065.17,Middle,729,Good,Master,Finance,23,0.303,2,0,False,1,False,2026-12-01 06:00:00
+CUST00544,4f71359cb2bb283c,Premium,34388.88,Low,654,Fair,High School,Manufacturing,17,0.3,1,3,True,1,False,2026-12-01 06:00:00
+CUST00545,78a49101eea5adee,Retail,68392.56,Middle,545,Poor,Master,Technology,4,0.191,5,0,False,4,False,2026-12-01 06:00:00
+CUST00546,eefc04079622dacc,Retail,85004.27,Upper Middle,679,Good,Bachelor,Healthcare,28,0.408,5,0,False,8,False,2026-12-01 06:00:00
+CUST00547,f1281dd0885bf852,Premium,66616.91,Middle,694,Good,Doctorate,Technology,22,0.227,17,0,False,0,False,2026-12-01 06:00:00
+CUST00548,525337929fbcfc15,Retail,88072.38,Upper Middle,700,Good,High School,Retail,14,0.142,10,0,False,6,True,2026-12-01 06:00:00
+CUST00549,631c63937bf2f802,Retail,80166.14,Upper Middle,616,Fair,Vocational,Public Sector,33,0.193,3,1,True,7,False,2026-12-01 06:00:00
+CUST00550,9f36372449a6ba0b,Small Business,46095.79,Middle,709,Good,Master,Manufacturing,34,0.287,2,0,False,7,False,2026-12-01 06:00:00
+CUST00551,b2229daab4e54100,Retail,23540.8,Low,735,Good,Bachelor,Technology,20,0.097,8,0,False,7,False,2026-12-01 06:00:00
+CUST00552,82ac16e63e9394b9,Retail,39458.17,Middle,691,Good,High School,Public Sector,20,0.479,1,0,True,1,False,2026-12-01 06:00:00
+CUST00553,403e83a00cb433fa,Retail,104621.1,Upper Middle,689,Good,High School,Manufacturing,24,0.425,13,0,True,8,False,2026-12-01 06:00:00
+CUST00554,6bc56461be8b4baf,Premium,33670.27,Low,711,Good,High School,Retail,2,0.31,13,0,False,6,False,2026-12-01 06:00:00
+CUST00555,a83724b7c5a3ae0e,Retail,55485.79,Middle,694,Good,Master,Manufacturing,30,0.171,16,2,False,5,False,2026-12-01 06:00:00
+CUST00556,7b3687fc74a53362,Retail,47583.59,Middle,615,Fair,Master,Hospitality,24,0.367,8,0,False,5,False,2026-12-01 06:00:00
+CUST00557,701de3c46464ba5f,Small Business,244378.63,High,635,Fair,Master,Hospitality,27,0.038,14,0,True,0,False,2026-12-01 06:00:00
+CUST00558,19bf24ff08b7b7cb,Retail,77530.28,Upper Middle,688,Good,High School,Retail,16,0.246,2,0,False,0,False,2026-12-01 06:00:00
+CUST00559,4db8a0e8dff6e839,Small Business,62279.39,Middle,653,Fair,Doctorate,Retail,4,0.281,14,0,False,4,False,2026-12-01 06:00:00
+CUST00560,177129aba1b9fe1f,Retail,74226.4,Middle,788,Very Good,Bachelor,Hospitality,16,0.351,17,0,False,4,False,2026-12-01 06:00:00
+CUST00561,f1b58d02151ccfc1,Student,74470.99,Middle,682,Good,Doctorate,Finance,32,0.221,11,0,False,9,False,2026-12-01 06:00:00
+CUST00562,c8b373a2155ab96b,Retail,36344.69,Middle,587,Fair,Master,Healthcare,17,0.251,16,1,True,1,True,2026-12-01 06:00:00
+CUST00563,a84c003992313c1e,Small Business,61023.04,Middle,685,Good,Vocational,Technology,21,0.213,14,0,False,5,False,2026-12-01 06:00:00
+CUST00564,de193e3675725e53,Retail,85050.91,Upper Middle,608,Fair,Doctorate,Hospitality,3,0.293,5,3,True,8,False,2026-12-01 06:00:00
+CUST00565,a0a6cf40d9f78cdf,Small Business,69651.93,Middle,850,Excellent,High School,Finance,16,0.043,5,0,True,6,False,2026-12-01 06:00:00
+CUST00566,bb05066a6656fe9d,Premium,88786.17,Upper Middle,735,Good,Doctorate,Healthcare,28,0.335,12,0,False,3,False,2026-12-01 06:00:00
+CUST00567,495c90268c3dd9bc,Retail,46419.51,Middle,630,Fair,Doctorate,Hospitality,28,0.204,9,0,True,6,False,2026-12-01 06:00:00
+CUST00568,b8f50295d25b6f65,Small Business,30786.95,Low,654,Fair,Bachelor,Public Sector,32,0.349,17,0,True,6,False,2026-12-01 06:00:00
+CUST00569,46fedfc3294c06c8,Retail,25003.56,Low,735,Good,Doctorate,Finance,32,0.318,14,2,False,5,False,2026-12-01 06:00:00
+CUST00570,b74ac872a7c0b95b,Student,44079.42,Middle,775,Very Good,Bachelor,Finance,10,0.373,12,0,True,9,False,2026-12-01 06:00:00
+CUST00571,f06d25fbb20cb865,Premium,84450.5,Upper Middle,708,Good,Doctorate,Technology,28,0.27,14,0,True,4,False,2026-12-01 06:00:00
+CUST00572,86513c1e95b3ef67,Retail,66634.29,Middle,571,Poor,Vocational,Retail,32,0.291,15,1,False,9,False,2026-12-01 06:00:00
+CUST00573,fcc448f97de95633,Small Business,53388.45,Middle,665,Fair,Vocational,Public Sector,15,0.142,2,0,True,2,False,2026-12-01 06:00:00
+CUST00574,abb4d765ed31ec6c,Retail,65644.22,Middle,741,Very Good,Master,Public Sector,9,0.379,18,1,True,6,False,2026-12-01 06:00:00
+CUST00575,52f8b490a64afaf8,Student,37492.09,Middle,753,Very Good,Doctorate,Public Sector,1,0.25,12,1,False,2,False,2026-12-01 06:00:00
+CUST00576,d6d3bccb6be5c64b,Retail,61520.68,Middle,579,Poor,Bachelor,Public Sector,20,0.379,11,1,False,0,False,2026-12-01 06:00:00
+CUST00577,ffbfbbd4c4765fb6,Retail,61838.46,Middle,733,Good,Doctorate,Technology,6,0.203,13,0,True,7,False,2026-12-01 06:00:00
+CUST00578,433ffa9cc51ae052,Retail,54786.47,Middle,822,Excellent,Bachelor,Technology,32,0.217,7,0,True,5,False,2026-12-01 06:00:00
+CUST00579,12c9e5dff4272f0c,Retail,52936.85,Middle,580,Fair,High School,Retail,3,0.406,16,2,False,9,False,2026-12-01 06:00:00
+CUST00580,f0d6fafa99a8d646,Premium,60995.07,Middle,755,Very Good,Master,Technology,14,0.437,12,0,True,3,False,2026-12-01 06:00:00
+CUST00581,0f65fb8248c6e212,Retail,33896.45,Low,614,Fair,Bachelor,Healthcare,16,0.176,6,2,False,8,False,2026-12-01 06:00:00
+CUST00582,b1610e7507e33d23,Premium,67089.24,Middle,612,Fair,Master,Healthcare,28,0.205,5,0,True,4,False,2026-12-01 06:00:00
+CUST00583,b220f24bfa48336f,Small Business,41480.65,Middle,702,Good,Vocational,Hospitality,8,0.395,4,0,False,8,False,2026-12-01 06:00:00
+CUST00584,9700cf71668640d0,Retail,55629.96,Middle,769,Very Good,Bachelor,Finance,13,0.351,2,4,True,0,False,2026-12-01 06:00:00
+CUST00585,00ef57175e2c898a,Retail,43176.44,Middle,623,Fair,Bachelor,Retail,10,0.075,18,0,True,6,False,2026-12-01 06:00:00
+CUST00586,96ed5ff7dd2dfee1,Student,70743.76,Middle,711,Good,Doctorate,Hospitality,11,0.228,13,0,True,2,False,2026-12-01 06:00:00
+CUST00587,a84388bde070354d,Retail,31098.62,Low,712,Good,High School,Public Sector,1,0.413,17,1,False,8,False,2026-12-01 06:00:00
+CUST00588,9e0807abcd72a07d,Retail,53790.2,Middle,550,Poor,Doctorate,Manufacturing,19,0.26,18,0,False,0,False,2026-12-01 06:00:00
+CUST00589,fc7ffe27f1e1ec30,Premium,64108.13,Middle,769,Very Good,Bachelor,Technology,23,0.294,3,1,False,5,False,2026-12-01 06:00:00
+CUST00590,2d961871f9dfa0b6,Retail,82130.05,Upper Middle,610,Fair,Master,Retail,13,0.353,16,0,True,4,False,2026-12-01 06:00:00
+CUST00591,e6ac3f2c1624483e,Small Business,33174.99,Low,661,Fair,High School,Hospitality,16,0.301,2,0,False,8,False,2026-12-01 06:00:00
+CUST00592,505c09a9033f2ab6,Retail,31620.66,Low,684,Good,Vocational,Manufacturing,18,0.341,10,0,False,1,False,2026-12-01 06:00:00
+CUST00593,2a0a5e47c7835ac6,Retail,57954.25,Middle,681,Good,Doctorate,Technology,34,0.306,9,4,True,6,False,2026-12-01 06:00:00
+CUST00594,5d041d43c4330367,Premium,25209.9,Low,598,Fair,High School,Technology,10,0.251,7,0,True,0,False,2026-12-01 06:00:00
+CUST00595,bcffe95f2ee3ea97,Student,74381.65,Middle,588,Fair,Doctorate,Technology,33,0.23,16,0,False,7,False,2026-12-01 06:00:00
+CUST00596,e24b5d579ac4db47,Retail,114284.3,Upper Middle,695,Good,Doctorate,Technology,11,0.221,5,0,True,2,False,2026-12-01 06:00:00
+CUST00597,de3f276aa326d8ca,Retail,100499.96,Upper Middle,784,Very Good,High School,Manufacturing,34,0.444,4,0,False,7,False,2026-12-01 06:00:00
+CUST00598,c6c9b34810745bb0,Retail,82242.46,Upper Middle,648,Fair,Vocational,Retail,22,0.408,2,3,True,5,False,2026-12-01 06:00:00
+CUST00599,f91400ca2743a575,Small Business,70054.92,Middle,653,Fair,Bachelor,Technology,35,0.274,5,0,True,9,False,2026-12-01 06:00:00
+CUST00600,98f14986f8f127db,Retail,41551.44,Middle,638,Fair,Bachelor,Manufacturing,1,0.236,17,0,True,1,False,2026-12-01 06:00:00
+CUST00601,aa07d67fe960ede8,Small Business,51705.35,Middle,803,Excellent,Master,Retail,33,0.341,7,0,False,3,False,2026-12-01 06:00:00
+CUST00602,6619f44fc2c321f9,Retail,218210.92,High,734,Good,Doctorate,Manufacturing,25,0.267,4,1,False,3,False,2026-12-01 06:00:00
+CUST00603,208a3c34d876b1b0,Premium,22692.74,Low,663,Fair,High School,Manufacturing,29,0.072,8,1,True,2,False,2026-12-01 06:00:00
+CUST00604,8142fd906ae29a25,Retail,54631.46,Middle,684,Good,Doctorate,Technology,27,0.412,10,1,False,3,False,2026-12-01 06:00:00
+CUST00605,e69cf695163fbb0e,Student,47687.71,Middle,623,Fair,Vocational,Finance,21,0.242,10,0,False,4,False,2026-12-01 06:00:00
+CUST00606,c9c91f6d687d2851,Small Business,163070.25,High,739,Good,Vocational,Hospitality,24,0.474,17,3,False,4,True,2026-12-01 06:00:00
+CUST00607,380dfb5ce0147d8b,Small Business,51012.11,Middle,720,Good,Doctorate,Healthcare,26,0.402,2,1,True,5,False,2026-12-01 06:00:00
+CUST00608,cbb454d1ea96ff42,Premium,31943.32,Low,659,Fair,Master,Public Sector,24,0.424,6,1,True,3,False,2026-12-01 06:00:00
+CUST00609,88b75d7046c9e8d0,Student,140617.03,Upper Middle,706,Good,Vocational,Technology,8,0.374,3,1,True,3,False,2026-12-01 06:00:00
+CUST00610,d58fbf867aeb70e7,Retail,81343.37,Upper Middle,663,Fair,Master,Retail,22,0.266,11,0,True,4,False,2026-12-01 06:00:00
+CUST00611,3aedec325e2e3500,Retail,40101.76,Middle,799,Very Good,Master,Technology,15,0.334,12,1,False,9,False,2026-12-01 06:00:00
+CUST00612,f014e76b83cb06d2,Retail,70879.75,Middle,691,Good,Bachelor,Manufacturing,23,0.02,17,0,True,9,False,2026-12-01 06:00:00
+CUST00613,c052029684477bbf,Premium,33612.86,Low,780,Very Good,Doctorate,Hospitality,2,0.4,9,0,False,7,False,2026-12-01 06:00:00
+CUST00614,c244d1ce467cc079,Retail,55345.86,Middle,741,Very Good,High School,Retail,23,0.258,12,1,True,5,False,2026-12-01 06:00:00
+CUST00615,1d74fdd8da194366,Retail,36338.77,Middle,675,Good,Doctorate,Hospitality,32,0.275,11,0,True,3,False,2026-12-01 06:00:00
+CUST00616,58578435b00ed31c,Retail,17593.71,Low,683,Good,High School,Technology,18,0.118,18,0,True,8,False,2026-12-01 06:00:00
+CUST00617,8b4a0eb3dcb3677f,Premium,18317.77,Low,674,Good,Vocational,Finance,15,0.22,6,1,True,2,False,2026-12-01 06:00:00
+CUST00618,6ce7935da3cbdd00,Small Business,55208.76,Middle,782,Very Good,Bachelor,Technology,28,0.263,16,3,True,4,False,2026-12-01 06:00:00
+CUST00619,3ea6171f7c51b038,Student,45882.87,Middle,616,Fair,Master,Hospitality,5,0.088,12,2,False,8,False,2026-12-01 06:00:00
+CUST00620,cd0401f37c65fc67,Small Business,60591.49,Middle,689,Good,High School,Manufacturing,12,0.175,18,3,True,1,False,2026-12-01 06:00:00
+CUST00621,d83ee0c53251176c,Small Business,40031.74,Middle,780,Very Good,Vocational,Finance,25,0.313,12,0,False,1,False,2026-12-01 06:00:00
+CUST00622,2ffb89ffe1dedc54,Small Business,120962.42,Upper Middle,745,Very Good,High School,Finance,28,0.405,10,0,True,7,False,2026-12-01 06:00:00
+CUST00623,b5c8c7b32fbf2ac5,Premium,29941.05,Low,692,Good,Bachelor,Hospitality,6,0.22,14,1,True,4,False,2026-12-01 06:00:00
+CUST00624,55721d0ded1c7762,Premium,45310.16,Middle,666,Fair,Doctorate,Technology,20,0.241,10,1,False,8,False,2026-12-01 06:00:00
+CUST00625,c283434385751a6f,Student,108055.11,Upper Middle,709,Good,High School,Public Sector,11,0.268,14,2,True,0,False,2026-12-01 06:00:00
+CUST00626,fa45bfdd0f2b82bd,Retail,136397.57,Upper Middle,776,Very Good,High School,Retail,24,0.397,10,0,False,3,False,2026-12-01 06:00:00
+CUST00627,6c1e669138ef30a3,Premium,51324.81,Middle,694,Good,High School,Retail,20,0.306,6,0,False,0,False,2026-12-01 06:00:00
+CUST00628,55b8785d531c44ae,Premium,42760.4,Middle,735,Good,High School,Retail,29,0.058,1,0,False,8,False,2026-12-01 06:00:00
+CUST00629,9094b9a9e0cef317,Retail,30812.0,Low,798,Very Good,Bachelor,Retail,26,0.167,2,0,True,8,True,2026-12-01 06:00:00
+CUST00630,179a17bc6d849f03,Premium,50426.87,Middle,791,Very Good,Bachelor,Hospitality,31,0.314,6,0,False,9,False,2026-12-01 06:00:00
+CUST00631,16b719ff1542ab11,Student,58544.07,Middle,764,Very Good,Master,Manufacturing,1,0.301,13,2,True,9,False,2026-12-01 06:00:00
+CUST00632,a8ba0684862e0dd7,Small Business,91791.16,Upper Middle,832,Excellent,High School,Finance,20,0.248,10,0,False,6,False,2026-12-01 06:00:00
+CUST00633,7f02a6d5ad6cd6b5,Premium,47589.7,Middle,735,Good,Bachelor,Retail,3,0.299,8,2,True,3,False,2026-12-01 06:00:00
+CUST00634,51f871c86458e3e5,Retail,49813.18,Middle,667,Fair,Bachelor,Retail,17,0.122,5,0,True,6,False,2026-12-01 06:00:00
+CUST00635,3873250eefc3666b,Small Business,53087.67,Middle,622,Fair,Bachelor,Hospitality,13,0.061,4,0,False,7,False,2026-12-01 06:00:00
+CUST00636,130db1bcc2d60bc6,Retail,69174.78,Middle,712,Good,Bachelor,Finance,28,0.527,5,0,True,3,False,2026-12-01 06:00:00
+CUST00637,151f9cf45b13bb6b,Retail,114805.52,Upper Middle,723,Good,Bachelor,Hospitality,5,0.217,11,0,False,2,False,2026-12-01 06:00:00
+CUST00638,0b2c0968841b91e5,Small Business,122386.37,Upper Middle,779,Very Good,Vocational,Retail,22,0.163,8,1,False,9,False,2026-12-01 06:00:00
+CUST00639,0568fe5e12200408,Retail,54217.76,Middle,818,Excellent,Vocational,Public Sector,1,0.429,3,0,True,3,False,2026-12-01 06:00:00
+CUST00640,37a301a66e8bca7f,Small Business,70031.33,Middle,818,Excellent,Master,Healthcare,19,0.415,2,0,True,8,False,2026-12-01 06:00:00
+CUST00641,590f72749e961b04,Small Business,40702.43,Middle,689,Good,High School,Technology,3,0.185,8,4,True,0,False,2026-12-01 06:00:00
+CUST00642,fb41a85064bc2a59,Retail,54724.56,Middle,626,Fair,Bachelor,Manufacturing,18,0.398,18,0,True,5,False,2026-12-01 06:00:00
+CUST00643,ce1d7b386775c85f,Small Business,35643.88,Middle,668,Fair,High School,Healthcare,32,0.27,7,0,True,0,False,2026-12-01 06:00:00
+CUST00644,5229b03dbcfd7dd2,Student,30679.99,Low,598,Fair,High School,Public Sector,12,0.366,6,0,False,9,True,2026-12-01 06:00:00
+CUST00645,0af8a95a01549b0f,Retail,48572.17,Middle,658,Fair,High School,Manufacturing,12,0.265,1,0,True,6,False,2026-12-01 06:00:00
+CUST00646,46366993562f25b3,Premium,29691.08,Low,791,Very Good,Doctorate,Manufacturing,30,0.342,14,0,True,7,False,2026-12-01 06:00:00
+CUST00647,618925d5f4d5d476,Premium,51125.48,Middle,632,Fair,Doctorate,Manufacturing,25,0.216,6,0,True,8,False,2026-12-01 06:00:00
+CUST00648,7cbf5981fa6d7a4a,Retail,38028.27,Middle,583,Fair,Master,Public Sector,6,0.414,5,0,False,9,False,2026-12-01 06:00:00
+CUST00649,a8bb50b493ba2ef1,Retail,143236.94,Upper Middle,607,Fair,Vocational,Hospitality,28,0.247,2,4,True,7,False,2026-12-01 06:00:00
+CUST00650,24df963158e93242,Retail,35374.27,Middle,788,Very Good,Doctorate,Public Sector,28,0.494,14,0,False,1,False,2026-12-01 06:00:00
+CUST00651,f0c7e002e8c25ca6,Retail,49131.17,Middle,647,Fair,High School,Finance,2,0.214,9,0,False,2,False,2026-12-01 06:00:00
+CUST00652,6251d7a51413e952,Student,70746.87,Middle,680,Good,High School,Manufacturing,22,0.02,12,0,True,2,False,2026-12-01 06:00:00
+CUST00653,b8b2a7ed9ccae1d2,Retail,86921.97,Upper Middle,678,Good,High School,Healthcare,24,0.16,12,0,False,1,False,2026-12-01 06:00:00
+CUST00654,53ba86e5bb371a04,Retail,30683.85,Low,612,Fair,Vocational,Retail,13,0.297,8,0,False,6,False,2026-12-01 06:00:00
+CUST00655,fba113621cde87ae,Student,57791.89,Middle,687,Good,High School,Healthcare,25,0.183,8,0,True,0,False,2026-12-01 06:00:00
+CUST00656,f2e2bde94bb92d76,Retail,62783.06,Middle,673,Good,Master,Hospitality,15,0.469,12,0,False,1,False,2026-12-01 06:00:00
+CUST00657,3b061f9fb6cdf468,Retail,30425.59,Low,727,Good,Bachelor,Healthcare,13,0.153,17,0,False,2,False,2026-12-01 06:00:00
+CUST00658,ff405d3b8d2e2c27,Retail,26860.86,Low,754,Very Good,Doctorate,Retail,6,0.409,18,0,False,6,False,2026-12-01 06:00:00
+CUST00659,b017678419771d94,Student,128625.01,Upper Middle,655,Fair,Doctorate,Technology,31,0.202,2,0,True,7,False,2026-12-01 06:00:00
+CUST00660,c6c103021fe7a388,Small Business,91792.35,Upper Middle,621,Fair,Bachelor,Public Sector,26,0.191,2,0,True,9,False,2026-12-01 06:00:00
+CUST00661,08d87592865369f2,Retail,45232.88,Middle,597,Fair,Bachelor,Hospitality,33,0.129,13,0,True,2,False,2026-12-01 06:00:00
+CUST00662,329f5d921c75d136,Retail,96502.53,Upper Middle,815,Excellent,Vocational,Finance,15,0.329,8,0,True,4,False,2026-12-01 06:00:00
+CUST00663,33426e559fea418e,Retail,18975.34,Low,748,Very Good,Doctorate,Hospitality,13,0.21,3,0,True,8,False,2026-12-01 06:00:00
+CUST00664,ec2b50af69d07d01,Retail,93464.77,Upper Middle,736,Good,Doctorate,Retail,18,0.168,12,2,True,9,False,2026-12-01 06:00:00
+CUST00665,8383e592ff605112,Small Business,48883.27,Middle,729,Good,High School,Manufacturing,6,0.215,2,0,True,9,False,2026-12-01 06:00:00
+CUST00666,a46d921f7b989715,Retail,53719.11,Middle,587,Fair,High School,Finance,35,0.231,6,0,True,7,False,2026-12-01 06:00:00
+CUST00667,06d8f0e41279bf7a,Premium,59139.87,Middle,701,Good,High School,Healthcare,4,0.4,4,0,True,7,False,2026-12-01 06:00:00
+CUST00668,e01f95ca00b48824,Premium,70841.45,Middle,664,Fair,Bachelor,Public Sector,25,0.279,11,0,False,2,False,2026-12-01 06:00:00
+CUST00669,eaebc49ab6da7107,Premium,24703.44,Low,611,Fair,Doctorate,Retail,11,0.203,18,0,False,6,False,2026-12-01 06:00:00
+CUST00670,e08e078bcdbbc6cf,Small Business,53976.2,Middle,749,Very Good,Master,Hospitality,22,0.356,15,1,True,1,False,2026-12-01 06:00:00
+CUST00671,f8da994f79ac15e0,Premium,28727.05,Low,711,Good,Vocational,Technology,19,0.241,13,0,True,3,False,2026-12-01 06:00:00
+CUST00672,53540e564b6bdaca,Retail,72132.76,Middle,581,Fair,High School,Technology,19,0.369,4,0,True,8,False,2026-12-01 06:00:00
+CUST00673,27429f5ba827c8de,Retail,99760.02,Upper Middle,694,Good,Bachelor,Hospitality,18,0.286,2,0,True,7,False,2026-12-01 06:00:00
+CUST00674,aec40a1b66cff227,Retail,77665.95,Upper Middle,564,Poor,Doctorate,Healthcare,29,0.356,12,3,False,4,False,2026-12-01 06:00:00
+CUST00675,a056ba8398a03dab,Retail,67991.84,Middle,698,Good,Doctorate,Manufacturing,22,0.303,13,0,True,4,False,2026-12-01 06:00:00
+CUST00676,f40006132e72d735,Student,59304.31,Middle,850,Excellent,Doctorate,Public Sector,33,0.245,15,0,True,8,False,2026-12-01 06:00:00
+CUST00677,4718b6968a23233c,Small Business,69318.62,Middle,759,Very Good,Master,Technology,13,0.18,14,0,False,7,False,2026-12-01 06:00:00
+CUST00678,766940c0a07ea72f,Retail,22865.55,Low,606,Fair,Master,Manufacturing,28,0.375,17,0,False,3,False,2026-12-01 06:00:00
+CUST00679,832156b28550a950,Retail,83254.63,Upper Middle,713,Good,Vocational,Manufacturing,10,0.298,11,1,True,7,False,2026-12-01 06:00:00
+CUST00680,b79294dd380b1440,Retail,32303.77,Low,651,Fair,Doctorate,Finance,21,0.303,5,0,True,0,False,2026-12-01 06:00:00
+CUST00681,f95c44679651fc47,Retail,124055.0,Upper Middle,779,Very Good,Doctorate,Finance,18,0.385,17,2,True,9,False,2026-12-01 06:00:00
+CUST00682,0cee9067efb9ac20,Retail,49625.65,Middle,678,Good,Doctorate,Retail,29,0.369,6,1,True,9,False,2026-12-01 06:00:00
+CUST00683,d1e93d861a96c2b9,Retail,29520.11,Low,812,Excellent,Bachelor,Manufacturing,2,0.447,1,0,False,8,False,2026-12-01 06:00:00
+CUST00684,5ea374c845eafee0,Retail,28546.2,Low,721,Good,Bachelor,Hospitality,16,0.262,18,3,False,6,False,2026-12-01 06:00:00
+CUST00685,63bba24621ce1de8,Retail,30915.38,Low,650,Fair,Bachelor,Technology,4,0.231,13,0,True,4,False,2026-12-01 06:00:00
+CUST00686,eeba24ab4aa531ec,Small Business,102538.66,Upper Middle,767,Very Good,Doctorate,Manufacturing,11,0.266,15,1,True,4,False,2026-12-01 06:00:00
+CUST00687,f8d2d5b2e652bb35,Retail,52899.66,Middle,635,Fair,High School,Finance,19,0.02,3,0,True,4,False,2026-12-01 06:00:00
+CUST00688,3ccb090cb1fa0b05,Retail,33858.5,Low,657,Fair,Vocational,Public Sector,5,0.28,1,1,True,6,False,2026-12-01 06:00:00
+CUST00689,918e5c12b8569aca,Student,51251.4,Middle,599,Fair,High School,Retail,13,0.388,15,0,True,5,False,2026-12-01 06:00:00
+CUST00690,e471e6057f6d3d0e,Premium,42139.45,Middle,652,Fair,Bachelor,Public Sector,25,0.239,11,0,True,8,False,2026-12-01 06:00:00
+CUST00691,6d3b15d67e9cff87,Small Business,71609.5,Middle,721,Good,Doctorate,Public Sector,31,0.208,1,0,False,3,False,2026-12-01 06:00:00
+CUST00692,1169361dca2ff323,Retail,17590.23,Low,723,Good,Master,Healthcare,5,0.254,5,1,True,4,False,2026-12-01 06:00:00
+CUST00693,eb6b7e0638bc5bd4,Retail,67589.99,Middle,736,Good,Vocational,Hospitality,26,0.485,4,0,True,3,False,2026-12-01 06:00:00
+CUST00694,de7a0419aa713871,Student,63502.27,Middle,659,Fair,High School,Public Sector,3,0.218,4,1,False,6,False,2026-12-01 06:00:00
+CUST00695,f62daaf4171fbb86,Retail,44770.02,Middle,848,Excellent,High School,Healthcare,30,0.138,2,0,True,6,False,2026-12-01 06:00:00
+CUST00696,788db95bcbab8310,Retail,21993.31,Low,650,Fair,Vocational,Manufacturing,10,0.241,7,0,True,1,False,2026-12-01 06:00:00
+CUST00697,b3dfaa5a2bfb41b1,Retail,66183.0,Middle,713,Good,High School,Retail,7,0.157,14,4,True,4,False,2026-12-01 06:00:00
+CUST00698,2dd0fe87e3f2eea4,Retail,104982.31,Upper Middle,787,Very Good,Doctorate,Public Sector,2,0.214,10,0,True,6,False,2026-12-01 06:00:00
+CUST00699,651d9973933b7f23,Premium,22028.01,Low,650,Fair,Master,Public Sector,30,0.162,7,1,True,0,False,2026-12-01 06:00:00
+CUST00700,b680257e6615c4c1,Retail,87700.99,Upper Middle,758,Very Good,Doctorate,Technology,23,0.277,5,0,True,5,False,2026-12-01 06:00:00
+CUST00701,0fc9b87f258cb115,Small Business,51676.75,Middle,739,Good,Doctorate,Public Sector,14,0.263,9,0,True,3,False,2026-12-01 06:00:00
+CUST00702,a9bdd70e3012f731,Retail,71894.4,Middle,713,Good,Master,Finance,4,0.248,18,1,False,2,False,2026-12-01 06:00:00
+CUST00703,59b1ff112e2a7b6d,Student,63513.32,Middle,797,Very Good,Bachelor,Hospitality,33,0.308,4,0,True,0,False,2026-12-01 06:00:00
+CUST00704,d844f50dcd1012f4,Small Business,69683.48,Middle,761,Very Good,Bachelor,Hospitality,12,0.274,7,2,True,0,False,2026-12-01 06:00:00
+CUST00705,c13adf3bc5325401,Retail,97053.49,Upper Middle,747,Very Good,Master,Manufacturing,12,0.324,8,0,False,9,False,2026-12-01 06:00:00
+CUST00706,eb4ac59223524e82,Retail,25540.27,Low,648,Fair,Doctorate,Public Sector,24,0.268,14,0,True,0,False,2026-12-01 06:00:00
+CUST00707,ff485179f45615fb,Retail,35563.39,Middle,607,Fair,Bachelor,Public Sector,14,0.156,14,0,True,3,False,2026-12-01 06:00:00
+CUST00708,c3591c408b5bb3c8,Small Business,103481.5,Upper Middle,697,Good,Doctorate,Public Sector,24,0.303,2,0,True,9,False,2026-12-01 06:00:00
+CUST00709,271f06debb29126a,Student,62895.68,Middle,652,Fair,Master,Retail,21,0.284,15,0,False,2,False,2026-12-01 06:00:00
+CUST00710,70adffa1251977aa,Retail,19075.5,Low,730,Good,Doctorate,Technology,34,0.258,12,1,True,5,False,2026-12-01 06:00:00
+CUST00711,768f581831a3870c,Premium,66359.47,Middle,678,Good,Master,Healthcare,31,0.134,4,0,False,2,False,2026-12-01 06:00:00
+CUST00712,d512636f71884e59,Retail,61264.48,Middle,799,Very Good,Vocational,Manufacturing,1,0.14,2,1,True,9,False,2026-12-01 06:00:00
+CUST00713,b8afc3d0c8d69fcd,Small Business,63698.28,Middle,625,Fair,Master,Hospitality,10,0.309,9,0,True,0,False,2026-12-01 06:00:00
+CUST00714,8e49217a7a2d429a,Retail,33325.76,Low,725,Good,Master,Retail,26,0.329,16,0,True,2,False,2026-12-01 06:00:00
+CUST00715,5faf4fedbbe05661,Retail,24516.79,Low,669,Fair,Vocational,Retail,16,0.079,18,0,False,1,False,2026-12-01 06:00:00
+CUST00716,7b3e452dc69428d8,Retail,55268.34,Middle,579,Poor,Doctorate,Manufacturing,17,0.255,15,2,False,0,False,2026-12-01 06:00:00
+CUST00717,17fb9cb7a4f35556,Retail,56601.51,Middle,794,Very Good,Bachelor,Finance,12,0.429,16,3,False,1,False,2026-12-01 06:00:00
+CUST00718,aabaf6a1e33a0f1f,Student,30653.52,Low,839,Excellent,Vocational,Manufacturing,29,0.343,8,0,False,1,False,2026-12-01 06:00:00
+CUST00719,a5094c8fe117fcb0,Retail,65104.64,Middle,639,Fair,Bachelor,Public Sector,18,0.07,5,0,False,1,False,2026-12-01 06:00:00
+CUST00720,1fa2e8902ead2125,Retail,130486.32,Upper Middle,686,Good,Doctorate,Technology,24,0.306,17,2,False,4,False,2026-12-01 06:00:00
+CUST00721,f41128a78fc1f14a,Small Business,22571.1,Low,661,Fair,Vocational,Technology,28,0.113,4,0,True,6,False,2026-12-01 06:00:00
+CUST00722,866271b58623022d,Small Business,103383.3,Upper Middle,732,Good,Doctorate,Technology,7,0.364,3,1,True,2,False,2026-12-01 06:00:00
+CUST00723,a40d28603400dbeb,Retail,42576.79,Middle,614,Fair,Bachelor,Public Sector,24,0.137,8,0,True,2,False,2026-12-01 06:00:00
+CUST00724,c03ccbc709cbba57,Retail,38081.99,Middle,775,Very Good,Bachelor,Healthcare,32,0.307,6,2,False,4,False,2026-12-01 06:00:00
+CUST00725,480d5162b25f2deb,Small Business,33781.75,Low,566,Poor,Doctorate,Manufacturing,6,0.204,18,2,True,2,False,2026-12-01 06:00:00
+CUST00726,9972c17f9a636cd2,Small Business,36379.88,Middle,850,Excellent,Vocational,Hospitality,20,0.261,10,0,True,4,False,2026-12-01 06:00:00
+CUST00727,5e1d4ce94e721090,Retail,50484.09,Middle,602,Fair,Bachelor,Healthcare,29,0.064,2,0,True,7,False,2026-12-01 06:00:00
+CUST00728,76cbdfb7e8f2e229,Small Business,44893.45,Middle,721,Good,High School,Retail,24,0.386,17,1,False,9,False,2026-12-01 06:00:00
+CUST00729,adc135ab4cddd775,Premium,24737.24,Low,748,Very Good,Bachelor,Healthcare,29,0.246,5,0,False,4,False,2026-12-01 06:00:00
+CUST00730,9f19590be23d5f99,Student,54305.01,Middle,757,Very Good,High School,Finance,20,0.344,14,2,True,4,False,2026-12-01 06:00:00
+CUST00731,9ec3c369ef0dd821,Student,65382.43,Middle,652,Fair,Vocational,Public Sector,32,0.33,10,0,False,0,False,2026-12-01 06:00:00
+CUST00732,c65d04e9233a6c0b,Retail,36437.94,Middle,666,Fair,Vocational,Retail,13,0.137,4,0,False,7,False,2026-12-01 06:00:00
+CUST00733,3f0868f971ce0d4b,Retail,68496.09,Middle,702,Good,Doctorate,Hospitality,23,0.168,6,0,True,0,False,2026-12-01 06:00:00
+CUST00734,53737d9d28df8a60,Premium,53253.15,Middle,631,Fair,Vocational,Technology,10,0.146,10,0,True,6,False,2026-12-01 06:00:00
+CUST00735,4421166822adea89,Retail,49796.51,Middle,765,Very Good,Vocational,Retail,9,0.279,3,0,True,9,False,2026-12-01 06:00:00
+CUST00736,680d2689e5e04231,Retail,128277.13,Upper Middle,635,Fair,Doctorate,Healthcare,17,0.373,12,1,False,4,False,2026-12-01 06:00:00
+CUST00737,8c033a9bb24a1f97,Small Business,41078.46,Middle,753,Very Good,High School,Finance,11,0.278,11,0,False,2,False,2026-12-01 06:00:00
+CUST00738,708967ccc3504f18,Retail,89732.33,Upper Middle,607,Fair,Master,Hospitality,1,0.396,1,0,True,8,False,2026-12-01 06:00:00
+CUST00739,ec7add4224910ce2,Student,17325.34,Low,648,Fair,High School,Healthcare,20,0.115,1,0,False,9,False,2026-12-01 06:00:00
+CUST00740,086cee12cbe1ba06,Retail,112740.51,Upper Middle,584,Fair,Vocational,Manufacturing,6,0.335,13,3,True,0,False,2026-12-01 06:00:00
+CUST00741,a02d0cb04bcd8ec7,Student,70374.4,Middle,736,Good,Master,Public Sector,25,0.394,14,0,True,3,False,2026-12-01 06:00:00
+CUST00742,6e9108123d0880ca,Retail,61046.65,Middle,681,Good,Bachelor,Public Sector,8,0.161,1,0,False,2,False,2026-12-01 06:00:00
+CUST00743,309d8c8632189f72,Retail,24633.1,Low,654,Fair,Bachelor,Public Sector,17,0.159,1,0,False,5,False,2026-12-01 06:00:00
+CUST00744,21d8a201e52eefc6,Premium,49928.3,Middle,556,Poor,High School,Hospitality,28,0.28,12,0,False,5,True,2026-12-01 06:00:00
+CUST00745,c4946d26d941456d,Retail,70567.61,Middle,822,Excellent,Doctorate,Retail,13,0.284,10,0,True,5,False,2026-12-01 06:00:00
+CUST00746,f5c65f597cb016ab,Retail,23894.17,Low,672,Good,High School,Technology,7,0.385,13,4,True,6,False,2026-12-01 06:00:00
+CUST00747,5c05f143018c2d20,Retail,69093.01,Middle,745,Very Good,High School,Manufacturing,35,0.347,17,0,False,2,False,2026-12-01 06:00:00
+CUST00748,f7a21cc94d10a83f,Retail,48890.07,Middle,746,Very Good,Vocational,Finance,8,0.25,16,0,True,9,False,2026-12-01 06:00:00
+CUST00749,a6236562a050802c,Retail,71293.91,Middle,741,Very Good,Bachelor,Public Sector,21,0.496,12,0,False,5,False,2026-12-01 06:00:00
+CUST00750,1438b4f523fcce49,Premium,45040.06,Middle,779,Very Good,Doctorate,Retail,34,0.404,2,0,False,4,False,2026-12-01 06:00:00
+CUST00751,4334ff5e7e14f6da,Student,35371.69,Middle,631,Fair,Doctorate,Finance,16,0.279,9,1,True,9,False,2026-12-01 06:00:00
+CUST00752,7481759f267a21a1,Retail,40896.62,Middle,658,Fair,Vocational,Finance,14,0.425,13,0,False,3,False,2026-12-01 06:00:00
+CUST00753,87108ccbd4025763,Small Business,35146.25,Middle,650,Fair,Master,Finance,35,0.24,6,0,True,7,False,2026-12-01 06:00:00
+CUST00754,50081475d6aa9ced,Premium,60848.76,Middle,559,Poor,Bachelor,Healthcare,21,0.285,12,0,False,9,False,2026-12-01 06:00:00
+CUST00755,29da25c31bdcac41,Retail,74354.95,Middle,735,Good,Doctorate,Healthcare,29,0.21,12,0,True,6,True,2026-12-01 06:00:00
+CUST00756,692bc8f7c6073718,Premium,55186.69,Middle,556,Poor,Master,Hospitality,19,0.424,14,0,False,5,False,2026-12-01 06:00:00
+CUST00757,9d9fc22b3b3428af,Retail,81761.4,Upper Middle,771,Very Good,Master,Hospitality,16,0.35,10,0,True,8,False,2026-12-01 06:00:00
+CUST00758,d3c36ccca7302fe0,Retail,49662.1,Middle,572,Poor,Doctorate,Manufacturing,5,0.357,11,0,True,8,False,2026-12-01 06:00:00
+CUST00759,936fde6f129dcba0,Small Business,31631.3,Low,708,Good,High School,Finance,29,0.143,13,0,True,1,False,2026-12-01 06:00:00
+CUST00760,e89e6b5fc39fe1c1,Retail,36593.8,Middle,603,Fair,Doctorate,Manufacturing,8,0.302,9,1,True,7,False,2026-12-01 06:00:00
+CUST00761,9169a69ffa8ea463,Retail,35790.3,Middle,568,Poor,High School,Technology,18,0.263,16,1,True,1,False,2026-12-01 06:00:00
+CUST00762,23d590cde9ad6197,Retail,62884.95,Middle,633,Fair,Master,Healthcare,6,0.4,1,0,True,6,False,2026-12-01 06:00:00
+CUST00763,d1db6150ede05e0e,Retail,78457.37,Upper Middle,793,Very Good,Vocational,Retail,19,0.274,12,2,True,5,False,2026-12-01 06:00:00
+CUST00764,ed3a4ed9fdad0134,Retail,55032.37,Middle,615,Fair,Bachelor,Hospitality,26,0.286,9,0,True,1,False,2026-12-01 06:00:00
+CUST00765,cde539ff1c15ad66,Retail,49256.28,Middle,692,Good,Vocational,Healthcare,6,0.396,8,1,False,7,False,2026-12-01 06:00:00
+CUST00766,7f54ea8b93595837,Small Business,94860.03,Upper Middle,732,Good,Master,Technology,22,0.177,16,0,True,4,False,2026-12-01 06:00:00
+CUST00767,81f3970c8a33387a,Retail,41836.42,Middle,655,Fair,Doctorate,Technology,11,0.266,11,1,True,8,False,2026-12-01 06:00:00
+CUST00768,8c1b7bc475b8a271,Premium,61926.22,Middle,639,Fair,Vocational,Public Sector,27,0.449,4,3,True,4,False,2026-12-01 06:00:00
+CUST00769,66004537d53bf53c,Student,45134.88,Middle,756,Very Good,Doctorate,Healthcare,8,0.241,11,0,True,6,False,2026-12-01 06:00:00
+CUST00770,a4a92a6ce594931d,Retail,36230.97,Middle,735,Good,Vocational,Technology,21,0.266,10,4,True,0,False,2026-12-01 06:00:00
+CUST00771,b5ad43fdf4e6faed,Retail,40599.82,Middle,765,Very Good,Vocational,Technology,2,0.243,10,0,True,4,False,2026-12-01 06:00:00
+CUST00772,3ab757c52cd4018f,Student,61827.82,Middle,622,Fair,Bachelor,Hospitality,24,0.306,6,0,False,4,False,2026-12-01 06:00:00
+CUST00773,bc36aad134c62113,Student,36316.09,Middle,615,Fair,Master,Finance,9,0.375,17,0,True,2,False,2026-12-01 06:00:00
+CUST00774,f49f6220b3aea349,Retail,28265.16,Low,558,Poor,Doctorate,Finance,7,0.426,7,0,False,8,False,2026-12-01 06:00:00
+CUST00775,49f193fd57e3b559,Retail,89539.22,Upper Middle,550,Poor,Bachelor,Hospitality,20,0.422,5,0,True,1,False,2026-12-01 06:00:00
+CUST00776,476e806c001c70e4,Retail,51940.5,Middle,775,Very Good,Vocational,Public Sector,8,0.346,5,0,True,4,False,2026-12-01 06:00:00
+CUST00777,f0b1d45f6f4eebc9,Retail,58996.01,Middle,689,Good,Bachelor,Healthcare,16,0.391,5,0,False,5,False,2026-12-01 06:00:00
+CUST00778,21564068400d64ea,Retail,30754.11,Low,825,Excellent,Bachelor,Finance,1,0.401,2,0,True,0,False,2026-12-01 06:00:00
+CUST00779,1d85c6b9f2481c13,Retail,79124.01,Upper Middle,734,Good,Bachelor,Healthcare,9,0.203,12,1,False,0,True,2026-12-01 06:00:00
+CUST00780,4f303ca97bd14922,Student,78540.16,Upper Middle,664,Fair,Bachelor,Retail,26,0.283,13,1,True,5,False,2026-12-01 06:00:00
+CUST00781,2e645562a86443d8,Retail,141928.44,Upper Middle,601,Fair,Vocational,Retail,33,0.466,13,4,False,0,False,2026-12-01 06:00:00
+CUST00782,6ec4f63069fc35cb,Premium,55065.29,Middle,663,Fair,Bachelor,Manufacturing,21,0.291,18,0,True,1,False,2026-12-01 06:00:00
+CUST00783,453e3d1273b68038,Retail,118818.35,Upper Middle,776,Very Good,Vocational,Technology,22,0.223,9,4,False,5,False,2026-12-01 06:00:00
+CUST00784,ef11034441c031be,Premium,48447.97,Middle,603,Fair,Doctorate,Public Sector,24,0.225,4,2,False,4,False,2026-12-01 06:00:00
+CUST00785,a2fa164e788333b0,Retail,28589.42,Low,712,Good,Master,Technology,5,0.232,14,0,True,2,False,2026-12-01 06:00:00
+CUST00786,76383a785e27696b,Premium,168138.43,High,616,Fair,Master,Retail,24,0.405,13,3,True,9,False,2026-12-01 06:00:00
+CUST00787,7db4a713c517f881,Small Business,45517.07,Middle,788,Very Good,Vocational,Technology,2,0.045,17,2,True,2,False,2026-12-01 06:00:00
+CUST00788,bed6c7dd54f7aa73,Retail,70873.96,Middle,610,Fair,Doctorate,Finance,8,0.116,3,2,True,8,False,2026-12-01 06:00:00
+CUST00789,03c7d9ccd7fc4f8f,Retail,67313.52,Middle,673,Good,Bachelor,Public Sector,10,0.3,14,0,True,8,False,2026-12-01 06:00:00
+CUST00790,bcd307838a66532f,Student,61791.21,Middle,653,Fair,Vocational,Finance,21,0.239,16,0,True,5,False,2026-12-01 06:00:00
+CUST00791,92c9c9f5f28d38cd,Small Business,42541.05,Middle,581,Fair,Doctorate,Technology,4,0.345,17,0,False,2,False,2026-12-01 06:00:00
+CUST00792,225d56c00bd23f17,Student,92115.48,Upper Middle,746,Very Good,Vocational,Retail,17,0.221,5,0,True,7,False,2026-12-01 06:00:00
+CUST00793,76e39bb27b1b587c,Premium,104709.9,Upper Middle,738,Good,Doctorate,Finance,12,0.283,15,0,True,4,False,2026-12-01 06:00:00
+CUST00794,bce666b5ecc231ab,Retail,78520.98,Upper Middle,736,Good,Bachelor,Hospitality,20,0.208,1,0,True,6,False,2026-12-01 06:00:00
+CUST00795,fa43ea711a648e42,Small Business,112624.06,Upper Middle,628,Fair,High School,Hospitality,1,0.181,17,2,True,1,False,2026-12-01 06:00:00
+CUST00796,5df733cc4e386aac,Student,67720.3,Middle,588,Fair,Master,Technology,9,0.242,17,0,True,1,False,2026-12-01 06:00:00
+CUST00797,d8fde08b7427828b,Student,60465.66,Middle,642,Fair,Master,Finance,23,0.504,14,0,False,1,False,2026-12-01 06:00:00
+CUST00798,a08e40ce610a99dd,Student,51678.26,Middle,710,Good,Bachelor,Manufacturing,8,0.315,5,0,True,4,False,2026-12-01 06:00:00
+CUST00799,d5998e414033bfeb,Retail,42726.2,Middle,671,Good,Doctorate,Healthcare,28,0.453,10,0,False,8,False,2026-12-01 06:00:00
+CUST00800,9f4afa75a5cb0622,Retail,35414.27,Middle,705,Good,High School,Retail,9,0.32,2,1,False,7,False,2026-12-01 06:00:00
+CUST00801,ae38fd71d9813f30,Small Business,48839.14,Middle,689,Good,High School,Retail,24,0.113,11,0,True,2,False,2026-12-01 06:00:00
+CUST00802,f55c39bc4ea6934d,Retail,39565.21,Middle,679,Good,High School,Hospitality,29,0.141,15,3,False,8,False,2026-12-01 06:00:00
+CUST00803,c052c20bb93c8a00,Retail,70834.73,Middle,574,Poor,Vocational,Retail,34,0.322,6,0,True,7,False,2026-12-01 06:00:00
+CUST00804,877d2058c13e719c,Retail,49431.08,Middle,806,Excellent,Bachelor,Technology,15,0.193,18,0,False,5,False,2026-12-01 06:00:00
+CUST00805,1dd19eadc1e9cb70,Premium,61945.22,Middle,650,Fair,High School,Technology,8,0.263,10,1,False,9,False,2026-12-01 06:00:00
+CUST00806,e07cd9a122183a06,Student,71894.23,Middle,794,Very Good,High School,Finance,3,0.275,9,0,True,5,False,2026-12-01 06:00:00
+CUST00807,e0aa97520e841c08,Student,60736.57,Middle,672,Good,High School,Healthcare,1,0.181,6,0,False,0,False,2026-12-01 06:00:00
+CUST00808,0e65c3dae59afc6d,Retail,78178.38,Upper Middle,719,Good,Vocational,Finance,5,0.412,3,1,False,0,False,2026-12-01 06:00:00
+CUST00809,09294d2f45e160f9,Retail,50154.99,Middle,664,Fair,Vocational,Healthcare,9,0.334,8,0,True,8,False,2026-12-01 06:00:00
+CUST00810,030efad7239ba74d,Student,95044.38,Upper Middle,693,Good,Master,Public Sector,35,0.344,8,0,True,1,False,2026-12-01 06:00:00
+CUST00811,4b95eab25f0a681f,Premium,31178.01,Low,628,Fair,Doctorate,Manufacturing,31,0.158,1,0,True,2,False,2026-12-01 06:00:00
+CUST00812,2778109e16a9771a,Retail,88173.99,Upper Middle,682,Good,Master,Public Sector,21,0.146,10,0,False,0,False,2026-12-01 06:00:00
+CUST00813,a2cff2cfa73e5560,Retail,35473.18,Middle,796,Very Good,Bachelor,Public Sector,8,0.265,1,0,False,2,False,2026-12-01 06:00:00
+CUST00814,bd3c30d19bdc3e1e,Retail,20079.79,Low,757,Very Good,Master,Hospitality,2,0.099,11,1,False,6,False,2026-12-01 06:00:00
+CUST00815,ec3d9034f5a51272,Premium,38846.36,Middle,591,Fair,Master,Healthcare,2,0.381,4,3,True,1,False,2026-12-01 06:00:00
+CUST00816,361fe4e63e04352a,Retail,85093.08,Upper Middle,737,Good,High School,Finance,28,0.349,3,1,True,9,False,2026-12-01 06:00:00
+CUST00817,de20de61d2e9a1e0,Retail,35502.3,Middle,689,Good,Vocational,Technology,21,0.289,10,0,False,2,False,2026-12-01 06:00:00
+CUST00818,d1e24bc5911c2f72,Student,66214.6,Middle,602,Fair,Vocational,Retail,31,0.36,9,1,True,1,False,2026-12-01 06:00:00
+CUST00819,b02dd42f845a9acc,Small Business,55546.01,Middle,707,Good,High School,Finance,7,0.401,9,2,True,0,False,2026-12-01 06:00:00
+CUST00820,57928f96efe8eb90,Small Business,122195.2,Upper Middle,697,Good,Master,Healthcare,18,0.122,15,4,False,4,False,2026-12-01 06:00:00
+CUST00821,fe176087b8e12bb2,Retail,99671.09,Upper Middle,688,Good,Doctorate,Technology,20,0.132,14,0,False,4,False,2026-12-01 06:00:00
+CUST00822,4d4d689b744dbff9,Small Business,89977.93,Upper Middle,636,Fair,Doctorate,Manufacturing,29,0.135,15,0,False,1,False,2026-12-01 06:00:00
+CUST00823,5d241704e0914565,Student,78080.05,Upper Middle,610,Fair,Doctorate,Technology,17,0.365,15,1,True,6,False,2026-12-01 06:00:00
+CUST00824,43c83613843d00b1,Premium,42081.48,Middle,782,Very Good,Vocational,Manufacturing,28,0.263,13,2,False,5,False,2026-12-01 06:00:00
+CUST00825,878d19f18570eef0,Retail,35305.24,Middle,687,Good,High School,Healthcare,15,0.422,8,0,False,5,False,2026-12-01 06:00:00
+CUST00826,e278d6a57191d4c1,Retail,40837.0,Middle,623,Fair,Master,Healthcare,4,0.248,3,1,False,6,False,2026-12-01 06:00:00
+CUST00827,9deadec4944301c4,Small Business,55416.83,Middle,683,Good,Bachelor,Finance,34,0.411,11,0,False,9,False,2026-12-01 06:00:00
+CUST00828,7e233eb698e5dd12,Retail,28412.93,Low,701,Good,Vocational,Manufacturing,6,0.231,8,3,False,3,True,2026-12-01 06:00:00
+CUST00829,df5863f734c7b794,Retail,90019.56,Upper Middle,755,Very Good,Vocational,Retail,30,0.329,5,0,False,9,False,2026-12-01 06:00:00
+CUST00830,4d6b4a7fc634000a,Student,44596.3,Middle,836,Excellent,High School,Finance,30,0.345,9,0,False,3,False,2026-12-01 06:00:00
+CUST00831,8547d547f00e4204,Retail,48509.95,Middle,710,Good,High School,Hospitality,22,0.373,15,0,True,2,False,2026-12-01 06:00:00
+CUST00832,7d560b61b1038555,Retail,80765.25,Upper Middle,692,Good,Vocational,Technology,16,0.12,9,0,False,2,False,2026-12-01 06:00:00
+CUST00833,af569b76e158db66,Retail,47485.88,Middle,683,Good,Bachelor,Public Sector,25,0.241,8,4,True,3,False,2026-12-01 06:00:00
+CUST00834,a09ae4e93640c3e7,Retail,79933.01,Upper Middle,721,Good,Doctorate,Manufacturing,18,0.383,6,0,True,6,False,2026-12-01 06:00:00
+CUST00835,d5028e88fa68aee6,Retail,67938.68,Middle,693,Good,Bachelor,Manufacturing,27,0.286,11,1,False,1,False,2026-12-01 06:00:00
+CUST00836,72a58af17d469534,Retail,70939.19,Middle,686,Good,Master,Hospitality,24,0.309,3,0,False,6,False,2026-12-01 06:00:00
+CUST00837,7fdf9d3fef70e12b,Small Business,122939.58,Upper Middle,710,Good,High School,Healthcare,10,0.139,5,0,True,0,False,2026-12-01 06:00:00
+CUST00838,1e50997fb0e1b540,Retail,54690.84,Middle,737,Good,Master,Technology,9,0.214,10,0,True,3,False,2026-12-01 06:00:00
+CUST00839,3ef61509b37eaf93,Retail,84415.11,Upper Middle,785,Very Good,Bachelor,Retail,25,0.183,9,0,False,8,False,2026-12-01 06:00:00
+CUST00840,31e85f81439ab1f9,Retail,24556.85,Low,720,Good,Bachelor,Hospitality,18,0.437,3,0,True,3,False,2026-12-01 06:00:00
+CUST00841,d51695822e773b62,Retail,19589.59,Low,549,Poor,Master,Retail,33,0.166,9,1,False,9,True,2026-12-01 06:00:00
+CUST00842,f50f09d44eececcc,Retail,49163.05,Middle,779,Very Good,Doctorate,Hospitality,19,0.099,10,0,True,4,False,2026-12-01 06:00:00
+CUST00843,ec53f0885ae20cfb,Premium,111419.33,Upper Middle,720,Good,Vocational,Public Sector,26,0.517,18,0,False,1,False,2026-12-01 06:00:00
+CUST00844,48950931f59900c9,Retail,46816.99,Middle,659,Fair,High School,Retail,2,0.341,2,0,True,9,False,2026-12-01 06:00:00
+CUST00845,cf60ccd92c036912,Retail,42963.5,Middle,650,Fair,Doctorate,Hospitality,15,0.267,12,0,True,0,False,2026-12-01 06:00:00
+CUST00846,9bf5a0226aee89e4,Premium,87658.49,Upper Middle,707,Good,Vocational,Healthcare,4,0.358,14,0,True,0,True,2026-12-01 06:00:00
+CUST00847,d1c701e5da05f5c9,Student,76479.69,Upper Middle,752,Very Good,High School,Public Sector,5,0.366,7,1,True,9,False,2026-12-01 06:00:00
+CUST00848,3ee1c78df77f8183,Student,52564.99,Middle,674,Good,Doctorate,Retail,1,0.23,17,3,True,9,False,2026-12-01 06:00:00
+CUST00849,79b6d107dac94e57,Premium,86059.61,Upper Middle,777,Very Good,Bachelor,Retail,31,0.106,16,1,False,4,False,2026-12-01 06:00:00
+CUST00850,5a3eac078a34b247,Retail,18511.48,Low,818,Excellent,Master,Public Sector,21,0.226,3,0,True,1,True,2026-12-01 06:00:00
+CUST00851,d08d58a15d9137d0,Premium,34361.23,Low,613,Fair,High School,Healthcare,14,0.544,5,1,True,3,False,2026-12-01 06:00:00
+CUST00852,0b9c1be058c8ad80,Retail,92418.65,Upper Middle,698,Good,Bachelor,Public Sector,23,0.217,5,0,True,4,False,2026-12-01 06:00:00
+CUST00853,725701f9f755fe4f,Small Business,91606.44,Upper Middle,804,Excellent,Master,Finance,12,0.305,9,0,True,9,False,2026-12-01 06:00:00
+CUST00854,28f1f024c2ffda68,Premium,47953.76,Middle,625,Fair,Bachelor,Technology,6,0.358,10,1,True,1,False,2026-12-01 06:00:00
+CUST00855,b3b13a38e0e3442c,Student,46808.7,Middle,721,Good,Master,Hospitality,12,0.29,15,1,False,7,False,2026-12-01 06:00:00
+CUST00856,ba6eed144e6b1100,Retail,55932.54,Middle,653,Fair,Vocational,Technology,33,0.424,14,0,False,1,False,2026-12-01 06:00:00
+CUST00857,877dea26b6bca324,Premium,76763.8,Upper Middle,663,Fair,Vocational,Healthcare,7,0.337,14,0,True,8,False,2026-12-01 06:00:00
+CUST00858,c8fe1539088e2633,Retail,57841.67,Middle,684,Good,Bachelor,Hospitality,32,0.359,16,0,True,9,False,2026-12-01 06:00:00
+CUST00859,f067c1f4b14009ab,Retail,24983.21,Low,677,Good,Vocational,Manufacturing,11,0.302,17,0,True,0,False,2026-12-01 06:00:00
+CUST00860,c2c275de58dcc6df,Student,64895.18,Middle,750,Very Good,Master,Retail,22,0.384,5,2,True,1,False,2026-12-01 06:00:00
+CUST00861,2a39e081b55954aa,Premium,48295.83,Middle,751,Very Good,Vocational,Public Sector,28,0.044,15,1,False,9,False,2026-12-01 06:00:00
+CUST00862,bc2baecee4134ef4,Retail,43237.7,Middle,667,Fair,Doctorate,Retail,1,0.376,9,0,True,8,False,2026-12-01 06:00:00
+CUST00863,c8ed9f8bf0f473ec,Small Business,72067.19,Middle,635,Fair,Vocational,Healthcare,31,0.423,12,0,True,8,False,2026-12-01 06:00:00
+CUST00864,683ca3107d51e11c,Retail,116748.12,Upper Middle,753,Very Good,High School,Finance,14,0.497,1,0,False,5,False,2026-12-01 06:00:00
+CUST00865,1e793efeadcf3075,Retail,36142.55,Middle,721,Good,Vocational,Technology,17,0.353,5,0,True,5,False,2026-12-01 06:00:00
+CUST00866,663a8ce0a85bf17d,Student,139472.87,Upper Middle,570,Poor,Master,Technology,2,0.185,12,0,False,8,True,2026-12-01 06:00:00
+CUST00867,221814a056577988,Premium,69115.65,Middle,675,Good,Vocational,Technology,18,0.362,7,1,False,3,True,2026-12-01 06:00:00
+CUST00868,31007a5cff63afff,Retail,26757.47,Low,660,Fair,Master,Manufacturing,31,0.381,10,0,True,8,False,2026-12-01 06:00:00
+CUST00869,d22a59e05f7c157a,Premium,81251.69,Upper Middle,670,Good,Vocational,Manufacturing,2,0.41,15,2,False,5,False,2026-12-01 06:00:00
+CUST00870,30c7fa6c26fea40c,Retail,56648.05,Middle,664,Fair,Vocational,Public Sector,12,0.509,7,0,True,0,False,2026-12-01 06:00:00
+CUST00871,9b27000683cb7448,Retail,70836.98,Middle,708,Good,Doctorate,Healthcare,15,0.385,12,1,False,7,False,2026-12-01 06:00:00
+CUST00872,6181550489f493e4,Small Business,30671.02,Low,722,Good,Doctorate,Retail,17,0.296,8,0,False,8,False,2026-12-01 06:00:00
+CUST00873,b7304faae2e24364,Small Business,44284.12,Middle,806,Excellent,High School,Hospitality,34,0.136,4,0,True,2,False,2026-12-01 06:00:00
+CUST00874,2de431b26f02bc6d,Premium,54517.71,Middle,590,Fair,Vocational,Manufacturing,21,0.272,2,0,False,2,False,2026-12-01 06:00:00
+CUST00875,aae45eb04d322eba,Student,92804.86,Upper Middle,701,Good,Vocational,Public Sector,3,0.363,4,0,True,7,False,2026-12-01 06:00:00
+CUST00876,2241e3cbb8a19b3b,Student,78166.54,Upper Middle,754,Very Good,Master,Healthcare,24,0.421,2,0,True,5,False,2026-12-01 06:00:00
+CUST00877,5d933251d9af88cf,Retail,19643.3,Low,684,Good,Vocational,Finance,18,0.245,15,0,False,0,False,2026-12-01 06:00:00
+CUST00878,fda0c6daec1c6cf7,Small Business,39109.69,Middle,743,Very Good,Master,Healthcare,23,0.343,2,0,True,9,False,2026-12-01 06:00:00
+CUST00879,4122f30f115f7789,Student,58931.43,Middle,666,Fair,Master,Healthcare,30,0.292,7,0,False,8,False,2026-12-01 06:00:00
+CUST00880,baaa8054d9591bb7,Small Business,72091.16,Middle,703,Good,Master,Retail,27,0.377,12,0,True,9,False,2026-12-01 06:00:00
+CUST00881,7356a1df1a5d4f9b,Retail,33731.72,Low,734,Good,Master,Public Sector,13,0.406,17,0,True,4,False,2026-12-01 06:00:00
+CUST00882,ee89b45387f3c347,Student,81776.35,Upper Middle,789,Very Good,Master,Retail,15,0.166,5,0,True,9,False,2026-12-01 06:00:00
+CUST00883,b9e355e93432c8dc,Retail,37382.55,Middle,628,Fair,Doctorate,Finance,13,0.221,4,0,True,7,False,2026-12-01 06:00:00
+CUST00884,3c7580e367e308df,Retail,43256.06,Middle,718,Good,Doctorate,Manufacturing,17,0.158,10,0,False,4,False,2026-12-01 06:00:00
+CUST00885,b1751f13282f700f,Premium,50729.8,Middle,514,Poor,Vocational,Hospitality,8,0.351,2,0,True,1,False,2026-12-01 06:00:00
+CUST00886,72044331e237bc8c,Small Business,26824.76,Low,710,Good,Vocational,Technology,16,0.44,8,0,True,0,False,2026-12-01 06:00:00
+CUST00887,9047335449f1bdb9,Student,57592.21,Middle,671,Good,Bachelor,Public Sector,11,0.234,18,0,False,5,False,2026-12-01 06:00:00
+CUST00888,81c4a17d91f4ec55,Student,26395.53,Low,582,Fair,Vocational,Hospitality,18,0.134,17,0,False,0,False,2026-12-01 06:00:00
+CUST00889,8a81f0b2f0e7f87f,Small Business,70625.93,Middle,746,Very Good,Doctorate,Manufacturing,14,0.268,13,0,True,1,False,2026-12-01 06:00:00
+CUST00890,4ec9161bc8fd62bf,Small Business,69434.89,Middle,742,Very Good,Bachelor,Public Sector,5,0.369,3,1,True,0,False,2026-12-01 06:00:00
+CUST00891,5267735f17d1e33b,Student,48818.97,Middle,658,Fair,Vocational,Finance,21,0.182,11,0,True,6,False,2026-12-01 06:00:00
+CUST00892,a83f0f92c4183446,Retail,80017.33,Upper Middle,636,Fair,Bachelor,Manufacturing,6,0.057,16,0,True,2,False,2026-12-01 06:00:00
+CUST00893,a98b7c568cb44b20,Small Business,56143.68,Middle,818,Excellent,Doctorate,Retail,3,0.431,8,0,True,4,False,2026-12-01 06:00:00
+CUST00894,1047e1778361f878,Premium,56924.86,Middle,733,Good,Bachelor,Hospitality,13,0.283,3,0,True,0,False,2026-12-01 06:00:00
+CUST00895,d5a226a1d2791da2,Retail,42597.89,Middle,628,Fair,Doctorate,Technology,19,0.316,9,1,True,0,False,2026-12-01 06:00:00
+CUST00896,04bc33f8d57d022b,Small Business,44830.79,Middle,647,Fair,Doctorate,Manufacturing,25,0.183,9,0,True,3,False,2026-12-01 06:00:00
+CUST00897,0e100443eb81bcb5,Premium,45483.27,Middle,723,Good,Master,Hospitality,2,0.286,16,0,True,7,False,2026-12-01 06:00:00
+CUST00898,2b9c130c72288ddd,Student,49574.26,Middle,685,Good,High School,Retail,26,0.02,9,2,True,9,False,2026-12-01 06:00:00
+CUST00899,89b0a15bcddf619a,Premium,53966.78,Middle,622,Fair,High School,Public Sector,9,0.538,8,1,False,7,False,2026-12-01 06:00:00
+CUST00900,ff079125a48b9f28,Small Business,31294.85,Low,657,Fair,Master,Technology,1,0.319,16,0,False,4,False,2026-12-01 06:00:00
+CUST00901,8111a2d6eccf22e4,Retail,104817.14,Upper Middle,768,Very Good,Vocational,Public Sector,31,0.176,9,0,True,5,False,2026-12-01 06:00:00
+CUST00902,18ad1f9e537144e7,Retail,52407.96,Middle,643,Fair,High School,Technology,5,0.205,14,0,True,5,False,2026-12-01 06:00:00
+CUST00903,754038f48384d549,Retail,48375.48,Middle,716,Good,Doctorate,Manufacturing,6,0.414,15,0,True,6,False,2026-12-01 06:00:00
+CUST00904,5809cdd8abb1eea6,Premium,58503.29,Middle,721,Good,Vocational,Technology,31,0.24,14,0,True,4,False,2026-12-01 06:00:00
+CUST00905,4e3f9e420e943b77,Retail,50105.58,Middle,574,Poor,Doctorate,Manufacturing,2,0.455,14,1,True,7,False,2026-12-01 06:00:00
+CUST00906,acfdc17e0f046bd4,Retail,40975.4,Middle,618,Fair,Master,Finance,14,0.242,18,0,False,3,False,2026-12-01 06:00:00
+CUST00907,77b21154435795e2,Retail,121565.79,Upper Middle,659,Fair,Doctorate,Healthcare,9,0.193,7,0,True,0,False,2026-12-01 06:00:00
+CUST00908,ec81e06717ad95c5,Student,50045.62,Middle,625,Fair,Master,Public Sector,26,0.245,5,0,False,4,False,2026-12-01 06:00:00
+CUST00909,74738bc6c4fd1f5e,Student,78751.91,Upper Middle,626,Fair,Doctorate,Retail,19,0.39,8,2,True,3,False,2026-12-01 06:00:00
+CUST00910,7e91707cd718eb28,Retail,36056.45,Middle,712,Good,Vocational,Technology,25,0.265,15,0,False,3,False,2026-12-01 06:00:00
+CUST00911,c12000c145176b4d,Retail,60810.22,Middle,793,Very Good,Master,Public Sector,31,0.349,2,2,True,8,False,2026-12-01 06:00:00
+CUST00912,675246893eb12e69,Retail,49843.4,Middle,634,Fair,Vocational,Public Sector,35,0.417,13,2,False,8,False,2026-12-01 06:00:00
+CUST00913,b74f5dd485688704,Student,50861.41,Middle,664,Fair,Vocational,Public Sector,32,0.254,15,0,False,4,False,2026-12-01 06:00:00
+CUST00914,6a4ee514791983c2,Retail,80614.49,Upper Middle,626,Fair,Bachelor,Technology,7,0.227,16,0,False,4,False,2026-12-01 06:00:00
+CUST00915,0172e6733ff2bcfe,Retail,48108.48,Middle,664,Fair,Doctorate,Technology,15,0.195,14,0,False,7,False,2026-12-01 06:00:00
+CUST00916,15aff94e7750aa38,Small Business,29325.26,Low,684,Good,Doctorate,Healthcare,8,0.26,1,0,False,8,False,2026-12-01 06:00:00
+CUST00917,f280a53ee9bbfee2,Retail,39634.68,Middle,739,Good,Master,Public Sector,34,0.404,2,0,False,7,False,2026-12-01 06:00:00
+CUST00918,31e417055aecbddb,Retail,46945.76,Middle,741,Very Good,Doctorate,Retail,35,0.362,2,0,True,3,False,2026-12-01 06:00:00
+CUST00919,80ba7274144374b0,Retail,49266.08,Middle,661,Fair,Master,Manufacturing,34,0.101,2,0,False,6,False,2026-12-01 06:00:00
+CUST00920,c0eec38d2df671be,Retail,69202.92,Middle,784,Very Good,Vocational,Retail,29,0.314,10,0,True,4,False,2026-12-01 06:00:00
+CUST00921,c1a823120a8b6863,Retail,202667.65,High,743,Very Good,Doctorate,Hospitality,33,0.365,16,0,True,8,False,2026-12-01 06:00:00
+CUST00922,65fdcd6001889322,Retail,55027.19,Middle,746,Very Good,Bachelor,Public Sector,27,0.367,13,0,True,6,False,2026-12-01 06:00:00
+CUST00923,3f2c9049427d9cb7,Student,57466.74,Middle,667,Fair,Vocational,Technology,19,0.303,7,1,False,7,False,2026-12-01 06:00:00
+CUST00924,d6ff5f17c9da1452,Retail,81054.93,Upper Middle,670,Good,Bachelor,Finance,14,0.209,5,1,True,8,False,2026-12-01 06:00:00
+CUST00925,931a348c13bad3b3,Small Business,46593.39,Middle,716,Good,Master,Finance,28,0.344,12,1,False,6,False,2026-12-01 06:00:00
+CUST00926,0c539f96524f2e2f,Student,33733.05,Low,748,Very Good,High School,Public Sector,14,0.278,11,1,True,7,False,2026-12-01 06:00:00
+CUST00927,90cfacf732760c40,Retail,38024.96,Middle,757,Very Good,Bachelor,Manufacturing,19,0.35,3,0,False,9,False,2026-12-01 06:00:00
+CUST00928,6f2da32d1d9ef188,Small Business,103939.08,Upper Middle,614,Fair,Bachelor,Hospitality,25,0.211,18,0,True,1,False,2026-12-01 06:00:00
+CUST00929,b89659bb342c1637,Premium,14972.42,Low,623,Fair,High School,Public Sector,15,0.256,13,0,False,3,True,2026-12-01 06:00:00
+CUST00930,0f597ea155c6adb1,Small Business,46690.05,Middle,723,Good,Master,Hospitality,11,0.02,4,0,True,9,False,2026-12-01 06:00:00
+CUST00931,ccd9641fe2bee1b3,Premium,60538.71,Middle,660,Fair,High School,Healthcare,22,0.118,5,0,True,9,False,2026-12-01 06:00:00
+CUST00932,c66a28b9d6cd593b,Retail,23721.2,Low,675,Good,High School,Finance,3,0.106,12,0,True,4,False,2026-12-01 06:00:00
+CUST00933,cea7fbf70f325ccd,Retail,50903.3,Middle,770,Very Good,Bachelor,Finance,23,0.237,13,0,True,9,False,2026-12-01 06:00:00
+CUST00934,323eb1d30acb6fbb,Retail,83073.71,Upper Middle,789,Very Good,Vocational,Hospitality,15,0.441,9,2,True,6,False,2026-12-01 06:00:00
+CUST00935,34da6e678d43a14e,Retail,45664.35,Middle,595,Fair,High School,Public Sector,7,0.223,17,0,False,5,False,2026-12-01 06:00:00
+CUST00936,deac7bb34bf4f69d,Small Business,19547.7,Low,683,Good,Master,Finance,33,0.294,14,0,True,6,False,2026-12-01 06:00:00
+CUST00937,8a5061dfa1fb52da,Small Business,66693.25,Middle,803,Excellent,Master,Manufacturing,19,0.424,14,0,True,6,False,2026-12-01 06:00:00
+CUST00938,acd1a1d37357cd6a,Premium,58149.26,Middle,773,Very Good,Vocational,Retail,34,0.275,7,0,True,7,False,2026-12-01 06:00:00
+CUST00939,15ca0b416baabd0a,Retail,29076.25,Low,629,Fair,High School,Healthcare,11,0.406,12,3,True,4,False,2026-12-01 06:00:00
+CUST00940,59c42d0ff0dcf0c9,Retail,69052.77,Middle,814,Excellent,High School,Retail,20,0.258,14,2,True,6,False,2026-12-01 06:00:00
+CUST00941,11ebd39a7d408913,Small Business,37536.88,Middle,652,Fair,Doctorate,Technology,6,0.279,18,0,True,6,False,2026-12-01 06:00:00
+CUST00942,c9087e448d60db66,Retail,53370.96,Middle,789,Very Good,High School,Healthcare,29,0.299,17,0,True,6,True,2026-12-01 06:00:00
+CUST00943,01835b74682932d5,Retail,63976.8,Middle,678,Good,Bachelor,Technology,27,0.332,11,1,True,2,False,2026-12-01 06:00:00
+CUST00944,f32c84f171aa253c,Retail,35294.18,Middle,641,Fair,Bachelor,Finance,30,0.356,17,0,True,7,False,2026-12-01 06:00:00
+CUST00945,54879554859810a3,Retail,25983.64,Low,644,Fair,Vocational,Healthcare,18,0.329,13,2,False,5,False,2026-12-01 06:00:00
+CUST00946,f906bc8c6fb55b10,Retail,150428.05,High,602,Fair,Bachelor,Public Sector,35,0.419,1,1,False,2,False,2026-12-01 06:00:00
+CUST00947,9b2aefe676e448bd,Retail,61937.01,Middle,608,Fair,Doctorate,Manufacturing,29,0.162,16,0,True,1,False,2026-12-01 06:00:00
+CUST00948,91a2190bed8ea3f9,Premium,42099.3,Middle,727,Good,Doctorate,Finance,24,0.307,8,0,True,7,False,2026-12-01 06:00:00
+CUST00949,90461abb93b9457f,Small Business,41171.03,Middle,701,Good,High School,Healthcare,35,0.077,5,0,True,6,False,2026-12-01 06:00:00
+CUST00950,3f321aabd504d673,Retail,57642.11,Middle,780,Very Good,Doctorate,Technology,27,0.441,7,1,False,1,False,2026-12-01 06:00:00
+CUST00951,61ea83676273a3cc,Retail,41137.65,Middle,692,Good,Doctorate,Manufacturing,17,0.257,13,0,True,0,False,2026-12-01 06:00:00
+CUST00952,95444479abb649a9,Retail,28477.25,Low,686,Good,Vocational,Manufacturing,18,0.417,2,0,True,2,True,2026-12-01 06:00:00
+CUST00953,be5c898909eaaa6c,Retail,107141.27,Upper Middle,793,Very Good,Vocational,Finance,18,0.184,14,0,False,6,False,2026-12-01 06:00:00
+CUST00954,4bdff97c9acc8ebf,Small Business,26934.06,Low,748,Very Good,Bachelor,Public Sector,8,0.207,18,2,True,9,False,2026-12-01 06:00:00
+CUST00955,6b9863d32f55bce2,Retail,127597.62,Upper Middle,791,Very Good,Doctorate,Healthcare,18,0.282,14,0,True,1,False,2026-12-01 06:00:00
+CUST00956,f55bd3c66d36f24c,Premium,56785.64,Middle,673,Good,High School,Manufacturing,4,0.224,16,1,False,9,False,2026-12-01 06:00:00
+CUST00957,25b381f48de5a51a,Retail,48538.05,Middle,746,Very Good,Bachelor,Manufacturing,6,0.02,1,0,True,9,False,2026-12-01 06:00:00
+CUST00958,5bd0df0a6f9271fe,Student,68090.35,Middle,780,Very Good,Master,Healthcare,14,0.326,5,0,False,9,False,2026-12-01 06:00:00
+CUST00959,ef2949218283d938,Retail,76512.0,Upper Middle,701,Good,Doctorate,Finance,8,0.342,11,0,True,2,False,2026-12-01 06:00:00
+CUST00960,7e315b8c434e25a0,Premium,112430.93,Upper Middle,688,Good,Doctorate,Hospitality,4,0.347,2,2,True,3,False,2026-12-01 06:00:00
+CUST00961,1c7d142c929a22cd,Premium,50380.84,Middle,724,Good,High School,Retail,23,0.199,16,0,True,0,False,2026-12-01 06:00:00
+CUST00962,c6f5d6d05e7594c1,Small Business,76700.93,Upper Middle,691,Good,Bachelor,Finance,8,0.293,18,0,True,6,False,2026-12-01 06:00:00
+CUST00963,d2a70733d8e19821,Retail,58808.59,Middle,666,Fair,Master,Healthcare,13,0.32,16,0,False,3,False,2026-12-01 06:00:00
+CUST00964,5141e6e13069b1cf,Retail,40283.49,Middle,718,Good,Bachelor,Retail,26,0.328,3,0,True,1,False,2026-12-01 06:00:00
+CUST00965,753107fd2ebc4246,Retail,50578.31,Middle,762,Very Good,Doctorate,Retail,31,0.231,3,0,False,1,False,2026-12-01 06:00:00
+CUST00966,608bccf8c88d90bd,Retail,124948.37,Upper Middle,645,Fair,Master,Technology,25,0.269,13,0,False,7,False,2026-12-01 06:00:00
+CUST00967,4ef63f20788e80af,Retail,111832.32,Upper Middle,774,Very Good,High School,Finance,31,0.138,9,0,False,1,False,2026-12-01 06:00:00
+CUST00968,145968ccd45e5b5d,Retail,70729.0,Middle,725,Good,High School,Public Sector,1,0.316,3,0,True,6,False,2026-12-01 06:00:00
+CUST00969,79f00228728dc154,Retail,69508.26,Middle,729,Good,High School,Healthcare,16,0.119,5,2,True,0,False,2026-12-01 06:00:00
+CUST00970,4b2d7700ee557124,Retail,110325.34,Upper Middle,590,Fair,High School,Manufacturing,31,0.076,1,0,False,6,False,2026-12-01 06:00:00
+CUST00971,5386d27dc949e9e4,Small Business,97160.04,Upper Middle,719,Good,Bachelor,Manufacturing,20,0.077,2,0,True,6,False,2026-12-01 06:00:00
+CUST00972,b2d63e4427e29431,Retail,49110.45,Middle,706,Good,Vocational,Hospitality,5,0.254,5,0,False,1,False,2026-12-01 06:00:00
+CUST00973,882a4acaef8edfce,Retail,40105.29,Middle,702,Good,Bachelor,Hospitality,19,0.27,11,1,False,8,False,2026-12-01 06:00:00
+CUST00974,4d0407d7b653e953,Retail,59578.14,Middle,705,Good,Vocational,Manufacturing,28,0.397,12,0,True,8,False,2026-12-01 06:00:00
+CUST00975,e39bee229d684c5e,Student,63782.91,Middle,674,Good,Bachelor,Manufacturing,12,0.253,18,1,True,6,False,2026-12-01 06:00:00
+CUST00976,f1ddc3ee95b5ae8f,Student,31914.18,Low,657,Fair,Doctorate,Finance,30,0.429,14,0,True,1,False,2026-12-01 06:00:00
+CUST00977,5f50bd8f514313dc,Retail,99531.92,Upper Middle,713,Good,Bachelor,Finance,3,0.108,12,0,True,0,False,2026-12-01 06:00:00
+CUST00978,64998122ed98b147,Retail,127911.21,Upper Middle,690,Good,High School,Healthcare,18,0.361,16,0,False,7,False,2026-12-01 06:00:00
+CUST00979,44c7919732d1d4a0,Retail,192738.61,High,509,Poor,High School,Finance,18,0.3,14,0,True,6,True,2026-12-01 06:00:00
+CUST00980,d70e9333fc324a73,Student,67503.25,Middle,715,Good,Master,Healthcare,26,0.249,6,1,True,0,False,2026-12-01 06:00:00
+CUST00981,d6a03cebd2f47799,Student,60082.32,Middle,503,Poor,High School,Public Sector,32,0.189,17,3,True,2,True,2026-12-01 06:00:00
+CUST00982,fbc6beac9e916578,Small Business,30186.65,Low,670,Good,Master,Retail,15,0.279,9,0,False,2,False,2026-12-01 06:00:00
+CUST00983,e75fdd456fbbeef7,Retail,48389.4,Middle,735,Good,High School,Manufacturing,32,0.175,8,0,True,2,False,2026-12-01 06:00:00
+CUST00984,144bc1cac0eb9adb,Premium,66266.09,Middle,637,Fair,High School,Finance,16,0.247,18,0,False,6,False,2026-12-01 06:00:00
+CUST00985,48a7e65d845bc15c,Retail,27043.96,Low,839,Excellent,Vocational,Retail,9,0.406,7,0,False,3,False,2026-12-01 06:00:00
+CUST00986,aab0e7ea1af415ba,Retail,62741.63,Middle,644,Fair,Vocational,Retail,10,0.455,16,1,False,4,False,2026-12-01 06:00:00
+CUST00987,27dd6b79b8cb7a94,Small Business,60395.76,Middle,579,Poor,Doctorate,Finance,13,0.21,7,0,True,6,False,2026-12-01 06:00:00
+CUST00988,7b9f3213078a48d8,Small Business,79635.05,Upper Middle,791,Very Good,Vocational,Hospitality,17,0.385,6,1,True,8,False,2026-12-01 06:00:00
+CUST00989,c2c2b3e17f849f52,Premium,40276.96,Middle,632,Fair,Vocational,Technology,27,0.314,7,0,False,5,False,2026-12-01 06:00:00
+CUST00990,2e57ac5cc6e902d5,Retail,28703.82,Low,563,Poor,Bachelor,Retail,31,0.338,12,0,True,7,True,2026-12-01 06:00:00
+CUST00991,d899427e01219ac0,Small Business,64482.61,Middle,620,Fair,High School,Hospitality,9,0.283,7,2,True,3,False,2026-12-01 06:00:00
+CUST00992,ede2162b7c62a8a0,Small Business,121433.99,Upper Middle,752,Very Good,Vocational,Technology,22,0.32,1,0,False,9,False,2026-12-01 06:00:00
+CUST00993,6a1eb3b1762fc157,Retail,52128.3,Middle,763,Very Good,Doctorate,Public Sector,30,0.377,13,0,True,2,False,2026-12-01 06:00:00
+CUST00994,be3e6a19ad7f0f7b,Retail,44928.52,Middle,653,Fair,High School,Public Sector,29,0.223,18,0,False,6,True,2026-12-01 06:00:00
+CUST00995,ab35184b1dc5df37,Premium,18966.96,Low,748,Very Good,Bachelor,Finance,14,0.221,1,0,True,4,False,2026-12-01 06:00:00
+CUST00996,76dc171afa440035,Premium,91315.96,Upper Middle,583,Fair,High School,Public Sector,3,0.341,4,0,True,8,True,2026-12-01 06:00:00
+CUST00997,ed817a50f0ae2700,Retail,16293.62,Low,748,Very Good,Vocational,Manufacturing,24,0.141,10,0,True,2,False,2026-12-01 06:00:00
+CUST00998,98162e5942c5fa4d,Student,94527.92,Upper Middle,758,Very Good,Vocational,Technology,8,0.27,18,0,True,8,False,2026-12-01 06:00:00
+CUST00999,b6ffc4c00600492e,Retail,54163.37,Middle,633,Fair,Vocational,Healthcare,23,0.296,4,3,True,5,False,2026-12-01 06:00:00
+CUST01000,c65d1fda29f14954,Premium,81060.63,Upper Middle,590,Fair,Vocational,Manufacturing,13,0.153,14,0,True,0,True,2026-12-01 06:00:00
