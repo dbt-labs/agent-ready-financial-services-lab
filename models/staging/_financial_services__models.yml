@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_financial_services__loan
+    description: "Staging table over the `loan` seed (standing in for the Fivetran-landed table): one row per loan, `_fivetran_synced` renamed `synced_at`."
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+      - name: c_desc
+        description: "Free-text loan description written by the borrower. Can contain emails, phone numbers and other personal details. Never expose it raw in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: free_text
+      - name: member_id
+        description: "Quasi-identifier, kept as text in staging. Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: quasi_identifier
+      - name: emp_title
+        description: "Quasi-identifier, kept as text in staging. Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: quasi_identifier
+      - name: zip_code
+        description: "Quasi-identifier, kept as text in staging. Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: quasi_identifier
+      - name: dl
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does (Module 1). Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier
+      - name: drivers_license
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does (Module 1). Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier
+      - name: ssn
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does (Module 1). Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier
+      - name: social_security_number
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does (Module 1). Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier
+      - name: ssnumber
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does (Module 1). Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier
+      - name: ssnumber1
+        description: "Personal data. Hashed at the source, as Fivetran column hashing does (Module 1). Never expose in a public model."
+        config:
+          meta:
+            contains_pii: true
+            pii_class: direct_identifier

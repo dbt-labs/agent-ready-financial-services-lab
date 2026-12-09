@@ -1,0 +1,4 @@
+packages:
+  # Builds Snowflake semantic views from dbt (Module 6).
+  - package: Snowflake-Labs/dbt_semantic_view
+    version: [">=1.0.6", "<2.0.0"]

@@ -1,0 +1,46 @@
+version: 2
+
+seeds:
+  - name: loan
+    description: >
+      The Financial Services loan table, as Fivetran would land it from PostgreSQL. Today a seed
+      (a CSV in this repository) stands in for the connector. The six personal-data columns are
+      already hashed, exactly like Fivetran column hashing does at the source.
+    config:
+      column_types:
+        id: number(38,0)
+        member_id: varchar
+        loan_amnt: number(38,2)
+        funded_amnt: number(38,2)
+        term: varchar
+        int_rate: varchar
+        installment: number(38,2)
+        grade: varchar
+        sub_grade: varchar
+        emp_title: varchar
+        emp_length: varchar
+        home_ownership: varchar
+        annual_inc: number(38,2)
+        verification_status: varchar
+        issue_d: varchar
+        loan_status: varchar
+        purpose: varchar
+        title: varchar
+        c_desc: varchar
+        zip_code: varchar
+        addr_state: varchar
+        dti: number(38,2)
+        delinq_2yrs: number(38,0)
+        earliest_cr_line: varchar
+        open_acc: number(38,0)
+        pub_rec: number(38,0)
+        revol_bal: number(38,2)
+        revol_util: varchar
+        total_acc: number(38,0)
+        ssn: varchar
+        social_security_number: varchar
+        ssnumber: varchar
+        ssnumber1: varchar
+        drivers_license: varchar
+        dl: varchar
+        _fivetran_synced: timestamp_ntz

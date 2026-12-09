@@ -1,0 +1,31 @@
+# Project rules for agents
+
+These rules apply to dbt Wizard and to any other agent working in this repository.
+
+## Engine
+
+- Every model runs on **Snowflake**. Write Snowflake SQL. Do not change the staging
+  configuration in `dbt_project.yml`.
+- The raw data is the `loan` seed (`seeds/loan.csv`), standing in for the table Fivetran lands.
+  Staging reads it with `ref('loan')`; marts read staging with `ref()`. Never read the seed from a mart.
+- Numeric source columns can arrive as text. Convert with `try_to_double(...)` or
+  `try_to_number(...)` before arithmetic or comparisons; use `try_to_date(..., 'MON-YY')` for
+  `issue_d`.
+- Model contracts on Snowflake check column names and data types.
+
+## Conventions
+
+- This project runs on dbt v2. Nest generic test parameters under `arguments:`.
+- Use `cast(... as type)`, never `::`.
+- Read the review threshold with `var('review_threshold')`.
+- Use `ref()`; never hard-code database or schema names.
+- Never request, print or write credentials or tokens. Do not commit, push or change settings
+  unless the person asks.
+
+## Governance
+
+<!-- Module 5: you add the PII and access rules here. -->
+
+## Business meaning
+
+<!-- Module 6: you add what the numbers mean here. -->

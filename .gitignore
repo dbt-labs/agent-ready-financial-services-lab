@@ -1,0 +1,10 @@
+target/
+dbt_packages/
+dbt_internal_packages/
+logs/
+renders/
+.venv/
+__pycache__/
+*.duckdb
+.agents/skills/dct-*/
+.claude/skills/dct-*/

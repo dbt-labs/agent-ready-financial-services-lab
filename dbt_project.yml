@@ -1,0 +1,23 @@
+name: 'financial_services_agent_ready'
+version: '1.0.0'
+profile: 'default'
+require-dbt-version: [">=1.9.0"]
+
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+macro-paths: ['macros']
+
+seeds:
+  financial_services_agent_ready:
+    # The raw data lands in its own schema, like a Fivetran connector schema:
+    # dbt_<firstname>_<lastname>_raw in Development, the Production schema + _raw in Production.
+    +schema: raw
+
+models:
+  financial_services_agent_ready:
+    staging:
+      +materialized: table
+      +schema: staging
+    marts:
+      +materialized: table
