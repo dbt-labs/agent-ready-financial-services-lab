@@ -1,8 +1,8 @@
 ---
 description: Use when a question is about why borrowers wanted a loan, what they said, or themes in loan descriptions.
 uses:
-  tables:
-    - DBT_PROD.FCT_LOAN_NARRATIVES
+  models:
+    - fct_loan_narratives
 ---
 
 # Borrower narratives
