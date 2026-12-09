@@ -10,7 +10,7 @@ macro-paths: ['macros']
 
 seeds:
   financial_services_agent_ready:
-    # The raw data lands in its own schema, like a Fivetran connector schema:
+    # The raw data lands in its own schema, separate from the models:
     # dbt_<firstname>_<lastname>_raw in Development, the Production schema + _raw in Production.
     +schema: raw
 

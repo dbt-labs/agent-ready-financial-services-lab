@@ -3,9 +3,9 @@ version: 2
 seeds:
   - name: loan
     description: >
-      The Financial Services loan table, as Fivetran would land it from PostgreSQL. Today a seed
-      (a CSV in this repository) stands in for the connector. The six personal-data columns are
-      already hashed, exactly like Fivetran column hashing does at the source.
+      The Financial Services loan table from the lending system. A seed (a CSV in this
+      repository) loads it as a raw table. The six personal-data columns are already hashed
+      at the source, so no real personal data ever reaches the warehouse.
     config:
       column_types:
         id: number(38,0)
@@ -43,7 +43,7 @@ seeds:
         ssnumber1: varchar
         drivers_license: varchar
         dl: varchar
-        _fivetran_synced: timestamp_ntz
+        _loaded_at: timestamp_ntz
 
   - name: risk_assess_customers
     description: "Synthetic customers of the risk-assessment dataset. customer_name is hashed at the source."

@@ -1,5 +1,5 @@
 {{ config(materialized='semantic_view', static_analysis='off') }}
--- Snowflake semantic view for Cortex Analyst and Cortex Agents. Same definitions as the dbt
+-- Snowflake semantic view for any agent or BI tool that reads Snowflake. Same definitions as the dbt
 -- Semantic Layer metrics on fct_loan_observations, so both give the same numbers.
 
 tables (

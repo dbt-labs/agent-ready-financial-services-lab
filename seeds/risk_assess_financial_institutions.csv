@@ -1,4 +1,4 @@
-institution_id,institution_name,institution_type,institution_size,region,assets_under_management_billions,years_in_operation,risk_appetite,regulatory_rating,customer_base_millions,digital_maturity_score,primary_risk_model,avg_customer_lifetime_years,fraud_loss_percentage,default_rate_percentage,_fivetran_synced
+institution_id,institution_name,institution_type,institution_size,region,assets_under_management_billions,years_in_operation,risk_appetite,regulatory_rating,customer_base_millions,digital_maturity_score,primary_risk_model,avg_customer_lifetime_years,fraud_loss_percentage,default_rate_percentage,_loaded_at
 INST001,Harbor Credit Union,Credit Union,Medium,East,188.5,73,Aggressive,C,9.25,55.9,Scorecard,12.2,1.53,1.58,2026-12-01 06:00:00
 INST002,Summit Online Lender,Online Lender,Small,South,397.98,43,Moderate,A,8.84,62.0,Scorecard,6.3,1.04,3.06,2026-12-01 06:00:00
 INST003,Meridian Commercial Bank,Commercial Bank,Medium,West,121.88,64,Moderate,A,5.37,94.3,Scorecard,13.7,1.62,2.7,2026-12-01 06:00:00

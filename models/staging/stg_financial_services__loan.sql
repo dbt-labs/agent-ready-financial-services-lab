@@ -1,6 +1,6 @@
 with source as (
 
-    -- In a real project this reads source('financial_services', 'loan'), the table Fivetran lands.
+    -- In a real project this reads source('financial_services', 'loan'), the table your ingestion tool lands.
     -- Today the loan seed stands in for it.
     select * from {{ ref('loan') }}
 
@@ -44,7 +44,7 @@ renamed as (
         social_security_number,
         ssnumber,
         ssnumber1,
-        cast(_fivetran_synced as timestamp_ntz(6)) as synced_at
+        cast(_loaded_at as timestamp_ntz(6)) as synced_at
 
     from source
 

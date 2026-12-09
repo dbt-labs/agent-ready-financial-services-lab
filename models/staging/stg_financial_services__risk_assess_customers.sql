@@ -1,6 +1,6 @@
 with source as (
 
-    -- In a real project this reads source('financial_services', 'risk_assess_customers'), the table Fivetran lands.
+    -- In a real project this reads source('financial_services', 'risk_assess_customers'), the table your ingestion tool lands.
     select * from {{ ref('risk_assess_customers') }}
 
 ),
@@ -24,7 +24,7 @@ renamed as (
         is_homeowner,
         num_recent_inquiries,
         has_previous_bankruptcy,
-        cast(_fivetran_synced as timestamp_ntz(6)) as synced_at
+        cast(_loaded_at as timestamp_ntz(6)) as synced_at
 
     from source
 

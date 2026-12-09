@@ -8,7 +8,7 @@ uses:
 # Borrower narratives
 
 - `fct_loan_narratives` holds the description each borrower wrote when applying, for about two
-  loans in three. Search it through the `LOAN_NARRATIVE_SEARCH` Cortex Search service.
+  loans in three. Query it with dbt show or summarize it; never quote personal data.
 - A narrative is the borrower's own claim, not a verified fact. Say "borrowers wrote" or "borrowers
   say", never "borrowers have" or "borrowers are".
 - Email addresses and phone numbers were replaced with `[redacted]`. Never try to recover them, and

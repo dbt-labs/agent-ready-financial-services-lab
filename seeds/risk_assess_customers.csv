@@ -1,4 +1,4 @@
-customer_id,customer_name,segment,annual_income,income_bracket,credit_score,credit_score_range,education_level,employment_sector,years_of_credit_history,debt_to_income_ratio,num_credit_accounts,num_delinquencies_last_2_years,is_homeowner,num_recent_inquiries,has_previous_bankruptcy,_fivetran_synced
+customer_id,customer_name,segment,annual_income,income_bracket,credit_score,credit_score_range,education_level,employment_sector,years_of_credit_history,debt_to_income_ratio,num_credit_accounts,num_delinquencies_last_2_years,is_homeowner,num_recent_inquiries,has_previous_bankruptcy,_loaded_at
 CUST00001,4c8f382c73ce07bb,Retail,113234.13,Upper Middle,646,Fair,Vocational,Public Sector,31,0.366,18,0,True,0,False,2026-12-01 06:00:00
 CUST00002,7193f6ac565b1ba3,Small Business,46294.36,Middle,590,Fair,High School,Public Sector,13,0.316,15,1,True,8,False,2026-12-01 06:00:00
 CUST00003,bba8548eab04c425,Small Business,21106.51,Low,678,Good,High School,Finance,14,0.361,4,0,False,7,False,2026-12-01 06:00:00
