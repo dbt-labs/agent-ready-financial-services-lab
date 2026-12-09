@@ -1,4 +1,4 @@
--- Agent Ready lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.
+-- Civica x Fivetran+dbt Lab: set up your Snowflake trial. Run once, as ACCOUNTADMIN, with Run All.
 -- Nothing to replace. At the end, copy the two values the last queries show.
 
 USE ROLE ACCOUNTADMIN;
@@ -28,7 +28,7 @@ CREATE AUTHENTICATION POLICY IF NOT EXISTS LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY
   PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);
 CREATE USER IF NOT EXISTS DBT_USER
   TYPE = SERVICE DEFAULT_ROLE = LAB_DBT DEFAULT_WAREHOUSE = LAB_WH
-  COMMENT = 'dbt platform, Agent Ready lab';
+  COMMENT = 'dbt platform, Civica x Fivetran+dbt Lab';
 GRANT ROLE LAB_DBT TO USER DBT_USER;
 ALTER USER DBT_USER SET AUTHENTICATION POLICY LAB_ADMIN.POLICIES.DBT_TOKEN_ONLY;
 

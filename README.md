@@ -1,6 +1,6 @@
-# Financial Services: Agent Ready lab project (Snowflake edition)
+# Civica x Fivetran+dbt Lab: Financial Services dbt project
 
-Your copy of the project for the **Agent Ready: from Source to the Agent in One Day** lab.
+Your copy of the project for the **Civica x Fivetran+dbt Lab: from source to the agent in one day** lab.
 It is a dbt project with ready-made **seeds**, a **staging layer** and an **intermediate layer**
 over the Financial Services data. You build the marts and the semantic models, govern them,
 add context and hand them to an agent.
