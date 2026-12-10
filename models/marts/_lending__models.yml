@@ -3,8 +3,9 @@ version: 2
 models:
   - name: fct_loan_observations
     description: >
-      One row per issued loan. The review flag identifies loans meeting the size-review
-      threshold; it does not represent a credit or eligibility decision.
+      Una fila por préstamo emitido (`loan_id`). Permite analizar las condiciones originales
+      de emisión y señalar préstamos para revisión por tamaño. Los importes se expresan en USD
+      y la tasa de interés anual como fracción. El modelo no contiene datos personales.
     config:
       access: public
       contract:
@@ -14,27 +15,37 @@ models:
         domain: lending
         contains_pii: false
         grain: "One row per loan_id"
+    semantic_model:
+      enabled: true
+    agg_time_dimension: issue_month
     columns:
       - name: loan_id
-        description: "Unique identifier for an issued loan."
+        description: "Identificador único del préstamo emitido."
         data_type: number(38, 0)
+        entity:
+          name: loan
+          type: primary
         data_tests:
           - unique
           - not_null
       - name: grade_key
-        description: "Grade key that distinguishes a missing grade from any recorded grade."
+        description: "Clave del grado crediticio que distingue la ausencia de grado de cualquier grado registrado."
         data_type: varchar
         data_tests:
           - not_null
       - name: grade_name
-        description: "Grade label; missing grades display as Unknown."
+        description: "Etiqueta del grado crediticio; se muestra como `Unknown` cuando falta el grado."
         data_type: varchar
+        dimension:
+          type: categorical
       - name: sub_grade
-        description: "More granular grade recorded for the loan."
+        description: "Subgrado crediticio registrado para el préstamo."
         data_type: varchar
       - name: loan_status
-        description: "Loan status recorded in the source data."
+        description: "Estado del préstamo registrado en los datos de origen."
         data_type: varchar
+        dimension:
+          type: categorical
         data_tests:
           - accepted_values:
               arguments:
@@ -42,28 +53,96 @@ models:
               config:
                 severity: warn
       - name: purpose
-        description: "Recorded purpose for the loan."
+        description: "Finalidad registrada del préstamo."
         data_type: varchar
+        dimension:
+          type: categorical
       - name: term_months
-        description: "Loan term in months."
+        description: "Plazo del préstamo en meses."
         data_type: number(38, 0)
+        dimension:
+          type: categorical
       - name: issue_month
-        description: "First day of the month in which the loan was issued."
+        description: "Primer día del mes en que se emitió el préstamo."
         data_type: date
+        granularity: month
+        dimension:
+          type: time
       - name: loan_amount_usd
-        description: "Original amount at issue, in USD. Not an outstanding balance."
+        description: >
+          Importe original del préstamo al emitirse, en USD. No es el saldo pendiente.
+          Si falta, conserva `null`; no se convierte en cero.
         data_type: float
       - name: interest_rate_fraction
-        description: "Annual interest rate as a fraction; 0.15 means 15%."
+        description: "Tasa de interés anual expresada como fracción: `0.15` equivale al 15 %."
         data_type: float
       - name: requires_review
-        description: "True at or above the configured review threshold; null when the amount is unknown."
+        description: >
+          `true` si el importe original alcanza o supera el umbral de revisión por tamaño
+          (`var('review_threshold')`, configurado en 15.000 USD); `false` si el importe se conoce
+          y está por debajo; `null` si falta. No representa una decisión de crédito ni de
+          concesión del préstamo.
         data_type: boolean
+        dimension:
+          type: categorical
+    metrics:
+      - name: loans
+        label: "Préstamos emitidos"
+        description: "Número de préstamos emitidos, incluidos los que no tienen importe original conocido."
+        type: simple
+        agg: count
+        expr: loan_id
+      - name: total_loan_amount
+        label: "Importe original total (USD)"
+        description: >
+          Suma de los importes originales conocidos al emitirse, en USD. No mide el saldo pendiente.
+          Es `null` si no se conoce ningún importe.
+        type: simple
+        agg: sum
+        expr: loan_amount_usd
+      - name: average_loan_amount
+        label: "Importe original medio (USD)"
+        description: "Promedio de los importes originales conocidos al emitirse, en USD. Es `null` si no se conoce ningún importe."
+        type: simple
+        agg: average
+        expr: loan_amount_usd
+      - name: review_loans
+        label: "Préstamos que requieren revisión por tamaño"
+        description: >
+          Número de préstamos cuyo importe original alcanza o supera el umbral de revisión por tamaño
+          (`var('review_threshold')`, configurado en 15.000 USD). No representa una decisión de crédito
+          ni de concesión del préstamo.
+        type: simple
+        agg: sum_boolean
+        expr: requires_review
+      - name: measured_loans
+        label: "Préstamos con importe conocido"
+        description: "Número de préstamos con importe original conocido; excluye los importes `null`."
+        type: simple
+        agg: count
+        expr: loan_amount_usd
+      - name: review_share
+        label: "Proporción de préstamos que requieren revisión por tamaño"
+        description: >
+          Proporción de préstamos con importe conocido que alcanzan el umbral de revisión por tamaño.
+          Se expresa como fracción y es `null` si no se conoce ningún importe.
+        type: ratio
+        numerator: review_loans
+        denominator: measured_loans
+      - name: average_interest_rate
+        label: "Tasa de interés anual media"
+        description: "Promedio no ponderado de las tasas de interés anuales conocidas, expresado como fracción."
+        type: simple
+        agg: average
+        expr: interest_rate_fraction
 
   - name: mart_loan_review_summary
     description: >
-      One row per observed grade key, with missing grades kept in a distinct bucket.
-      Review metrics represent a size review only.
+      Una fila por clave de grado crediticio observada (`grade_key`), con un grupo separado
+      para los préstamos sin grado. Resume importes originales de emisión en USD, tasas de
+      interés anuales como fracciones y revisiones por tamaño con el umbral configurado de
+      15.000 USD. Estas revisiones no son decisiones de crédito ni de concesión de préstamos.
+      El modelo no contiene datos personales.
     config:
       access: public
       contract:
@@ -75,34 +154,42 @@ models:
         grain: "One row per grade_key"
     columns:
       - name: grade_key
-        description: "Unique grade key, including a distinct key for missing grades."
+        description: "Clave única del grupo de grado crediticio, incluida una clave separada para los préstamos sin grado."
         data_type: varchar
         data_tests:
           - unique
           - not_null
       - name: grade_name
-        description: "Grade label; missing grades display as Unknown."
+        description: "Etiqueta del grado crediticio; se muestra como `Unknown` para el grupo sin grado."
         data_type: varchar
       - name: loans
-        description: "Number of issued loans, including loans with unknown amounts."
+        description: "Número de préstamos emitidos en el grupo, incluidos los que no tienen importe conocido."
         data_type: number(18, 0)
       - name: measured_loans
-        description: "Number of loans with a known original amount."
+        description: "Número de préstamos del grupo con importe original conocido."
         data_type: number(18, 0)
       - name: review_loans
-        description: "Number of loans with an original amount at or above the configured review threshold."
+        description: >
+          Número de préstamos cuyo importe original conocido alcanza o supera `var('review_threshold')`.
+          Los préstamos sin importe quedan fuera del recuento.
         data_type: number(18, 0)
       - name: review_share
-        description: "Review loans divided by measured loans; null when no amounts are known."
+        description: >
+          Proporción de préstamos con importe conocido que alcanzan el umbral
+          (`review_loans` dividido por `measured_loans`). Es `null` si no se conoce ningún importe.
         data_type: number(24, 6)
       - name: total_loan_amount
-        description: "Sum of known original loan amounts in USD. Not an outstanding balance."
+        description: >
+          Suma de los importes originales conocidos, en USD. No es un saldo pendiente.
+          Es `null` si no se conoce ningún importe.
         data_type: float
       - name: average_loan_amount
-        description: "Average of known original loan amounts in USD."
+        description: "Promedio de los importes originales conocidos, en USD. Es `null` si no se conoce ningún importe."
         data_type: float
       - name: average_interest_rate
-        description: "Unweighted average of known annual interest rates, expressed as a fraction."
+        description: >
+          Promedio no ponderado de las tasas de interés anuales conocidas, expresado como fracción.
+          Es `null` si no se conoce ninguna tasa.
         data_type: float
 
   - name: fct_loan_narratives
