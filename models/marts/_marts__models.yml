@@ -44,3 +44,21 @@ models:
         description: "Sum of known funded amounts in USD; null if no funded amounts are known."
       - name: avg_interest_rate
         description: "Unweighted average of known loan interest rates, expressed as a decimal fraction."
+
+
+  - name: mart_customer_risk_summary
+    description: "One row per risk level from each customer's latest assessment, with missing levels grouped as Unknown."
+    columns:
+      - name: risk_level
+        description: "Risk level from the latest assessment. Missing levels, including customers without an assessment, are grouped as Unknown."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_count
+        description: "Number of customers in the risk level."
+      - name: avg_credit_score
+        description: "Average of known credit scores from customer profiles in the risk level."
+      - name: avg_fraud_probability
+        description: "Average of known fraud probabilities from the latest assessments in the risk level."
+      - name: anomaly_count
+        description: "Number of customers whose latest assessment is flagged as an anomaly."
