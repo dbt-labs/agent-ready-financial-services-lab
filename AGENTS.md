@@ -37,4 +37,8 @@ These rules apply to dbt Wizard and to any other agent working in this repositor
 
 ## Business meaning
 
-<!-- Module 6: you add what the numbers mean here. -->
+- For loan counts, amounts and size-review metrics, use the governed dbt Semantic Layer metrics on `fct_loan_observations` first. If those are unavailable, use the Snowflake semantic view `sv_loan_review`. Use `fct_loan_observations` or `mart_loan_review_summary` as a fallback.
+- `fct_loan_observations` has one row per loan. The data covers loans issued from 2007 through 2011. Recorded grades run from A (best) to G; `Unknown` means no grade was recorded.
+- `loan_amount` is the original loan amount at issue, in USD. It does not measure outstanding balance or exposure. `interest_rate` is the annual rate expressed as a fraction (for example, 0.15 means 15%).
+- `requires_review` is true when the original amount meets or exceeds `review_threshold` (15,000 USD by default), false below the threshold, and null if the amount is unknown. This is a size-review flag, not a credit, eligibility, or lending decision.
+- Use the governed `review_share` metric: `review_loans` divided by `measured_loans` (loans with a known amount). The denominator excludes loans with unknown amounts, and the ratio is null when no loans have a known amount. `loans` counts all loans, including those with an unknown amount.
