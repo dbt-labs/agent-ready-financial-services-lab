@@ -2,8 +2,18 @@ version: 2
 
 models:
   - name: fct_loan_observations
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: one row per loan_id
     columns:
       - name: loan_id
+        data_type: number(38, 0)
         data_tests:
           - unique
           - not_null
@@ -11,22 +21,137 @@ models:
               arguments:
                 to: ref('stg_financial_services__loan')
                 field: id
+      - name: grade_key
+        data_type: varchar
+      - name: grade_name
+        data_type: varchar
+      - name: loan_status
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
+      - name: purpose
+        data_type: varchar
+      - name: term_months
+        data_type: number(38, 0)
+      - name: issue_month
+        data_type: date
+      - name: loan_amount
+        data_type: float
+      - name: interest_rate
+        data_type: float
+      - name: synced_at
+        data_type: timestamp_ntz(6)
+      - name: requires_review
+        data_type: boolean
 
   - name: mart_loan_review_summary
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: one row per grade_key
     columns:
       - name: grade_key
+        data_type: varchar
         data_tests:
           - unique
           - not_null
+      - name: grade_name
+        data_type: varchar
       - name: loan_count
+        data_type: number(38, 0)
         data_tests:
           - not_null
       - name: measured_count
+        data_type: number(38, 0)
         data_tests:
           - not_null
       - name: missing_amount_count
+        data_type: number(38, 0)
         data_tests:
           - not_null
       - name: review_count
+        data_type: number(38, 0)
         data_tests:
           - not_null
+      - name: total_loan_amount
+        data_type: float
+      - name: mean_loan_amount
+        data_type: float
+      - name: review_share
+        data_type: number(38, 6)
+
+  - name: fct_loan_narratives
+    description: >
+      One row per loan with a nonempty borrower narrative after cleanup and contact redaction.
+      Narratives are borrower statements, not verified facts, and may still contain other personal details.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        # Keep this true until the remaining free-text privacy risk has been reviewed.
+        contains_pii: true
+        data_kind: unstructured_text
+        grain: one row per loan_id with a nonempty cleaned narrative
+    columns:
+      - name: loan_id
+        description: Identifier of the loan associated with this narrative.
+        data_type: number(38, 0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        description: Loan grade label, or Unknown if no grade was supplied.
+        data_type: varchar
+      - name: loan_status
+        description: Loan status recorded in the source loan record.
+        data_type: varchar
+      - name: purpose
+        description: Loan purpose category recorded in the source loan record.
+        data_type: varchar
+      - name: issue_month
+        description: First day of the loan issue month; null if the source month cannot be parsed.
+        data_type: date
+      - name: narrative_text
+        description: Cleaned borrower statement with detected emails and phone numbers replaced; not a verified account.
+        data_type: varchar
+      - name: narrative_length
+        description: Number of characters in the cleaned narrative, including any redaction markers.
+        data_type: number(38, 0)
+      - name: was_redacted
+        description: Whether an email address or phone number was detected in the original text or after markup removal.
+        data_type: boolean
+
+unit_tests:
+  - name: test_loan_narratives_cleanup_and_redaction
+    model: fct_loan_narratives
+    given:
+      - input: ref('stg_financial_services__loan')
+        rows:
+          - {id: 1, grade: A, loan_status: Current, purpose: other, issue_d: JAN-24, c_desc: 'Borrower added on 01/02/24 > <p>Contact a+loan@example.com or (202) 555-0100.</p><br>Backup: b@example.org / 202.555.0101'}
+          - {id: 2, issue_d: invalid, c_desc: 'Borrower added on 02/03/24 &gt;   <b>Home</b>   repairs.'}
+          - {id: 3, c_desc: 'Borrower added on 02/03/24 > <br /> &nbsp;'}
+          - {id: 4, c_desc: null}
+          - {id: 5, c_desc: 'Call +44 20 7946 0958 ext 12 or write a<b>@</b>example.org.'}
+          - {id: 6, c_desc: 'Call 555   0100.'}
+    expect:
+      rows:
+        - {loan_id: 1, grade_name: A, issue_month: '2024-01-01', narrative_text: 'Contact [redacted] or [redacted]. Backup: [redacted] / [redacted]', narrative_length: 65, was_redacted: true}
+        - {loan_id: 2, grade_name: Unknown, issue_month: null, narrative_text: 'Home repairs.', narrative_length: 13, was_redacted: false}
+        - {loan_id: 5, grade_name: Unknown, issue_month: null, narrative_text: 'Call [redacted] or write [redacted].', narrative_length: 36, was_redacted: true}
+        - {loan_id: 6, grade_name: Unknown, issue_month: null, narrative_text: 'Call [redacted].', narrative_length: 16, was_redacted: true}
