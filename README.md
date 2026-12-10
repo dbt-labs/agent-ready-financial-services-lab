@@ -1,9 +1,9 @@
 # Civica x Fivetran+dbt Lab: Financial Services dbt project
 
-The shared project for the **Civica x Fivetran+dbt Lab: from source to the agent in one day** lab.
+The shared repository for the **Civica x Fivetran+dbt Lab: from source to the agent in one day** lab.
 It is a dbt project with ready-made **seeds**, a **staging layer** and an **intermediate layer**
-over the Financial Services data. Everyone works in this one project, each on their own
-branch (`<firstname>_<lastname>`) and in their own Development schema. You build the marts and the semantic models, govern them,
+over the Financial Services data. Each attendee has their own dbt account on this one
+repository, and works on their own branch (`<firstname>_<lastname>`) and Development schema. You build the marts and the semantic models, govern them,
 add context and hand them to an agent.
 
 The lab guide is at https://hicham-bab.github.io/agent-ready-hol/
@@ -30,5 +30,5 @@ The lab guide is at https://hicham-bab.github.io/agent-ready-hol/
 
 ## Rules
 
-- Work on your own branch only; never commit to `main`. The instructor runs Production.
+- Work on your own branch only; never commit to `main`. You create your own Production job in Module 5.
 - Never put a token, key or password in this repository.
