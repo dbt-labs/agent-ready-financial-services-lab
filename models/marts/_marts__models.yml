@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_loans
+    description: "One row per loan, with normalized amounts, rates, and issue month."
+    columns:
+      - name: loan_id
+        description: "Loan identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        description: "Grade identifier that distinguishes a missing grade from a real grade."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('mart_loans_by_grade')
+                field: grade_key
+      - name: grade_name
+        description: "Display label for the grade. Missing grades display as Unknown."
+      - name: loan_amount
+        description: "Original loan amount at issue in USD; not the outstanding balance."
+      - name: funded_amount
+        description: "Funded loan amount in USD."
+      - name: interest_rate
+        description: "Loan interest rate as a decimal fraction, so 0.12 represents 12%."
+
+  - name: mart_loans_by_grade
+    description: "One row per observed loan grade, including a separate bucket for missing grades."
+    columns:
+      - name: grade_key
+        description: "Grade identifier that distinguishes a missing grade from a real grade."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: "Display label for the grade. Use grade_key for joins and grouping."
+      - name: loan_count
+        description: "Number of loans in the grade, including those with missing amounts or rates."
+      - name: total_loan_amount
+        description: "Sum of known original loan amounts at issue in USD; null if no amounts are known."
+      - name: total_funded_amount
+        description: "Sum of known funded amounts in USD; null if no funded amounts are known."
+      - name: avg_interest_rate
+        description: "Unweighted average of known loan interest rates, expressed as a decimal fraction."
