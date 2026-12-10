@@ -13,7 +13,6 @@ seeds:
     # The raw data lands in its own schema, separate from the models:
     # dbt_<firstname>_<lastname>_raw in Development, the Production schema + _raw in Production.
     +schema: raw
-
 models:
   financial_services_agent_ready:
     +group: lending
@@ -27,5 +26,8 @@ models:
       +access: private
     marts:
       +materialized: table
+    semantic:
+      +materialized: table
+      +schema: semantic
 vars:
   review_threshold: 15000
