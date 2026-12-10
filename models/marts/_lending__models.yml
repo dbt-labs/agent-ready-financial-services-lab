@@ -105,3 +105,47 @@ models:
         description: "Unweighted average of known annual interest rates, expressed as a fraction."
         data_type: float
 
+  - name: fct_loan_narratives
+    description: >
+      One row per loan with nonempty borrower narrative text after cleaning and redaction.
+      Narratives are claims made by borrowers, not independently verified facts.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        contains_pii: false
+        data_kind: unstructured_text
+    columns:
+      - name: loan_id
+        description: "Unique issued-loan identifier used to link the narrative to the loan fact."
+        data_type: number(38, 0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        description: "Recorded loan grade; missing grades display as Unknown."
+        data_type: varchar
+      - name: loan_status
+        description: "Loan status recorded in the source data."
+        data_type: varchar
+      - name: purpose
+        description: "Recorded loan purpose."
+        data_type: varchar
+      - name: issue_month
+        description: "First day of the issue month parsed from the source month and year."
+        data_type: date
+      - name: narrative_text
+        description: "Borrower-authored claims, not verified facts, with HTML and prefixes removed and detected emails and phone numbers redacted."
+        data_type: varchar
+      - name: narrative_length
+        description: "Number of characters in the cleaned and redacted narrative."
+        data_type: number(38, 0)
+      - name: was_redacted
+        description: "True when an email or phone pattern is detected in the original or normalized text before replacement."
+        data_type: boolean
+
