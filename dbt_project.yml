@@ -31,3 +31,6 @@ models:
       +access: private
     marts:
       +materialized: table
+    semantic:
+      +materialized: table
+      +schema: semantic
