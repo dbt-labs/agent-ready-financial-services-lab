@@ -16,12 +16,15 @@ seeds:
 
 models:
   financial_services_agent_ready:
+    +group: lending
     staging:
       +materialized: table
       +schema: staging
+      +access: private
     intermediate:
       +materialized: table
       +schema: intermediate
+      +access: private
     marts:
       +materialized: table
 vars:
