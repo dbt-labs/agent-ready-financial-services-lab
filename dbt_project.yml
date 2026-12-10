@@ -25,5 +25,6 @@ models:
     marts:
       +materialized: table
 
+
 vars:
   review_threshold: 15000
