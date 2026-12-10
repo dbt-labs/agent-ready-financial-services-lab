@@ -90,3 +90,71 @@ models:
         data_type: float
       - name: review_share
         data_type: number(38, 6)
+
+  - name: fct_loan_narratives
+    description: >-
+      One row per loan with a non-empty redacted borrower narrative. Narratives
+      are borrower statements, not independently verified facts. The original
+      description is not exposed. Pattern-based redaction targets email
+      addresses and phone numbers; other personal details may remain.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        contains_pii: false
+        data_kind: unstructured_text
+    columns:
+      - name: loan_id
+        description: Identifier of the loan associated with the narrative.
+        data_type: number(38, 0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        description: Loan grade as reported in staging, or Unknown when missing.
+        data_type: varchar
+      - name: loan_status
+        description: Loan status as reported in staging.
+        data_type: varchar
+      - name: purpose
+        description: Reported purpose category for the loan.
+        data_type: varchar
+      - name: issue_month
+        description: Loan issue month parsed from the reported abbreviated month and two-digit year; null if unparseable.
+        data_type: date
+      - name: narrative_text
+        description: Cleaned and redacted borrower statement, not an independently verified account.
+        data_type: varchar
+      - name: narrative_length
+        description: Character count of the final narrative, including redaction markers.
+        data_type: number(38, 0)
+      - name: was_redacted
+        description: Whether an email address or phone number was detected in the original narrative, including after removing HTML markup.
+        data_type: boolean
+
+unit_tests:
+  - name: loan_narratives_clean_and_redact_contact_details
+    model: fct_loan_narratives
+    given:
+      - input: ref('stg_financial_services__loan')
+        rows:
+          - {id: 1, grade: B, loan_status: Current, purpose: other, issue_d: Jan-15, c_desc: 'Borrower added on 01/02/15 > <p>Email First.Last+loan@sub.example.com  or call (202) 555-0101.</p>'}
+          - {id: 2, grade: null, loan_status: Current, purpose: debt_consolidation, issue_d: invalid, c_desc: '  Debt<br />consolidation  '}
+          - {id: 3, c_desc: 'Call +1 202-555-0102 or 2025550103'}
+          - {id: 4, c_desc: 'Write first<b>@example</b>.com'}
+          - {id: 5, c_desc: 'Borrower added on 01/02/15 &gt; <p>&nbsp;</p>'}
+          - {id: 6, c_desc: null}
+          - {id: 7, c_desc: '  '}
+          - {id: 8, c_desc: '<a href="mailto:test@example.com">Apply</a>'}
+    expect:
+      rows:
+        - {loan_id: 1, grade_name: B, issue_month: '2015-01-01', narrative_text: 'Email [redacted] or call [redacted].', narrative_length: 36, was_redacted: true}
+        - {loan_id: 2, grade_name: Unknown, issue_month: null, narrative_text: Debt consolidation, narrative_length: 18, was_redacted: false}
+        - {loan_id: 3, grade_name: Unknown, issue_month: null, narrative_text: 'Call [redacted] or [redacted]', narrative_length: 29, was_redacted: true}
+        - {loan_id: 4, grade_name: Unknown, issue_month: null, narrative_text: 'Write [redacted]', narrative_length: 16, was_redacted: true}
+        - {loan_id: 8, grade_name: Unknown, issue_month: null, narrative_text: Apply, narrative_length: 5, was_redacted: true}
