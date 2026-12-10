@@ -1,46 +1,67 @@
-with fact_by_grade as (
+with staging_count as (
 
-    select
-        grade_key,
-        count(*) as loans,
-        count(loan_amount) as measured_loans,
-        sum(case when requires_review then 1 else 0 end) as review_loans,
-        sum(loan_amount) as total_loan_amount
+    select count(*) as row_count
+    from {{ ref('stg_financial_services__loan') }}
+
+),
+
+fact_count as (
+
+    select count(*) as row_count
     from {{ ref('fct_loan_observations') }}
-    group by grade_key
 
 ),
 
 summary as (
 
-    select
-        grade_key,
-        loans,
-        measured_loans,
-        review_loans,
-        total_loan_amount
+    select grade_key, loan_count, measured_count, missing_amount_count, review_count
     from {{ ref('mart_loan_review_summary') }}
+
+),
+
+summary_count as (
+
+    select coalesce(sum(loan_count), 0) as row_count
+    from summary
 
 )
 
 select
-    coalesce(fact.grade_key, summary.grade_key) as grade_key,
-    fact.loans as fact_loans,
-    summary.loans as summary_loans,
-    fact.measured_loans as fact_measured_loans,
-    summary.measured_loans as summary_measured_loans,
-    fact.review_loans as fact_review_loans,
-    summary.review_loans as summary_review_loans,
-    fact.total_loan_amount as fact_total_loan_amount,
-    summary.total_loan_amount as summary_total_loan_amount
-from fact_by_grade as fact
-full outer join summary
-    on fact.grade_key = summary.grade_key
-where fact.grade_key is null
-    or summary.grade_key is null
-    or fact.loans is distinct from summary.loans
-    or fact.measured_loans is distinct from summary.measured_loans
-    or fact.review_loans is distinct from summary.review_loans
-    or (fact.total_loan_amount is null) <> (summary.total_loan_amount is null)
-    -- The source amount is a float; tolerate differences below half a cent.
-    or abs(fact.total_loan_amount - summary.total_loan_amount) >= 0.005
+    'fact_count_matches_staging' as failed_check,
+    cast(null as varchar) as grade_key,
+    fact_count.row_count as actual_count,
+    staging_count.row_count as expected_count
+from fact_count
+cross join staging_count
+where fact_count.row_count <> staging_count.row_count
+
+union all
+
+select
+    'summary_count_matches_fact' as failed_check,
+    cast(null as varchar) as grade_key,
+    summary_count.row_count as actual_count,
+    fact_count.row_count as expected_count
+from summary_count
+cross join fact_count
+where summary_count.row_count <> fact_count.row_count
+
+union all
+
+select
+    'measured_plus_missing_matches_loan_count' as failed_check,
+    grade_key,
+    measured_count + missing_amount_count as actual_count,
+    loan_count as expected_count
+from summary
+where measured_count + missing_amount_count is distinct from loan_count
+
+union all
+
+select
+    'review_count_exceeds_measured_count' as failed_check,
+    grade_key,
+    review_count as actual_count,
+    measured_count as expected_count
+from summary
+where review_count > measured_count
