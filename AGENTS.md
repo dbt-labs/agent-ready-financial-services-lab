@@ -7,7 +7,8 @@ These rules apply to dbt Wizard and to any other agent working in this repositor
 - Every model runs on **Snowflake**. Write Snowflake SQL. Do not change the staging
   configuration in `dbt_project.yml`.
 - The raw data is the `loan` seed (`seeds/loan.csv`), standing in for a raw table landed from the lending system.
-  Staging reads it with `ref('loan')`; marts read staging with `ref()`. Never read the seed from a mart.
+  Staging reads it with `ref('loan')`; intermediate reads staging; marts read intermediate with
+  `ref()` (only `fct_loan_narratives` reads `c_desc` from staging). Never read the seed from a mart.
 - Numeric source columns can arrive as text. Convert with `try_to_double(...)` or
   `try_to_number(...)` before arithmetic or comparisons; use `try_to_date(..., 'MON-YY')` for
   `issue_d`.
