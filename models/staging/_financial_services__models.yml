@@ -14,6 +14,13 @@ models:
           meta:
             contains_pii: true
             pii_class: free_text
+      - name: narrative_redacted
+        description: Redacted derivative of borrower-provided free text, for use only by fct_loan_narratives. May still contain personal data.
+        config:
+          meta:
+            contains_pii: true
+            pii_class: free_text
+
       - name: member_id
         description: "Quasi-identifier, kept as text in staging. Never expose in a public model."
         config:
@@ -109,3 +116,28 @@ models:
         data_tests:
           - unique
           - not_null
+
+unit_tests:
+  - name: loan_narratives_redact_contact_details
+    model: stg_financial_services__loan
+    given:
+      - input: ref('loan')
+        rows:
+          - {c_desc: "Email me at Test.User+loan@EXAMPLE.COM, or call (202) 555-0100 ext. 42."}
+          - {c_desc: "Contacts: a@example.org; b@example.net; 202.555.0101; +1-202-555-0102."}
+          - {c_desc: "International: +44 20 7946 0958; local: 555-0103."}
+          - {c_desc: "Backup: 12025550104 or 2025550105."}
+          - {c_desc: "Email help @ example.org or call 202–555–0106."}
+          - {c_desc: "Use help@example. org or backup@example.net. Thanks!"}
+          - {c_desc: "Paid $2,500 on 2024-02-01. Loan @ 10.25%. Balances 1234.56 and 78.90."}
+          - {c_desc: null}
+    expect:
+      rows:
+        - {narrative_redacted: "Email me at [EMAIL], or call [PHONE]."}
+        - {narrative_redacted: "Contacts: [EMAIL]; [EMAIL]; [PHONE]; [PHONE]."}
+        - {narrative_redacted: "International: [PHONE]; local: [PHONE]."}
+        - {narrative_redacted: "Backup: [PHONE] or [PHONE]."}
+        - {narrative_redacted: "Email [EMAIL] or call [PHONE]."}
+        - {narrative_redacted: "Use [EMAIL] or [EMAIL]. Thanks!"}
+        - {narrative_redacted: "Paid $2,500 on 2024-02-01. Loan @ 10.25%. Balances 1234.56 and 78.90."}
+        - {narrative_redacted: null}

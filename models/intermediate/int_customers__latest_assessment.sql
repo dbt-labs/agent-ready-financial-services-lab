@@ -3,13 +3,29 @@
 
 with customers as (
 
-    select * from {{ ref('stg_financial_services__risk_assess_customers') }}
+    select
+        customer_id,
+        segment,
+        income_bracket,
+        credit_score,
+        credit_score_range,
+        debt_to_income_ratio,
+        has_previous_bankruptcy
+    from {{ ref('stg_financial_services__risk_assess_customers') }}
 
 ),
 
 latest_assessment as (
 
-    select *
+    select
+        customer_id,
+        institution_id,
+        assessment_date,
+        current_risk_score,
+        risk_level,
+        fraud_probability,
+        approval_recommendation,
+        is_anomaly
     from {{ ref('stg_financial_services__risk_assess_monthly_assessments') }}
     qualify row_number() over (partition by customer_id order by assessment_date desc, assessment_id desc) = 1
 

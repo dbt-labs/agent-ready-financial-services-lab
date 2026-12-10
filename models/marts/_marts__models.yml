@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    description: One row per issued loan, with the original amount, terms, and size-review flag.
+    config:
+      group: lending
+      access: protected
+    columns:
+      - name: loan_id
+        description: Unique identifier for an issued loan.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        description: Stable grade key that keeps missing grades separate from recorded grades.
+        data_tests:
+          - not_null
+      - name: grade_name
+        description: Recorded loan grade, or Unknown when no grade was recorded.
+      - name: loan_status
+        description: Loan status as recorded in the source.
+      - name: purpose
+        description: Stated purpose for the loan.
+      - name: term_months
+        description: Scheduled repayment term in months.
+      - name: issue_month
+        description: First day of the month in which the loan was issued.
+      - name: loan_amount_usd
+        description: >
+          Original loan amount at issuance in USD, from loan_amnt in staging and normalized
+          as loan_amount. It does not represent an outstanding balance or exposure.
+          A missing amount remains NULL, not zero.
+      - name: interest_rate_fraction
+        description: Annual interest rate as a fraction, where 0.1474 means 14.74%.
+      - name: requires_review
+        description: >
+          TRUE when the original loan amount meets or exceeds review_threshold (15,000 USD
+          by default), FALSE when the known amount is below the threshold, and NULL when
+          the amount is missing. This flags a size review only and does not determine
+          credit risk, eligibility, or whether to grant a loan.
+
+  - name: mart_loan_review_summary
+    description: >
+      One row per loan grade, with a separate bucket for missing grades.
+      Summarizes issued loan counts, original amounts, interest rates, and size-review flags.
+    config:
+      group: lending
+      access: protected
+    columns:
+      - name: grade_key
+        description: Stable grade key that keeps missing grades separate from recorded grades.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: Recorded loan grade, or Unknown when no grade was recorded.
+      - name: loans
+        description: Number of issued loans, including loans with unknown amounts.
+      - name: measured_loans
+        description: Number of loans with a known original amount. This is the denominator for review_share.
+      - name: review_loans
+        description: >
+          Number of loans whose original amount is at or above the configured review_threshold
+          (15,000 USD by default). This is a size-based review flag, not a credit decision.
+      - name: review_share
+        description: >
+          Fraction of loans with a known original amount that are flagged for size review.
+          Loans with missing amounts are excluded from the denominator. The share is NULL
+          when no original amounts are known for the grade.
+      - name: total_loan_amount
+        description: Sum of known original amounts at issuance in USD. Does not measure outstanding principal or exposure.
+      - name: average_loan_amount
+        description: Average known original amount in USD.
+      - name: average_interest_rate
+        description: Unweighted mean of known annual interest rates, expressed as a fraction.
+      - name: loan_count
+        description: Compatibility alias for loans, including loans with unknown amounts.
+
+  - name: mart_customer_risk_summary
+    description: >
+      One row per latest-assessment risk bucket. Customers with no dated assessment
+      are grouped separately from customers whose dated latest assessment has no recorded risk level.
+    config:
+      group: lending
+      access: protected
+    columns:
+      - name: risk_level_key
+        description: Stable bucket key that distinguishes recorded risk levels, no dated assessment, and unknown risk level.
+        data_tests:
+          - unique
+          - not_null
+      - name: risk_level_name
+        description: >
+          Recorded risk level, No dated assessment when there is no dated assessment,
+          or Unknown risk level when a dated latest assessment has no recorded level.
+      - name: customer_count
+        description: Number of customers in the bucket, including customers without a dated assessment.
+      - name: assessed_customer_count
+        description: Number of customers in the bucket with a non-null latest assessment date.
+      - name: average_latest_risk_score
+        description: >
+          Mean of valid numeric scores from customers' dated latest assessments in the bucket.
+          Null when no such scores are available.
+
+
+
+  - name: fct_loan_narratives
+    description: >
+      One row per staged loan, without identifiers. The narrative contains borrower claims,
+      not verified facts. Recognized email addresses and phone numbers are redacted; remaining
+      free text may contain other personal information and is restricted to Lending Analytics.
+    config:
+      group: lending
+      access: private
+    columns:
+      - name: narrative_redacted
+        description: >
+          Borrower-provided text with recognized contacts replaced by [EMAIL] or [PHONE].
+          Null when no narrative was provided.
+        config:
+          meta:
+            contains_pii: true
+            pii_class: free_text

@@ -4,7 +4,23 @@
 
 with loans as (
 
-    select * from {{ ref('stg_financial_services__loan') }}
+    select
+        id,
+        grade,
+        sub_grade,
+        loan_status,
+        purpose,
+        home_ownership,
+        addr_state,
+        term,
+        issue_d,
+        loan_amnt,
+        funded_amnt,
+        int_rate,
+        annual_inc,
+        dti,
+        synced_at
+    from {{ ref('stg_financial_services__loan') }}
 
 )
 
