@@ -2,8 +2,18 @@ version: 2
 
 models:
   - name: fct_loan_observations
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: One row per loan_id
     columns:
       - name: loan_id
+        data_type: number(38,0)
         data_tests:
           - unique
           - not_null
@@ -11,22 +21,70 @@ models:
               arguments:
                 to: ref('stg_financial_services__loan')
                 field: id
+      - name: grade_key
+        data_type: varchar
+      - name: grade_name
+        data_type: varchar
+      - name: loan_status
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
+      - name: purpose
+        data_type: varchar
+      - name: term_months
+        data_type: number(38,0)
+      - name: issue_month
+        data_type: date
+      - name: loan_amount
+        data_type: float
+      - name: interest_rate
+        data_type: float
+      - name: synced_at
+        data_type: timestamp_ntz(6)
+      - name: requires_review
+        data_type: boolean
 
   - name: mart_loan_review_summary
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: One row per grade_key
     columns:
       - name: grade_key
+        data_type: varchar
         data_tests:
           - unique
           - not_null
+      - name: grade_name
+        data_type: varchar
       - name: loan_count
+        data_type: number(38,0)
         data_tests:
           - not_null
       - name: measured_count
+        data_type: number(38,0)
         data_tests:
           - not_null
       - name: missing_amount_count
+        data_type: number(38,0)
         data_tests:
           - not_null
       - name: review_count
+        data_type: number(38,0)
         data_tests:
           - not_null
+      - name: total_loan_amount
+        data_type: float
+      - name: mean_loan_amount
+        data_type: float
+      - name: review_share
+        data_type: number(38,6)
