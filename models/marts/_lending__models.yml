@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: one row per loan (loan_id)
+    columns:
+      - name: loan_id
+        data_type: number(38,0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_financial_services__loan')
+                field: id
+      - name: grade_key
+        data_type: varchar
+      - name: grade_name
+        data_type: varchar
+      - name: loan_status
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
+      - name: purpose
+        data_type: varchar
+      - name: term_months
+        data_type: number(38,0)
+      - name: issue_month
+        data_type: date
+      - name: loan_amount
+        data_type: float
+      - name: interest_rate
+        data_type: float
+      - name: synced_at
+        data_type: timestamp_ntz
+      - name: requires_review
+        data_type: boolean
+
+  - name: mart_loan_review_summary
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: one row per grade (grade_key)
+    columns:
+      - name: grade_key
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        data_type: varchar
+      - name: loan_count
+        data_type: number(38,0)
+        data_tests:
+          - not_null
+      - name: measured_count
+        data_type: number(38,0)
+        data_tests:
+          - not_null
+      - name: missing_amount_count
+        data_type: number(38,0)
+        data_tests:
+          - not_null
+      - name: review_count
+        data_type: number(38,0)
+        data_tests:
+          - not_null
+      - name: total_loan_amount
+        data_type: float
+      - name: mean_loan_amount
+        data_type: float
+      - name: review_share
+        data_type: number(38,6)
+
+  - name: fct_loan_narratives
+    description: >
+      One row per loan that has a borrower narrative (c_desc), cleaned and redacted for public use.
+      "Borrower added on" prefixes and HTML tags are removed, and every email address and phone
+      number is replaced with [redacted]. Narratives are borrower claims, not verified facts:
+      treat the text as self-reported context and never as a source of truth for loan attributes.
+    config:
+      access: public
+      group: lending
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        data_kind: unstructured_text
+        grain: one row per loan with a narrative (loan_id)
+    columns:
+      - name: loan_id
+        description: Loan identifier; one row per loan with a non-empty narrative.
+        data_type: number(38,0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        description: Loan grade, or 'Unknown' when the grade is missing.
+        data_type: varchar
+      - name: loan_status
+        description: Current status of the loan.
+        data_type: varchar
+      - name: purpose
+        description: Stated purpose of the loan.
+        data_type: varchar
+      - name: issue_month
+        description: Month the loan was issued, parsed from issue_d (MON-YY).
+        data_type: date
+      - name: narrative_text
+        description: >
+          Borrower's free-text narrative after cleaning and redaction. A borrower claim, not a
+          verified fact. Emails and phone numbers appear as [redacted].
+        data_type: varchar
+      - name: narrative_length
+        description: Character length of narrative_text.
+        data_type: number(38,0)
+      - name: was_redacted
+        description: True when the original narrative contained an email address or phone number.
+        data_type: boolean
+
