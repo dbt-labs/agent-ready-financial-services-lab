@@ -2,7 +2,10 @@ version: 2
 
 models:
   - name: fct_loan_observations
-    description: One row per loan, with the original amount and a threshold-based review flag.
+    description: >-
+      One row per loan, keyed by `loan_id`. Records the original amount at issue in USD,
+      the interest rate as a fraction, and whether the amount meets the size-review threshold.
+      Contains no personal data.
     config:
       access: public
       contract:
@@ -12,10 +15,16 @@ models:
         domain: lending
         contains_pii: false
         grain: One row per loan (loan_id).
+    semantic_model:
+      enabled: true
+    agg_time_dimension: issue_month
     columns:
       - name: loan_id
         description: Unique loan identifier matching the staging loan ID.
         data_type: number(38, 0)
+        entity:
+          name: loan
+          type: primary
         data_tests:
           - unique
           - not_null
@@ -29,9 +38,13 @@ models:
       - name: grade_name
         description: Assigned grade, displayed as Unknown when missing.
         data_type: varchar
+        dimension:
+          type: categorical
       - name: loan_status
         description: Loan status recorded in the source.
         data_type: varchar
+        dimension:
+          type: categorical
         data_tests:
           - accepted_values:
               arguments:
@@ -41,14 +54,23 @@ models:
       - name: purpose
         description: Recorded category for the purpose of the loan.
         data_type: varchar
+        dimension:
+          type: categorical
       - name: term_months
         description: Loan term in months.
         data_type: number(38, 0)
+        dimension:
+          type: categorical
       - name: issue_month
         description: Month the loan was issued, stored as a date.
         data_type: date
+        granularity: month
+        dimension:
+          type: time
       - name: loan_amount
-        description: Original amount at issue in USD, not an outstanding balance.
+        description: >-
+          Original amount at issue in USD, not an outstanding balance or current exposure.
+          A missing amount stays null; it is never treated as zero.
         data_type: float
       - name: interest_rate
         description: Interest rate as a fraction, so 0.10 represents 10 percent.
@@ -57,11 +79,64 @@ models:
         description: Load timestamp carried forward from staging.
         data_type: timestamp_ntz(6)
       - name: requires_review
-        description: True at or above the configured review threshold; null when the amount is unknown.
+        description: >-
+          True when the original amount is at or above `var('review_threshold')` (currently 15,000 USD),
+          false when a known amount is below it, and null when the amount is unknown.
+          This is a size-review flag, not a credit or lending decision.
         data_type: boolean
+        dimension:
+          type: categorical
+    metrics:
+      - name: loans
+        label: Loans issued
+        description: Count of loans issued, including loans with missing original amounts.
+        type: simple
+        agg: count
+        expr: loan_id
+      - name: total_loan_amount
+        label: Total original loan amount (USD)
+        description: Sum of known original amounts at issue in USD, not outstanding exposure.
+        type: simple
+        agg: sum
+        expr: loan_amount
+      - name: average_loan_amount
+        label: Average original loan amount (USD)
+        description: Average original amount at issue in USD across loans with known amounts. Missing amounts are excluded.
+        type: simple
+        agg: average
+        expr: loan_amount
+      - name: review_loans
+        label: Loans flagged for size review
+        description: >-
+          Count of loans whose original amount meets or exceeds the configured size-review threshold
+          (currently 15,000 USD). The flag is not a credit-risk, eligibility, or lending decision.
+        type: simple
+        agg: sum_boolean
+        expr: requires_review
+      - name: measured_loans
+        label: Loans with a known amount
+        description: Count of loans with a non-null original amount, used as the denominator for review share.
+        type: simple
+        agg: count
+        expr: loan_amount
+      - name: review_share
+        label: Share of measured loans flagged for size review
+        description: Fraction of loans with known original amounts that meet the size-review threshold. Undefined when no amounts are known.
+        type: ratio
+        numerator: review_loans
+        denominator: measured_loans
+      - name: average_interest_rate
+        label: Average interest rate (fraction)
+        description: Unweighted average of known loan interest rates, expressed as a fraction (0.10 means 10 percent).
+        type: simple
+        agg: average
+        expr: interest_rate
 
   - name: mart_loan_review_summary
-    description: Loan volume, original amounts and review rates grouped by loan grade.
+    description: >-
+      One row per `grade_key`, including a separate group for missing grades. Summarizes original
+      amounts at issue in USD and the share of loans with known amounts that meet the size-review
+      threshold. Contains no personal data.
     config:
       access: public
       contract:
@@ -97,18 +172,22 @@ models:
         data_tests:
           - not_null
       - name: review_count
-        description: Loans in this grade at or above the review threshold.
+        description: >-
+          Number of loans in this grade with a known original amount at or above the size-review
+          threshold set by `var('review_threshold')` (currently 15,000 USD).
         data_type: number(38, 0)
         data_tests:
           - not_null
       - name: total_loan_amount
-        description: Sum of known original loan amounts in USD for this grade.
+        description: Sum of known original amounts at issue in USD for this grade; null if all amounts are missing.
         data_type: float
       - name: mean_loan_amount
-        description: Average known original loan amount in USD for this grade.
+        description: Mean of known original amounts at issue in USD for this grade; null if all amounts are missing.
         data_type: float
       - name: review_share
-        description: Review count divided by measured count; null if no amounts are known.
+        description: >-
+          Fraction of loans with known amounts in this grade that meet the size-review threshold
+          (`review_count` divided by `measured_count`). Null when no amounts are known.
         data_type: number(38, 6)
 
 
