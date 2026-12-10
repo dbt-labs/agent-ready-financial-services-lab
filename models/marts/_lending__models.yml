@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    description: One row per loan, with loan attributes used for size review.
+    columns:
+      - name: loan_id
+        description: Loan identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        description: Grade key that distinguishes a missing grade from a real grade.
+        data_tests:
+          - not_null
+      - name: grade_name
+        description: Display label for the loan grade.
+      - name: loan_status
+        description: Loan status.
+      - name: purpose
+        description: Reported purpose of the loan.
+      - name: term_months
+        description: Loan term in months.
+      - name: issue_month
+        description: First day of the month the loan was issued.
+      - name: loan_amount
+        description: Original loan amount at issue in USD, not an outstanding balance.
+      - name: interest_rate
+        description: Annual interest rate expressed as a fraction.
+      - name: requires_review
+        description: True at or above the configured amount threshold. Null when the amount is unknown. Indicates size review only.
+
+  - name: mart_loan_review_summary
+    description: One row per grade key, with loan counts, original amounts and size-review share.
+    columns:
+      - name: grade_key
+        description: Grade key that distinguishes a missing grade from a real grade.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: Display label for the loan grade.
+      - name: loans
+        description: Number of loans, including loans with an unknown original amount.
+      - name: measured_loans
+        description: Number of loans with a known original amount.
+      - name: review_loans
+        description: Number of loans at or above the configured amount threshold.
+      - name: total_loan_amount
+        description: Sum of known original loan amounts in USD. Null if all amounts are unknown.
+      - name: review_share
+        description: Review loans divided by measured loans. Null if no loan amounts are known.
