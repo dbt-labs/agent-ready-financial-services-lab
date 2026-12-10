@@ -8,6 +8,10 @@ seed-paths: ['seeds']
 test-paths: ['tests']
 macro-paths: ['macros']
 
+vars:
+  review_threshold: 15000
+
+
 seeds:
   financial_services_agent_ready:
     # The raw data lands in its own schema, separate from the models:
@@ -16,11 +20,14 @@ seeds:
 
 models:
   financial_services_agent_ready:
+    +group: lending
     staging:
       +materialized: table
       +schema: staging
+      +access: private
     intermediate:
       +materialized: table
       +schema: intermediate
+      +access: private
     marts:
       +materialized: table

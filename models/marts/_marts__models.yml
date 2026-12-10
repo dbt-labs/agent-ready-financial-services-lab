@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fct_loans
+    description: "One row per loan, with its grade, terms, status, and amounts at issue."
+    config:
+      access: protected
+    columns:
+      - name: loan_id
+        description: "Unique loan identifier from the normalized loan model."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_loans__normalized')
+                field: loan_id
+      - name: grade_key
+        description: "Grade key that keeps missing grades separate from recorded grades."
+      - name: grade_name
+        description: "Grade display label. Missing grades display as Unknown."
+      - name: sub_grade
+        description: "More granular grade assigned to the loan."
+      - name: loan_status
+        description: "Loan status recorded in the source data."
+      - name: purpose
+        description: "Recorded purpose of the loan."
+      - name: term_months
+        description: "Original loan term in months."
+      - name: issue_month
+        description: "First day of the month in which the loan was issued."
+      - name: loan_amount
+        description: "Original loan amount in USD. Not an outstanding balance."
+      - name: funded_amount
+        description: "Funded amount in USD."
+      - name: interest_rate
+        description: "Interest rate as a decimal fraction; 0.12 means 12%."
+
+  - name: mart_loans_by_grade
+    description: "One row per observed loan grade key, including a separate group for missing grades when present."
+    config:
+      access: protected
+    columns:
+      - name: grade_key
+        description: "Unique grade key that distinguishes missing grades from recorded grades."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: "Grade display label. Use grade_key to distinguish groups with the same label."
+      - name: loan_count
+        description: "Number of loans in the grade, including loans with missing amounts or rates."
+      - name: total_loan_amount
+        description: "Sum of known original loan amounts in USD. Null if no amounts are known for the grade."
+      - name: total_funded_amount
+        description: "Sum of known funded amounts in USD. Null if no funded amounts are known for the grade."
+      - name: avg_interest_rate
+        description: "Unweighted mean of known interest rates as a decimal fraction. Null if no rates are known for the grade."

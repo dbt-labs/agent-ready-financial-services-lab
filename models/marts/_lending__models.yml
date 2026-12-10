@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    description: "One row per loan, with original amounts and a size-review flag. Size review is not a credit decision."
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: loan_id
+    columns:
+      - name: loan_id
+        data_type: number(38, 0)
+        description: "Unique loan identifier."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_financial_services__loan')
+                field: id
+      - name: grade_key
+        data_type: varchar
+        description: "Grade key that distinguishes missing grades from recorded grades."
+      - name: grade_name
+        data_type: varchar
+        description: "Grade label, or Unknown when the grade is missing."
+      - name: loan_status
+        data_type: varchar
+        description: "Status recorded in the lending data."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
+      - name: purpose
+        data_type: varchar
+        description: "Recorded loan purpose."
+      - name: term_months
+        data_type: number(38, 0)
+        description: "Original term in months."
+      - name: issue_month
+        data_type: date
+        description: "First day of the month in which the loan was issued."
+      - name: loan_amount
+        data_type: float
+        description: "Original amount at issue in USD, not an outstanding balance."
+      - name: interest_rate
+        data_type: float
+        description: "Original interest rate as a decimal fraction."
+      - name: synced_at
+        data_type: timestamp_ntz(6)
+        description: "Source ingestion timestamp, without a time zone."
+      - name: requires_review
+        data_type: boolean
+        description: "Whether the original amount meets the size threshold. Null when the amount is unknown."
+
+  - name: mart_loan_review_summary
+    description: "One row per observed grade key with loan size-review counts and share."
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: grade_key
+    columns:
+      - name: grade_key
+        data_type: varchar
+        description: "Unique grade key that distinguishes missing grades from recorded grades."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        data_type: varchar
+        description: "Grade label, or Unknown when the grade is missing."
+      - name: loan_count
+        data_type: number(38, 0)
+        description: "All loans in the grade, including those without a known original amount."
+        data_tests:
+          - not_null
+      - name: measured_count
+        data_type: number(38, 0)
+        description: "Loans with a known original amount."
+        data_tests:
+          - not_null
+      - name: missing_amount_count
+        data_type: number(38, 0)
+        description: "Loans without a known original amount."
+        data_tests:
+          - not_null
+      - name: review_count
+        data_type: number(38, 0)
+        description: "Loans with an original amount at or above the configured size threshold."
+        data_tests:
+          - not_null
+      - name: review_share
+        data_type: float
+        description: "Fraction of loans with known amounts requiring size review. Null when no amount is known."
+
+  - name: fct_loan_narratives
+    description: "One row per loan with a nonempty redacted borrower narrative. Narratives are borrower claims, not verified facts."
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        data_kind: unstructured_text
+        grain: loan_id
+    columns:
+      - name: loan_id
+        data_type: number(38, 0)
+        description: "Loan identifier for the borrower statement."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        data_type: varchar
+        description: "Recorded loan grade, or Unknown when missing."
+      - name: loan_status
+        data_type: varchar
+        description: "Recorded loan status, independent of the borrower statement."
+      - name: purpose
+        data_type: varchar
+        description: "Recorded loan purpose, independent of the borrower statement."
+      - name: issue_month
+        data_type: date
+        description: "First day of the loan issue month."
+      - name: narrative_text
+        data_type: varchar
+        description: "Redacted borrower statement. It is an unverified claim, not a verified fact."
+      - name: narrative_length
+        data_type: number(38, 0)
+        description: "Number of characters in the cleaned and redacted narrative."
+      - name: was_redacted
+        data_type: boolean
+        description: "Whether a recognized email address or phone number was detected before masking."
