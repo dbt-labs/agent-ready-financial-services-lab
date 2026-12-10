@@ -16,16 +16,19 @@ seeds:
     # The raw data lands in its own schema, separate from the models:
     # dbt_<firstname>_<lastname>_raw in Development, the Production schema + _raw in Production.
     +schema: raw
-   
 
 models:
   financial_services_agent_ready:
+    +group: lending
     +static_analysis: strict
     staging:
       +materialized: table
       +schema: staging
+      +access: private
     intermediate:
       +materialized: table
       +schema: intermediate
+      +access: private
     marts:
-      +materialized: table
+      +materialized: table 
+      +schema: marts
