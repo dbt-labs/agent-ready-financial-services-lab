@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: fct_loan_observations
+    description: One row per loan, with the original amount and a threshold-based review flag.
     config:
       access: public
       contract:
@@ -13,6 +14,7 @@ models:
         grain: One row per loan (loan_id).
     columns:
       - name: loan_id
+        description: Unique loan identifier matching the staging loan ID.
         data_type: number(38, 0)
         data_tests:
           - unique
@@ -22,10 +24,13 @@ models:
                 to: ref('stg_financial_services__loan')
                 field: id
       - name: grade_key
+        description: Grouping key that distinguishes missing grades from observed grade values.
         data_type: varchar
       - name: grade_name
+        description: Assigned grade, displayed as Unknown when missing.
         data_type: varchar
       - name: loan_status
+        description: Loan status recorded in the source.
         data_type: varchar
         data_tests:
           - accepted_values:
@@ -34,21 +39,29 @@ models:
               config:
                 severity: warn
       - name: purpose
+        description: Recorded category for the purpose of the loan.
         data_type: varchar
       - name: term_months
+        description: Loan term in months.
         data_type: number(38, 0)
       - name: issue_month
+        description: Month the loan was issued, stored as a date.
         data_type: date
       - name: loan_amount
+        description: Original amount at issue in USD, not an outstanding balance.
         data_type: float
       - name: interest_rate
+        description: Interest rate as a fraction, so 0.10 represents 10 percent.
         data_type: float
       - name: synced_at
+        description: Load timestamp carried forward from staging.
         data_type: timestamp_ntz(6)
       - name: requires_review
+        description: True at or above the configured review threshold; null when the amount is unknown.
         data_type: boolean
 
   - name: mart_loan_review_summary
+    description: Loan volume, original amounts and review rates grouped by loan grade.
     config:
       access: public
       contract:
@@ -60,34 +73,44 @@ models:
         grain: One row per loan grade key (grade_key), including a bucket for missing grades.
     columns:
       - name: grade_key
+        description: Unique grade grouping key, including a distinct key for missing grades.
         data_type: varchar
         data_tests:
           - unique
           - not_null
       - name: grade_name
+        description: Display label for the grade; Unknown for missing grades.
         data_type: varchar
       - name: loan_count
+        description: All loans in the grade, including loans without a known amount.
         data_type: number(38, 0)
         data_tests:
           - not_null
       - name: measured_count
+        description: Loans with a known original amount in this grade.
         data_type: number(38, 0)
         data_tests:
           - not_null
       - name: missing_amount_count
+        description: Loans without a known original amount in this grade.
         data_type: number(38, 0)
         data_tests:
           - not_null
       - name: review_count
+        description: Loans in this grade at or above the review threshold.
         data_type: number(38, 0)
         data_tests:
           - not_null
       - name: total_loan_amount
+        description: Sum of known original loan amounts in USD for this grade.
         data_type: float
       - name: mean_loan_amount
+        description: Average known original loan amount in USD for this grade.
         data_type: float
       - name: review_share
+        description: Review count divided by measured count; null if no amounts are known.
         data_type: number(38, 6)
+
 
   - name: fct_loan_narratives
     description: Contact-redacted loan application narratives. Narratives are borrower claims, not verified facts, and may still contain personal details.
