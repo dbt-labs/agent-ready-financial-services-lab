@@ -1,3 +1,5 @@
+{{ config(materialized='table') }}
+
 select
     grade_key,
     min(grade_name) as grade_name,

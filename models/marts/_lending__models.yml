@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    description: One row per loan, with its original amount and size-review flag.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: loan_id
+        data_type: number(38, 0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_financial_services__loan')
+                field: id
+      - name: grade_key
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: grade_name
+        data_type: varchar
+      - name: loan_status
+        data_type: varchar
+      - name: purpose
+        data_type: varchar
+      - name: term_months
+        data_type: number(38, 0)
+      - name: issue_month
+        data_type: date
+      - name: loan_amount
+        data_type: float
+        description: Original amount at issue in USD. This is not an outstanding balance.
+      - name: interest_rate
+        data_type: float
+        description: Annual interest rate as a decimal fraction.
+      - name: synced_at
+        data_type: timestamp_ntz(6)
+        description: Source load timestamp passed through from staging.
+      - name: requires_review
+        data_type: boolean
+        description: True at or above the configured size-review threshold, null if the amount is unknown. This is not a lending decision.
+
+  - name: mart_loan_review_summary
+    description: One row per observed grade key, including a separate bucket for missing grades when present.
+    columns:
+      - name: grade_key
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: Display label for the grade.
+      - name: loan_count
+        description: Count of all loans in the grade.
+        data_tests:
+          - not_null
+      - name: measured_loans
+        description: Count of loans with a known original amount.
+        data_tests:
+          - not_null
+      - name: missing_amount_count
+        description: Count of loans with an unknown original amount.
+        data_tests:
+          - not_null
+      - name: review_loans
+        description: Count of loans at or above the configured size-review threshold.
+        data_tests:
+          - not_null
+      - name: total_loan_amount
+        description: Sum of known original loan amounts in USD.
+      - name: average_loan_amount
+        description: Mean of known original loan amounts in USD.
+      - name: average_interest_rate
+        description: Mean of known annual interest rates as a decimal fraction.
+      - name: review_share
+        description: Review loans divided by loans with a known amount, null when none have a known amount.
