@@ -2,6 +2,10 @@ version: 2
 
 models:
   - name: int_loans__normalized
+    config:
+      group: lending
+      access: private
+
     description: >
       One row per loan with clean types: amounts, rates and dates converted from source text.
       Build the loan marts on this model. Contains no personal data.

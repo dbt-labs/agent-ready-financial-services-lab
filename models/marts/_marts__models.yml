@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    config:
+      group: lending
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: One row per loan_id.
+    description: One row per loan, with normalized origination attributes and a size-review flag.
+    columns:
+      - name: loan_id
+        data_type: number(38, 0)
+        description: Identifier for the loan.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        data_type: varchar
+        description: Grade identifier that distinguishes a missing grade from any recorded grade.
+        data_tests:
+          - not_null
+      - name: grade_name
+        data_type: varchar
+        description: Display label for the recorded grade, or Unknown if missing.
+      - name: sub_grade
+        data_type: varchar
+        description: Recorded subgrade within the loan grade.
+      - name: loan_status
+        data_type: varchar
+        description: Loan status as recorded in the source.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
+      - name: purpose
+        data_type: varchar
+        description: Recorded purpose of the loan.
+      - name: home_ownership
+        data_type: varchar
+        description: Reported home ownership category at origination.
+      - name: addr_state
+        data_type: varchar
+        description: State code recorded at origination.
+      - name: term_months
+        data_type: number(38, 0)
+        description: Loan term in months.
+      - name: issue_month
+        data_type: date
+        description: First day of the month in which the loan was issued.
+      - name: loan_amount
+        data_type: float
+        description: Original loan amount at issue in USD, not an outstanding balance.
+      - name: funded_amount
+        data_type: float
+        description: Amount funded at origination in USD.
+      - name: interest_rate
+        data_type: float
+        description: Annual interest rate expressed as a fraction.
+      - name: annual_income
+        data_type: float
+        description: Reported annual income at origination in USD.
+      - name: debt_to_income
+        data_type: float
+        description: Reported debt-to-income ratio at origination, in source units.
+      - name: requires_review
+        data_type: boolean
+        description: True at or above the configured loan amount threshold, false below it, and null when the amount is unknown. Indicates size review only.
+      - name: synced_at
+        data_type: timestamp_ntz(6)
+        description: Source load timestamp without a time zone.
+
+  - name: mart_loan_review_summary
+    config:
+      group: lending
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: One row per observed grade_key, including a separate bucket for missing grades.
+    description: One row per observed grade key, with a separate bucket for loans with a missing grade.
+    columns:
+      - name: grade_key
+        data_type: varchar
+        description: Grade identifier that distinguishes a missing grade from any recorded grade.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        data_type: varchar
+        description: Display label for the recorded grade, or Unknown if missing.
+      - name: loan_count
+        data_type: number(38, 0)
+        description: Count of all loans in the grade, including loans with unknown amounts.
+      - name: measured_loans
+        data_type: number(38, 0)
+        description: Count of loans with a known original loan amount.
+      - name: review_loans
+        data_type: number(38, 0)
+        description: Count of loans at or above the configured size-review threshold.
+      - name: total_loan_amount
+        data_type: float
+        description: Sum of known original loan amounts in USD.
+      - name: average_loan_amount
+        data_type: float
+        description: Mean of known original loan amounts in USD.
+      - name: average_interest_rate
+        data_type: float
+        description: Mean of known annual interest rates, expressed as a fraction.
+      - name: review_share
+        data_type: number(38, 6)
+        description: Review loans divided by measured loans. Null when no loan amounts are known for the grade.
+
+
+  - name: mart_customer_risk_summary
+    description: One row per observed risk level from the latest customer assessments, with missing levels grouped under Unknown.
+    columns:
+      - name: risk_level
+        description: Risk level from the customer's latest assessment, or Unknown when no level is recorded.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_count
+        description: Count of customers in the risk level, including customers without an assessment in the Unknown bucket.
+      - name: avg_credit_score
+        description: Average of known numeric credit scores from the customer profiles in the risk level.
+      - name: avg_fraud_probability
+        description: Average of known numeric fraud probabilities from the customers' latest assessments in the risk level.
+      - name: anomaly_count
+        description: Count of customers whose latest assessment is flagged as an anomaly.
+

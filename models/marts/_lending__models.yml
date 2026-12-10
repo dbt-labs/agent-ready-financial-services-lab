@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: fct_loan_narratives
+    description: >-
+      One row per loan with nonblank borrower text after cleanup. Narratives are
+      borrowers' claims, not verified facts. Redaction targets detectable email
+      addresses and phone numbers; other personal information may remain.
+    config:
+      group: lending
+      access: public
+      contract:
+        enforced: true
+      meta:
+        data_kind: unstructured_text
+        privacy_review_status: pending
+    columns:
+      - name: loan_id
+        data_type: number(38, 0)
+        description: Identifier for the loan associated with the narrative.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        data_type: varchar
+        description: Recorded loan grade, or Unknown if no grade was recorded.
+      - name: loan_status
+        data_type: varchar
+        description: Loan status as recorded in the source.
+      - name: purpose
+        data_type: varchar
+        description: Loan purpose as recorded in the source.
+      - name: issue_month
+        data_type: date
+        description: First day of the recorded issue month, or null if the source date cannot be parsed.
+      - name: narrative_text
+        data_type: varchar
+        description: Cleaned borrower claims, not verified facts, with detectable email addresses and phone numbers replaced by [redacted].
+      - name: narrative_length
+        data_type: number(38, 0)
+        description: Character count of the final narrative, including redaction markers.
+      - name: was_redacted
+        data_type: boolean
+        description: True when an email address or phone number was detected in the original text or exposed by markup cleanup.
+
+unit_tests:
+  - name: cleans_and_redacts_loan_narratives
+    description: Removes headers and HTML, replaces each detectable contact, and drops empty narratives.
+    model: fct_loan_narratives
+    given:
+      - input: ref('stg_financial_services__loan')
+        rows:
+          - {id: 1, grade: A, loan_status: Current, purpose: other, issue_d: Jan-24, c_desc: 'Borrower added on 01/02/24 > <p>Email a+tag@example.com  or b@example.org.</p>Call (212) 555-0199.'}
+          - {id: 2, grade: null, loan_status: Current, purpose: other, issue_d: invalid, c_desc: ' <b>Borrower added on 01/02/24 &gt;  Needs   repairs.</b> '}
+          - {id: 3, grade: A, loan_status: Current, purpose: other, issue_d: Jan-24, c_desc: 'Borrower added on 01/02/24 > <br /> &nbsp;'}
+          - {id: 4, grade: A, loan_status: Current, purpose: other, issue_d: Jan-24, c_desc: null}
+          - {id: 5, grade: A, loan_status: Current, purpose: other, issue_d: Jan-24, c_desc: 'Email name@<b>example</b>.com or call +44 20 7946 0958.'}
+          - {id: 6, grade: A, loan_status: Current, purpose: other, issue_d: Jan-24, c_desc: '<a href="mailto:help@example.com">Contact me</a>'}
+          - {id: 7, grade: A, loan_status: Current, purpose: other, issue_d: Jan-24, c_desc: '   '}
+    expect:
+      rows:
+        - {loan_id: 1, grade_name: A, narrative_text: 'Email [redacted] or [redacted]. Call [redacted].', was_redacted: true}
+        - {loan_id: 2, grade_name: Unknown, narrative_text: 'Needs repairs.', was_redacted: false}
+        - {loan_id: 5, grade_name: A, narrative_text: 'Email [redacted] or call [redacted].', was_redacted: true}
+        - {loan_id: 6, grade_name: A, narrative_text: 'Contact me', was_redacted: true}

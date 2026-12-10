@@ -2,6 +2,10 @@ version: 2
 
 models:
   - name: stg_financial_services__loan
+    config:
+      group: lending
+      access: private
+
     description: "Staging table over the `loan` seed: one row per loan, `_loaded_at` renamed `synced_at`."
     columns:
       - name: id
