@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fct_loans
+    description: One row per loan, with normalized loan attributes and amounts.
+    columns:
+      - name: loan_id
+        description: Loan identifier from the normalized loan model.
+        data_tests:
+          - not_null
+      - name: grade_key
+        description: Grade identifier that keeps missing grades separate from real grades.
+        data_tests:
+          - not_null
+      - name: loan_amount
+        description: Original loan amount at issue in USD. This is not an outstanding balance.
+      - name: interest_rate
+        description: Loan interest rate as a decimal fraction.
+
+  - name: mart_loans_by_grade
+    description: One row per observed loan grade key, with a separate bucket for missing grades when present.
+    columns:
+      - name: grade_key
+        description: Unique grade identifier that keeps missing grades separate from real grades.
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: Display label for the grade. Use grade_key to distinguish the missing bucket.
+      - name: loan_count
+        description: Number of loans in the grade, including loans with missing amounts or rates.
+      - name: total_loan_amount
+        description: Sum of known original loan amounts at issue in USD. Null if none are known.
+      - name: total_funded_amount
+        description: Sum of known funded amounts in USD. Null if none are known.
+      - name: avg_interest_rate
+        description: Unweighted mean of known loan interest rates as a decimal fraction. Null if none are known.
