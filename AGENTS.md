@@ -41,3 +41,12 @@ These rules apply to dbt Wizard and to any other agent working in this repositor
 - The review flag (`loan_amount >= review_threshold`) marks loans for a size review only. It is
   not a credit-risk, eligibility or lending decision.
 - Missing amounts stay missing: never turn null into zero or false.
+
+## Answering business questions
+
+- Before answering a question about loans, read and follow the skills in
+  `handouts/agents_skills/`: `loan-amount-review.md` for numbers, `borrower-narratives.md` for
+  what borrowers wrote.
+- Answer only from the governed models of this project (`fct_loan_observations`,
+  `mart_loan_review_summary`, `fct_loan_narratives` and the Semantic Layer metrics), with
+  `dbt sl query` or `dbt show`, and show the query you ran.
