@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fct_loans
+    description: "One row per loan, with normalized grading, terms, and amounts."
+    columns:
+      - name: loan_id
+        description: "Loan identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        description: "Grade key that distinguishes a missing grade from a recorded grade."
+      - name: grade_name
+        description: "Display label for the grade. Missing grades are labeled Unknown."
+      - name: sub_grade
+        description: "More granular grade assigned to the loan, when available."
+      - name: loan_status
+        description: "Loan status as recorded in the source."
+      - name: purpose
+        description: "Recorded purpose of the loan."
+      - name: term_months
+        description: "Loan term in months."
+      - name: issue_month
+        description: "First day of the month in which the loan was issued."
+      - name: loan_amount
+        description: "Original loan amount in USD, not the outstanding balance."
+      - name: funded_amount
+        description: "Amount funded in USD."
+      - name: interest_rate
+        description: "Loan interest rate as a fraction, where 0.12 means 12 percent."
+
+  - name: mart_loans_by_grade
+    description: "One row per observed loan grade key, with a separate group for loans with a missing grade."
+    columns:
+      - name: grade_key
+        description: "Grade key that distinguishes a missing grade from a recorded grade."
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: "Display label for the grade. Missing grades are labeled Unknown."
+      - name: loan_count
+        description: "Number of loans in the grade, including loans with missing amounts or rates."
+      - name: total_loan_amount
+        description: "Sum of known original loan amounts in USD. Null if all are missing."
+      - name: total_funded_amount
+        description: "Sum of known funded amounts in USD. Null if all are missing."
+      - name: average_interest_rate
+        description: "Unweighted average of known loan interest rates as a fraction. Null if all are missing."
+
+  - name: mart_customer_risk_summary
+    columns:
+      - name: risk_level
+        data_tests:
+          - unique
+          - not_null
