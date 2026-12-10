@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: mart_customer_risk_summary
+    description: One row per known risk level from each customer's latest assessment. Excludes customers without a risk level.
+    columns:
+      - name: risk_level
+        description: Risk level from the customer's latest assessment.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_count
+        description: Number of customers at this risk level.
+      - name: avg_credit_score
+        description: Average of known numeric customer credit scores at this risk level.
+      - name: avg_fraud_probability
+        description: Average of known numeric fraud probabilities from the latest assessments at this risk level.
+      - name: anomaly_count
+        description: Number of customers whose latest assessment is flagged as an anomaly.

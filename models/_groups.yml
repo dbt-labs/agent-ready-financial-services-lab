@@ -1,0 +1,7 @@
+groups:
+  - name: lending
+    owner:
+      name: Lending Analytics
+      email: lending-analytics@example.com
+    description: "Owns the Financial Services loan data, from staging to the governed marts and metrics."
+    

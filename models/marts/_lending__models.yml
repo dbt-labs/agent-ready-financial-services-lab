@@ -4,8 +4,14 @@ models:
   - name: fct_loan_observations
     description: One row per loan, with its original amount and size-review flag.
     config:
+      access: public
       contract:
         enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: One row per loan_id.
     columns:
       - name: loan_id
         data_type: number(38, 0)
@@ -24,6 +30,12 @@ models:
         data_type: varchar
       - name: loan_status
         data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
       - name: purpose
         data_type: varchar
       - name: term_months
@@ -45,34 +57,96 @@ models:
 
   - name: mart_loan_review_summary
     description: One row per observed grade key, including a separate bucket for missing grades when present.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: One row per grade_key.
     columns:
       - name: grade_key
+        data_type: varchar
         data_tests:
           - unique
           - not_null
       - name: grade_name
+        data_type: varchar
         description: Display label for the grade.
       - name: loan_count
+        data_type: number(18, 0)
         description: Count of all loans in the grade.
         data_tests:
           - not_null
       - name: measured_loans
+        data_type: number(18, 0)
         description: Count of loans with a known original amount.
         data_tests:
           - not_null
       - name: missing_amount_count
+        data_type: number(18, 0)
         description: Count of loans with an unknown original amount.
         data_tests:
           - not_null
       - name: review_loans
+        data_type: number(18, 0)
         description: Count of loans at or above the configured size-review threshold.
         data_tests:
           - not_null
       - name: total_loan_amount
+        data_type: float
         description: Sum of known original loan amounts in USD.
       - name: average_loan_amount
+        data_type: float
         description: Mean of known original loan amounts in USD.
       - name: average_interest_rate
+        data_type: float
         description: Mean of known annual interest rates as a decimal fraction.
       - name: review_share
+        data_type: float
         description: Review loans divided by loans with a known amount, null when none have a known amount.
+
+  - name: fct_loan_narratives
+    description: One row per loan with a nonempty borrower narrative after cleaning. Narratives are borrower statements, not verified facts.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        contains_pii: false
+        data_kind: unstructured_text
+    columns:
+      - name: loan_id
+        data_type: number(38, 0)
+        description: Identifier of the loan associated with the narrative.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        data_type: varchar
+        description: Loan grade label, or Unknown when no grade was provided.
+      - name: loan_status
+        data_type: varchar
+        description: Loan status recorded in staging.
+      - name: purpose
+        data_type: varchar
+        description: Reported purpose of the loan.
+      - name: issue_month
+        data_type: date
+        description: First day of the loan issue month, parsed from the source month and year.
+      - name: narrative_text
+        data_type: varchar
+        description: Cleaned borrower statement, not a verified fact. Detectable email addresses and phone numbers are replaced with [redacted]; other identifying details can remain.
+      - name: narrative_length
+        data_type: number(38, 0)
+        description: Character count of the cleaned and redacted narrative.
+      - name: was_redacted
+        data_type: boolean
+        description: True when an email address or phone number was detected in the borrower text or its HTML markup.
+
