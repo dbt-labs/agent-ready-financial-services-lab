@@ -27,6 +27,9 @@ models:
       +access: private
     marts:
       +materialized: table
+    semantic:
+      +materialized: table
+      +schema: semantic
 
 vars:
   review_threshold: 15000

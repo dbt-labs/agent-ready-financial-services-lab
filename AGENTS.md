@@ -35,5 +35,7 @@ These rules apply to dbt Wizard and to any other agent working in this repositor
   `c_desc` outside staging. Narratives are borrower claims, not verified facts.
 
 ## Business meaning
-
-<!-- Module 6: you add what the numbers mean here. -->
+- `loan_amount` (`loan_amnt` in staging) is the **original loan amount** at issue. It is not an outstanding balance.
+- The review flag (`loan_amount >= review_threshold`) marks loans for a size review only. It is
+  not a credit-risk, eligibility or lending decision.
+- Missing amounts stay missing: never turn null into zero or false.
