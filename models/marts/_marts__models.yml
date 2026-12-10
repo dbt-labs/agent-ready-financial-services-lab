@@ -13,10 +13,16 @@ models:
         contains_pii: false
         grain: One row per loan_id.
     description: One row per loan, with normalized origination attributes and a size-review flag.
+    semantic_model:
+      enabled: true
+    agg_time_dimension: issue_month
     columns:
       - name: loan_id
         data_type: number(38, 0)
         description: Identifier for the loan.
+        entity:
+          name: loan
+          type: primary
         data_tests:
           - unique
           - not_null
@@ -28,12 +34,16 @@ models:
       - name: grade_name
         data_type: varchar
         description: Display label for the recorded grade, or Unknown if missing.
+        dimension:
+          type: categorical
       - name: sub_grade
         data_type: varchar
         description: Recorded subgrade within the loan grade.
       - name: loan_status
         data_type: varchar
         description: Loan status as recorded in the source.
+        dimension:
+          type: categorical
         data_tests:
           - accepted_values:
               arguments:
@@ -43,6 +53,8 @@ models:
       - name: purpose
         data_type: varchar
         description: Recorded purpose of the loan.
+        dimension:
+          type: categorical
       - name: home_ownership
         data_type: varchar
         description: Reported home ownership category at origination.
@@ -52,9 +64,14 @@ models:
       - name: term_months
         data_type: number(38, 0)
         description: Loan term in months.
+        dimension:
+          type: categorical
       - name: issue_month
         data_type: date
         description: First day of the month in which the loan was issued.
+        granularity: month
+        dimension:
+          type: time
       - name: loan_amount
         data_type: float
         description: Original loan amount at issue in USD, not an outstanding balance.
@@ -73,9 +90,54 @@ models:
       - name: requires_review
         data_type: boolean
         description: True at or above the configured loan amount threshold, false below it, and null when the amount is unknown. Indicates size review only.
+        dimension:
+          type: categorical
       - name: synced_at
         data_type: timestamp_ntz(6)
         description: Source load timestamp without a time zone.
+    metrics:
+      - name: loans
+        label: Préstamos
+        description: Recuento de préstamos, incluidos los que no tienen un importe conocido.
+        type: simple
+        agg: count
+        expr: loan_id
+      - name: total_loan_amount
+        label: Importe total de préstamos
+        description: Suma de los importes originales conocidos en USD.
+        type: simple
+        agg: sum
+        expr: loan_amount
+      - name: average_loan_amount
+        label: Importe medio por préstamo
+        description: Media de los importes originales conocidos en USD.
+        type: simple
+        agg: average
+        expr: loan_amount
+      - name: review_loans
+        label: Préstamos que requieren revisión
+        description: Recuento de préstamos que alcanzan o superan el umbral configurado de revisión por importe.
+        type: simple
+        agg: sum_boolean
+        expr: requires_review
+      - name: measured_loans
+        label: Préstamos con importe conocido
+        description: Recuento de préstamos con un importe original no nulo.
+        type: simple
+        agg: count
+        expr: loan_amount
+      - name: review_share
+        label: Proporción de préstamos que requieren revisión
+        description: Préstamos que requieren revisión por importe divididos por los préstamos con importe conocido. Es nula cuando el denominador es cero.
+        type: ratio
+        numerator: review_loans
+        denominator: measured_loans
+      - name: average_interest_rate
+        label: Tasa de interés media
+        description: Media de las tasas de interés anuales conocidas, expresada como fracción.
+        type: simple
+        agg: average
+        expr: interest_rate
 
   - name: mart_loan_review_summary
     config:
