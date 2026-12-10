@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    columns:
+      - name: loan_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_financial_services__loan')
+                field: id
+
+  - name: mart_loan_review_summary
+    columns:
+      - name: grade_key
+        data_tests:
+          - unique
+          - not_null
+      - name: loan_count
+        data_tests:
+          - not_null
+      - name: measured_count
+        data_tests:
+          - not_null
+      - name: missing_amount_count
+        data_tests:
+          - not_null
+      - name: review_count
+        data_tests:
+          - not_null
