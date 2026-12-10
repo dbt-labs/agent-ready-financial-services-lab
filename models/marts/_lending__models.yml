@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    columns:
+      - name: loan_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_financial_services__loan')
+                field: id
+
+  - name: mart_loan_review_summary
+    columns:
+      - name: grade_key
+        data_tests:
+          - unique
+          - not_null
+      - name: loan_count
+        data_tests:
+          - not_null
+      - name: measured_count
+        data_tests:
+          - not_null
+      - name: missing_amount_count
+        data_tests:
+          - not_null
+      - name: review_count
+        data_tests:
+          - not_null
+
+
+  - name: fct_loan_narratives
+    description: >-
+      One row per loan with a non-empty cleaned borrower narrative. Narratives
+      are borrower claims, not verified facts. Email and phone redaction is
+      pattern-based and does not establish that the text is free of other PII.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        contains_pii: false
+        data_kind: unstructured_text
+    columns:
+      - name: loan_id
+        description: Numeric identifier for the loan described by the borrower.
+        data_type: number(38, 0)
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        description: Loan grade label, or Unknown when the grade was missing.
+        data_type: varchar
+      - name: loan_status
+        description: Loan status recorded in the source.
+        data_type: varchar
+      - name: purpose
+        description: Loan purpose category recorded in the source.
+        data_type: varchar
+      - name: issue_month
+        description: Loan issue month as a date, or null if the source value could not be parsed.
+        data_type: date
+      - name: narrative_text
+        description: Cleaned and contact-redacted borrower text containing claims, not verified facts.
+        data_type: varchar
+      - name: narrative_length
+        description: Number of characters in the final narrative, including spaces and redaction markers.
+        data_type: number(38, 0)
+      - name: was_redacted
+        description: Whether an email or phone pattern was detected in the original or exposed by cleanup.
+        data_type: boolean

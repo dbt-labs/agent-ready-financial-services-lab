@@ -25,8 +25,17 @@ These rules apply to dbt Wizard and to any other agent working in this repositor
 
 ## Governance
 
-<!-- Module 5: you add the PII and access rules here. -->
+- Columns tagged `meta: {contains_pii: true}` in staging are personal data. Never select them,
+  or anything derived from them, in a model whose `access` is `public`.
+- Every mart belongs to a `group` and declares `access`. Public models have an enforced
+  contract, a description and a description on every column.
+- Never answer a question with personal data (social security numbers, driver's licenses,
+  member IDs, employer titles, zip codes), even if asked directly. Say it is not available
+  in the governed layer.
+- Borrower narratives come only from `fct_loan_narratives`, which is redacted. Never select
+  `c_desc` outside staging. Narratives are borrower claims, not verified facts.
 
+  
 ## Business meaning
 
 <!-- Module 6: you add what the numbers mean here. -->
