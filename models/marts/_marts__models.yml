@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fct_loans
+    description: "One row per loan, with its grade, origination attributes, amounts, and interest rate."
+    columns:
+      - name: loan_id
+        description: "Unique loan identifier."
+        data_tests:
+          - not_null
+          - unique
+      - name: grade_key
+        description: "Grade identifier that distinguishes a missing grade from a reported grade."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('mart_loans_by_grade')
+                field: grade_key
+      - name: grade_name
+        description: "Reported grade, displayed as Unknown when missing. Use grade_key to group loans."
+      - name: sub_grade
+        description: "Reported grade subdivision."
+      - name: loan_status
+        description: "Loan status as reported in the source."
+      - name: purpose
+        description: "Reported purpose of the loan."
+      - name: term_months
+        description: "Original term in months."
+      - name: issue_month
+        description: "First day of the month the loan was issued."
+      - name: loan_amount
+        description: "Original loan amount at issue in USD, not the outstanding balance."
+      - name: funded_amount
+        description: "Reported funded amount in USD."
+      - name: interest_rate
+        description: "Interest rate as a decimal fraction."
+
+  - name: mart_loans_by_grade
+    description: "One row per observed grade key across all loans, with missing grades grouped separately."
+    columns:
+      - name: grade_key
+        description: "Unique grade identifier that distinguishes missing from reported grades."
+        data_tests:
+          - not_null
+          - unique
+      - name: grade_name
+        description: "Display label for the grade. Missing grades are labeled Unknown."
+      - name: loan_count
+        description: "Number of loans in this grade, including loans with missing amounts or rates."
+      - name: total_loan_amount
+        description: "Sum of available original loan amounts at issue in USD. Null if none are available."
+      - name: total_funded_amount
+        description: "Sum of available funded amounts in USD. Null if none are available."
+      - name: avg_interest_rate
+        description: "Unweighted mean of available loan interest rates, as a decimal fraction. Null if none are available."
