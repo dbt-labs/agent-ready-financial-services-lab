@@ -1,0 +1,11 @@
+models:
+  - name: metricflow_time_spine
+    description: "One row per day from 2007-01-01, used by the Semantic Layer to aggregate metrics over time."
+    config:
+      access: protected
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: "Calendar day."
+        granularity: day
