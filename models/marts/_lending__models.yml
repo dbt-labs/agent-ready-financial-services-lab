@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: fct_loan_observations
+    description: >
+      One row per issued loan. The review flag identifies loans meeting the size-review
+      threshold; it does not represent a credit or eligibility decision.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: "One row per loan_id"
+    columns:
+      - name: loan_id
+        description: "Unique identifier for an issued loan."
+        data_type: number(38, 0)
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_key
+        description: "Grade key that distinguishes a missing grade from any recorded grade."
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: grade_name
+        description: "Grade label; missing grades display as Unknown."
+        data_type: varchar
+      - name: sub_grade
+        description: "More granular grade recorded for the loan."
+        data_type: varchar
+      - name: loan_status
+        description: "Loan status recorded in the source data."
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fully Paid', 'Charged Off', 'Current']
+              config:
+                severity: warn
+      - name: purpose
+        description: "Recorded purpose for the loan."
+        data_type: varchar
+      - name: term_months
+        description: "Loan term in months."
+        data_type: number(38, 0)
+      - name: issue_month
+        description: "First day of the month in which the loan was issued."
+        data_type: date
+      - name: loan_amount_usd
+        description: "Original amount at issue, in USD. Not an outstanding balance."
+        data_type: float
+      - name: interest_rate_fraction
+        description: "Annual interest rate as a fraction; 0.15 means 15%."
+        data_type: float
+      - name: requires_review
+        description: "True at or above the configured review threshold; null when the amount is unknown."
+        data_type: boolean
+
+  - name: mart_loan_review_summary
+    description: >
+      One row per observed grade key, with missing grades kept in a distinct bucket.
+      Review metrics represent a size review only.
+    config:
+      access: public
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: false
+        grain: "One row per grade_key"
+    columns:
+      - name: grade_key
+        description: "Unique grade key, including a distinct key for missing grades."
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: grade_name
+        description: "Grade label; missing grades display as Unknown."
+        data_type: varchar
+      - name: loans
+        description: "Number of issued loans, including loans with unknown amounts."
+        data_type: number(18, 0)
+      - name: measured_loans
+        description: "Number of loans with a known original amount."
+        data_type: number(18, 0)
+      - name: review_loans
+        description: "Number of loans with an original amount at or above the configured review threshold."
+        data_type: number(18, 0)
+      - name: review_share
+        description: "Review loans divided by measured loans; null when no amounts are known."
+        data_type: number(24, 6)
+      - name: total_loan_amount
+        description: "Sum of known original loan amounts in USD. Not an outstanding balance."
+        data_type: float
+      - name: average_loan_amount
+        description: "Average of known original loan amounts in USD."
+        data_type: float
+      - name: average_interest_rate
+        description: "Unweighted average of known annual interest rates, expressed as a fraction."
+        data_type: float
+

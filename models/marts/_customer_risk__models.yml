@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_customer_risk_summary
+    description: >
+      One row per observed risk bucket, based on each customer's latest assessment.
+      Customers without a dated assessment and customers with a dated assessment but no
+      recorded risk level are counted in separate buckets. This is a snapshot, not a time series.
+    columns:
+      - name: risk_bucket_key
+        description: "Stable bucket identifier that separates recorded risk levels from the two missing-data buckets."
+        data_tests:
+          - unique
+          - not_null
+      - name: risk_bucket_name
+        description: "Recorded risk level or a label explaining why no level is available."
+      - name: customer_count
+        description: "Number of customers assigned to the bucket, including customers without a risk score."
+        data_tests:
+          - not_null
+      - name: average_risk_score
+        description: "Unweighted mean of known numeric risk scores from dated latest assessments in the bucket."
+      - name: average_fraud_probability
+        description: "Unweighted mean of known numeric fraud probabilities from dated latest assessments in the bucket, on the source scale."
