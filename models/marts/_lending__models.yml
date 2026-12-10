@@ -88,3 +88,81 @@ models:
         data_type: float
       - name: review_share
         data_type: number(38,6)
+
+
+  - name: fct_loan_narratives
+    description: "Redacted applicant-authored narratives. These are borrower claims, not verified facts."
+    config:
+      access: private
+      contract:
+        enforced: true
+      meta:
+        owner: lending-analytics
+        domain: lending
+        contains_pii: true
+        data_kind: unstructured_text
+        grain: One row per loan_id with a non-empty cleaned narrative
+    columns:
+      - name: loan_id
+        data_type: number(38,0)
+        description: "Loan identifier; one row per loan with a non-empty cleaned narrative."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_observations')
+                field: loan_id
+      - name: grade_name
+        data_type: varchar
+        description: "Loan grade label; missing grades display as Unknown."
+      - name: loan_status
+        data_type: varchar
+        description: "Loan status as reported in the lending source."
+      - name: purpose
+        data_type: varchar
+        description: "Declared loan purpose from the lending source."
+      - name: issue_month
+        data_type: date
+        description: "Month parsed from the source issue date with MON-YY."
+      - name: narrative_text
+        data_type: varchar
+        description: "Cleaned borrower-authored claims, not verified facts. Contact patterns are redacted; other personal details may remain."
+        config:
+          meta:
+            contains_pii: true
+      - name: narrative_length
+        data_type: number(38,0)
+        description: "Character count of the final text, including redaction markers."
+      - name: was_redacted
+        data_type: boolean
+        description: "True if a supported email or phone pattern was detected before redaction, including in the original HTML."
+
+unit_tests:
+  - name: loan_narratives_clean_and_redact_text
+    model: fct_loan_narratives
+    given:
+      - input: ref('stg_financial_services__loan')
+        rows:
+          - {id: 1, c_desc: 'BORROWER  added on 01/02/11 > <p>Email reader+demo@sub.example.com; phone (+1 212-555-0100), 212.555.0101 212-555-0102.</p>'}
+          - {id: 2, c_desc: 'Paid $1,234.56 <br /> on 01/02/11.'}
+          - {id: 3, c_desc: 'Borrower added on 01/02/11 &gt; <p>&nbsp;</p>'}
+          - {id: 4, c_desc: null}
+          - {id: 5, c_desc: '   '}
+          - {id: 6, c_desc: 'Call +44 (20) 7946 0958.'}
+          - {id: 7, c_desc: '<a href="mailto:reader@example.com">Contact link</a>'}
+      - input: ref('fct_loan_observations')
+        rows:
+          - {loan_id: 1, grade_name: A, loan_status: Current, purpose: other, issue_month: '2011-01-01'}
+          - {loan_id: 2}
+          - {loan_id: 3}
+          - {loan_id: 4}
+          - {loan_id: 5}
+          - {loan_id: 6}
+          - {loan_id: 7}
+    expect:
+      rows:
+        - {loan_id: 1, grade_name: A, loan_status: Current, purpose: other, issue_month: '2011-01-01', narrative_text: 'Email [redacted]; phone ([redacted]), [redacted] [redacted].', was_redacted: true, narrative_length: 60}
+        - {loan_id: 2, narrative_text: 'Paid $1,234.56 on 01/02/11.', was_redacted: false, narrative_length: 27}
+        - {loan_id: 6, narrative_text: 'Call [redacted].', was_redacted: true, narrative_length: 16}
+        - {loan_id: 7, narrative_text: 'Contact link', was_redacted: true, narrative_length: 12}
