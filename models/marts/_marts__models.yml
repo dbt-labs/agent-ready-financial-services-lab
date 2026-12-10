@@ -54,3 +54,23 @@ models:
         description: "Sum of available funded amounts in USD. Null if none are available."
       - name: avg_interest_rate
         description: "Unweighted mean of available loan interest rates, as a decimal fraction. Null if none are available."
+
+  - name: mart_loans_by_purpose
+    description: "One row per reported loan purpose, plus a separate group for loans with no reported purpose."
+    columns:
+      - name: purpose_key
+        description: "Unique purpose identifier that distinguishes missing from reported purposes."
+        data_tests:
+          - not_null
+          - unique
+      - name: purpose
+        description: "Reported loan purpose, displayed as Unknown when missing. Use purpose_key to identify groups."
+      - name: loan_count
+        description: "Number of loans in this purpose group, including loans with missing amounts or rates."
+      - name: total_loan_amount
+        description: "Sum of available original loan amounts at issue in USD. Null if none are available."
+      - name: total_funded_amount
+        description: "Sum of available funded amounts in USD. Null if none are available."
+      - name: avg_interest_rate
+        description: "Unweighted mean of available loan interest rates, as a decimal fraction. Null if none are available."
+
